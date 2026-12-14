@@ -142,3 +142,10 @@
 - **Form:** the opt-in card is more compact, so the whole form, submit button included, fits the first screen from 1280×800 up.
 - **"Inside the training" cards:** reveal with a long, soft rise and a clearing blur, a 160ms stagger, and the content layering in. No overshoot; hover eases smoothly.
 - **Verified:** Playwright at 1024–2560px wide (3 lines everywhere, 65–83% of the video in the first screen on laptops, no overflow) and the full-flow rerun (no console errors). Lint is clean.
+
+### v3.2: /work grid with smaller, fixed-size cards (2026-12-14)
+- `/work` now uses `WorkGrid` (in `components/WorkRows.tsx`), a CSS-columns masonry, in place of the full-width feature rows and justified pairs. The landing page still uses `WorkRows`.
+- Cards are 280–440px wide on every screen; only the column count changes (3 on desktop, 2 on tablet, 1 on phones). The grid's max width is `3 × 440px + gutters`, centred.
+- Covers keep their true ratio (no crop). The type plates and the "your brand next" tile size their text to the card (`cqi`). The next tile closes the grid.
+- Smaller card title and one-liner. A staggered spring entrance replaces the per-row animation.
+- **Verified:** Edge headless screenshots at 1920, 1366, 820 and 390px. tsc is clean.

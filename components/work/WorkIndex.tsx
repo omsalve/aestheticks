@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { PROJECTS, SERVICES, countFor, type Service } from "@/lib/projects";
-import { WorkRows } from "../WorkRows";
+import { WorkGrid } from "../WorkRows";
 
 type Filter = Service | "all";
 const FILTERS: { id: Filter; label: string }[] = [{ id: "all", label: "All" }, ...SERVICES];
@@ -66,7 +66,7 @@ export function WorkIndex() {
         Showing {list.length} {filter === "all" ? "projects" : `${label.toLowerCase()} projects`}
       </p>
       <div className="wrap work-grid" key={filter}>
-        <WorkRows projects={list} preloadFirst={filter === "all"} reveal={false} />
+        <WorkGrid projects={list} preloadFirst={filter === "all"} />
       </div>
     </>
   );

@@ -64,6 +64,29 @@ export function WorkRows({
   );
 }
 
+/* /work: a masonry of equal-width cards. Column width is capped (≈280–440px) so a card is the
+   same size on a phone, laptop or wide monitor; only the column count changes. Covers keep their
+   true ratio (no crop); every project, feature or not, gets the same card. */
+export function WorkGrid({ projects, preloadFirst = false }: { projects: Project[]; preloadFirst?: boolean }) {
+  return (
+    <div className="masonry">
+      {projects.map((p, i) => (
+        <div key={p.slug} className="masonry__item" style={{ "--d": `${Math.min(i, 8) * 60}ms` } as React.CSSProperties}>
+          <WorkCard
+            project={p}
+            ratio={coverRatio(p)}
+            sizes="(max-width: 639px) 100vw, 440px"
+            preload={preloadFirst && i === 0}
+          />
+        </div>
+      ))}
+      <div className="masonry__item" style={{ "--d": `${Math.min(projects.length, 8) * 60}ms` } as React.CSSProperties}>
+        <NextTile ratio={4 / 5} />
+      </div>
+    </div>
+  );
+}
+
 function NextTile({ ratio }: { ratio: number }) {
   return (
     <Link href="/#start" className="card card--next" data-cursor="view">
