@@ -73,21 +73,6 @@ export const PROOF = [
   { value: "8.2M", label: "views on a single reel", client: "Atlantis Pool" },
 ];
 
-export const LEARN = [
-  {
-    title: "Why good products get ignored",
-    body: "The reason people scroll past a business that's genuinely better, and why spending more on ads rarely fixes it.",
-  },
-  {
-    title: "The mistakes that keep marketing busy but going nowhere",
-    body: "Posting, shoots, ads, an event here and there. How it adds up to activity instead of a direction, and how to spot it in your own brand.",
-  },
-  {
-    title: "How we find the idea that makes people care",
-    body: "The exact way we work out what's worth saying, then build the content, campaigns and ads around it. The same thinking behind every number on this page.",
-  },
-];
-
 export const PAINS = [
   "We have a strong product, but we're struggling to communicate why people should care.",
   "We're doing different marketing activities, but they don't seem to be moving in one clear direction.",
@@ -137,20 +122,6 @@ export const CASES: CaseStory[] = [
   },
 ];
 
-export const FOR_YOU = [
-  "You're a founder launching a brand with a strong vision.",
-  "You run an established business that's ready for a fresh direction.",
-  "You have a good product, and you see marketing as an investment.",
-  "You want to grow beyond the market you're in today.",
-];
-
-export const NOT_FOR_YOU = [
-  "You want the cheapest posting package in town.",
-  "You're looking for someone to follow instructions, not question them.",
-  "You want guaranteed overnight results.",
-  "You're not ready to put time or budget behind your brand.",
-];
-
 /** FAQ answers come from the client's copy doc where one exists. */
 export const FAQS = [
   {
@@ -193,3 +164,92 @@ export const AUDIT_STEPS = [
     tone: "green",
   },
 ] as const;
+
+/* ── Opt-in page (v4): one linear story. Problem → what the training teaches → proof → fit → who →
+   what happens next → objections → ask. Every in-page CTA uses the same label. ── */
+
+export const OPTIN_CTA = "Click here to get access";
+export const OPTIN_MICRO = "Free · Takes 20 seconds · No spam";
+
+/** Hero trust line: a few recognisable names, not the full list. */
+export const TRUST_NAMES = ["Atharva Realty", "Atlantis Pool", "Coco Marina", "August Villas", "Duke & D'or", "Niche Tea", "With Love, Lila"];
+
+/** The reframe that follows the pains: the cause is direction, not the product or the spend. */
+export const REFRAME = {
+  title: "It usually isn't the product. And more ads won't fix it.",
+  body: "When marketing has no single idea holding it together, every post, shoot and campaign pulls a slightly different way. People see the activity, but they never get a reason to choose you. Spending more just makes the noise louder.",
+};
+
+/** Template formula: why {audience} aren't getting {outcome} · the mistakes causing {problem} · the system. */
+export const LEARN = [
+  {
+    title: "Why founders with good products still get ignored",
+    body: "And why spending more on ads rarely changes it.",
+  },
+  {
+    title: "The mistakes that keep marketing busy but going nowhere",
+    body: "How to spot them in your own posts, shoots and campaigns.",
+  },
+  {
+    title: "The exact way we find the idea that makes people choose you",
+    body: "Then build the content, campaigns and ads around it.",
+  },
+];
+
+/** One proof block: documented results only. */
+export const RESULTS = [
+  {
+    stat: "₹1,750 → ₹150",
+    what: "cost per lead",
+    client: "August Villas, Karjat",
+    story: "80 luxury villas to sell. We made lifestyle films nobody had asked for. Leads became more than 10× cheaper and all 80 villas sold ahead of schedule.",
+  },
+  {
+    stat: "200 → 50K+",
+    what: "Instagram followers",
+    client: "Atlantis Pool Solutions",
+    story: "35 years of work, almost none of it visible. We showed the work itself, in the founder's words. One reel reached 8.2 million views.",
+  },
+  {
+    stat: "Repeat client",
+    what: "they came back after August Villas",
+    client: "Atharva Realty · Coco Marina, Alibag",
+    story: "We put a living room on the beach to sell homes by the sea. The client doubted the idea, until the launch response changed their mind.",
+  },
+];
+
+export const FOR_YOU = [
+  "You're a founder or owner with a product you believe in.",
+  "You're launching a brand, or your established business needs a fresh direction.",
+  "You see marketing as an investment, not a cost to cut.",
+];
+
+export const NOT_FOR_YOU = [
+  "You want the cheapest posting package in town.",
+  "You want guaranteed overnight results.",
+  "You're not ready to put time or budget behind your brand.",
+];
+
+/** What happens after the form (the funnel itself, so nothing feels like a trap). */
+export const NEXT_STEPS = [
+  { title: "Watch the free training", body: "A short, to-the-point video. Watch it straight after you enter your details." },
+  { title: "Apply if it makes sense", body: "A few quick questions about your business, so we come to the call prepared." },
+  {
+    title: "Get your free 1:1 audit",
+    body: "We look at your brand as it is today, show you where it's losing people, and give you the direction we'd take. Yours to keep, either way.",
+  },
+];
+
+export const FAQS_OPTIN = [
+  {
+    q: "Is the training really free?",
+    a: "Yes. No card, no catch. Enter your details and the video opens on the next page.",
+  },
+  {
+    q: "Is this a sales pitch?",
+    a: "The training teaches. At the end we invite you to apply for a free 1:1 audit, and only if what you've seen makes sense for your business.",
+  },
+  FAQS[1],
+  FAQS[3],
+  FAQS[2],
+];

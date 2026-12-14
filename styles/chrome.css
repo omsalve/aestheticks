@@ -778,3 +778,26 @@ a:focus-visible > .lockup .badge-logo {
     transform: none;
   }
 }
+
+/* ── Small phones: header fits at 320px; footer links get real tap targets ── */
+@media (max-width: 359px) {
+  .site-header__logo .logo__word {
+    width: 92px !important;
+    height: 17px !important;
+  }
+  .site-header__logo .lockup__word-wrap {
+    margin-left: 8px;
+  }
+  .menu-toggle {
+    padding-left: 14px;
+    gap: 8px;
+  }
+}
+@media (max-width: 767px) {
+  .footer__top {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-block: -12px;
+  }
+}

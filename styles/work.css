@@ -236,9 +236,17 @@
   max-width: 36ch;
 }
 @media (max-width: 767px) {
-  .work-head__script {
-    right: -0.6em;
-    font-size: 44px;
+  /* the word scales with the phone so "Work (14) lately" always fits, down to 320px */
+  .d-work {
+    font-size: clamp(76px, 25vw, 160px);
+  }
+  .d-work .work-head__script {
+    right: -0.15em;
+    bottom: -0.32em;
+    font-size: clamp(36px, 11vw, 64px);
+  }
+  .d-work .count {
+    font-size: 13px;
   }
 }
 

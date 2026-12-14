@@ -490,3 +490,18 @@ a:hover .underline-draw,
     transform: none;
   }
 }
+
+/* ── Narrow phones (≤420px): long button labels tighten, then wrap, instead of spilling ── */
+@media (max-width: 420px) {
+  .btn {
+    padding-inline: 20px;
+    letter-spacing: 0.1em;
+    white-space: normal;
+    text-align: center;
+    justify-content: center;
+    line-height: 1.25;
+  }
+  .btn .arrow {
+    flex: none;
+  }
+}

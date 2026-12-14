@@ -1,9 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getProject, img, CLIENTS } from "@/lib/projects";
+import { getProject, img } from "@/lib/projects";
 import { Cover } from "@/components/Cover";
-import { Badge } from "@/components/Logo";
-import { AUDIT_STEPS, CASES, FAQS, FOR_YOU, NOT_FOR_YOU, PAINS, PROOF, ROUTES } from "@/lib/funnel";
+import { AUDIT_STEPS, CASES, FAQS, PROOF, ROUTES } from "@/lib/funnel";
 
 /* Shared, server-rendered funnel sections. Every section ends on the next action. */
 
@@ -87,29 +86,6 @@ export function ProofNumbers({ eyebrow = "The receipts" }: { eyebrow?: string })
   );
 }
 
-export function Pains({ cta }: { cta: React.ReactNode }) {
-  const tones = ["blush", "lime", "paper"];
-  return (
-    <section className="section wrap" aria-labelledby="pains-title">
-      <SectionHead id="pains-title" eyebrow="Sound familiar?" title="Things founders tell us on the first call." />
-      <ul className="f-pains">
-        {PAINS.map((p, i) => (
-          <li key={p} className={`f-pain f-pain--${tones[i]}`} data-reveal style={{ "--d": `${i * 90}ms`, "--r": `${[-1.6, 1.2, -0.8][i]}deg` } as CSS}>
-            <span className="f-pain__q" aria-hidden="true">
-              &ldquo;
-            </span>
-            <p className="h3">{p}</p>
-          </li>
-        ))}
-      </ul>
-      <div className="f-after" data-reveal>
-        <p className="lede">If you nodded at any of these, the training was made for you.</p>
-        {cta}
-      </div>
-    </section>
-  );
-}
-
 export function Cases({ eyebrow = "Proof, not promises" }: { eyebrow?: string }) {
   return (
     <section className="section wrap" aria-labelledby="cases-title">
@@ -156,89 +132,6 @@ export function Cases({ eyebrow = "Proof, not promises" }: { eyebrow?: string })
           );
         })}
       </ol>
-    </section>
-  );
-}
-
-export function Fit({ cta }: { cta: React.ReactNode }) {
-  return (
-    <section className="section wrap" aria-labelledby="fit-title">
-      <SectionHead
-        id="fit-title"
-        eyebrow="Before you go further"
-        title="We're not for everyone. That's the point."
-        body="We do our best work with a certain kind of client. Here's who gets the most out of working with us."
-      />
-      <div className="f-fit">
-        <div className="f-fit__card f-fit__card--yes" data-theme="green" data-reveal>
-          <p className="mono f-fit__h">This is for you if</p>
-          <ul>
-            {FOR_YOU.map((t) => (
-              <li key={t}>
-                <span className="f-fit__icon" aria-hidden="true">
-                  ✓
-                </span>
-                {t}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="f-fit__card f-fit__card--no" data-reveal style={{ "--d": "120ms" } as CSS}>
-          <p className="mono f-fit__h">Probably not for you if</p>
-          <ul>
-            {NOT_FOR_YOU.map((t) => (
-              <li key={t}>
-                <span className="f-fit__icon" aria-hidden="true">
-                  ✕
-                </span>
-                {t}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-      <div className="f-after" data-reveal>
-        {cta}
-      </div>
-    </section>
-  );
-}
-
-export function Founders() {
-  return (
-    <section className="section wrap" aria-labelledby="founders-title">
-      <div className="f-founders grid12">
-        <div className="f-founders__plate" data-theme="green" data-reveal>
-          <Badge size={120} />
-          <p className="script f-founders__sign" aria-hidden="true">
-            Mallika &amp; Chaitali
-          </p>
-        </div>
-        <div className="f-founders__text">
-          <p className="mono eyebrow" data-reveal>
-            Who you&apos;ll be dealing with
-          </p>
-          <h2 id="founders-title" className="d3" data-reveal>
-            A boutique studio in Mumbai, run by two founders who still do the thinking themselves.
-          </h2>
-          <p className="body muted" data-reveal>
-            Aestheticks started because we saw room for an agency that combines original ideas with a real understanding
-            of business. We visit the site, use the product, talk to the founders and study the competition before we
-            suggest anything. Then we stay involved, from the first decision to the last post.
-          </p>
-          <p className="lede f-founders__quote" data-reveal>
-            &ldquo;We work on our clients&apos; brands like they&apos;re our own.&rdquo;
-          </p>
-        </div>
-      </div>
-      <div className="f-clients" data-reveal>
-        <p className="mono eyebrow">Brands that trusted us</p>
-        <ul className="f-clients__list">
-          {CLIENTS.map((c) => (
-            <li key={c.name}>{c.name}</li>
-          ))}
-        </ul>
-      </div>
     </section>
   );
 }

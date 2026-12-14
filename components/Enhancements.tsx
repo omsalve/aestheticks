@@ -57,9 +57,26 @@ export function Enhancements() {
       },
       { threshold: 0.15, rootMargin: "0px 0px -5% 0px" },
     );
-    document.querySelectorAll("[data-reveal], [data-rise]").forEach((el) => {
-      if (!el.classList.contains("is-in")) io.observe(el);
-    });
+    // Only touch an element once React has hydrated it: a streamed page segment can hydrate after
+    // this layout effect runs, and adding "is-in" before then is a className hydration mismatch.
+    const hydrated = (el: Element) => Object.keys(el).some((k) => k.startsWith("__reactFiber$"));
+    let pending = Array.from(document.querySelectorAll("[data-reveal], [data-rise]")).filter(
+      (el) => !el.classList.contains("is-in"),
+    );
+    let tries = 0;
+    let retry = 0;
+    const observePass = () => {
+      pending = pending.filter((el) => {
+        if (hydrated(el) || tries >= 40) {
+          io.observe(el);
+          return false;
+        }
+        return true;
+      });
+      tries++;
+      if (pending.length) retry = window.setTimeout(observePass, 50);
+    };
+    observePass();
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
@@ -91,6 +108,7 @@ export function Enhancements() {
     if (!reduce) document.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => countIO.observe(el));
 
     return () => {
+      window.clearTimeout(retry);
       io.disconnect();
       vio.disconnect();
       countIO.disconnect();

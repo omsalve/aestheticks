@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { OptinForm } from "@/components/funnel/OptinForm";
 import { StickyCta } from "@/components/funnel/StickyCta";
-import { Cases, Faq, FinalCta, Fit, Founders, Pains, PosterImage, ProofNumbers } from "@/components/funnel/Sections";
-import { LEARN, PROOF } from "@/lib/funnel";
+import { PosterImage } from "@/components/funnel/Sections";
+import { Close, Fit, Founders, Learn, NextSteps, Problem, Questions, Results, TrustLine } from "@/components/funnel/OptinSections";
 
-/* Ad landing page (template "Landing Page"): audience callout → headline → thumbnail + opt-in →
-   what you'll learn → CTA. Below the fold, the extra persuasion the template leaves out:
-   proof, pains, case stories, fit, founders, FAQ and a closing CTA. */
+/* Ad landing page, following the client's template: audience callout → headline → thumbnail + opt-in →
+   "you'll learn" → CTA. Below it, one linear story (problem → proof → fit → who → next steps →
+   objections → ask), modelled on calm, high-converting strategy-call opt-ins. */
 
 export const metadata: Metadata = {
   title: "Free training: why good products get ignored",
@@ -18,16 +18,10 @@ export const metadata: Metadata = {
 
 type CSS = React.CSSProperties;
 
-const GetAccess = ({ label = "Click here to get access" }: { label?: string }) => (
-  <Link href="#optin" className="btn f-cta">
-    {label} <span className="arrow">→</span>
-  </Link>
-);
-
 export default function OptinPage() {
   return (
     <>
-      {/* ── Headline ─────────────────────────────────────── */}
+      {/* ── Headline + thumbnail + form ──────────────────── */}
       <section className="wrap f-hero" aria-labelledby="hero-title">
         <div className="f-hero__grid">
           <div className="f-hero__head">
@@ -64,72 +58,26 @@ export default function OptinPage() {
                 <span className="f-play__label">Why good products get ignored</span>
               </span>
             </Link>
-            <ul className="f-mini" aria-label="Results from our clients">
-              {PROOF.slice(0, 3).map((p) => (
-                <li key={p.value}>
-                  <span className="f-mini__v">{p.value}</span>
-                  <span className="f-mini__l">
-                    {p.label} · {p.client}
-                  </span>
-                </li>
-              ))}
-            </ul>
           </div>
 
           <div id="optin" className="f-optin hero-in" style={{ "--d": "420ms" } as CSS} data-sticky-hide>
             <h2 id="optin-title" className="h3 f-optin__title">
-              Enter your details to get instant access.
+              Enter your details to unlock your next steps.
             </h2>
             <OptinForm />
           </div>
         </div>
       </section>
 
-      {/* ── What you'll learn ────────────────────────────── */}
-      <section className="section wrap f-learn" aria-labelledby="learn-title">
-        <div className="sec-head grid12">
-          <div className="sec-head__a">
-            <p className="mono eyebrow" data-reveal>
-              Inside the training
-            </p>
-            <h2 id="learn-title" className="d2" data-reveal>
-              In this short, to-the-point video, you&apos;ll <span className="script">learn:</span>
-            </h2>
-          </div>
-        </div>
-        <ol className="f-learn__list">
-          {LEARN.map((l, i) => (
-            <li key={l.title} className="f-learn__item" data-reveal style={{ "--d": `${i * 160}ms` } as CSS}>
-              <span className="f-learn__n" aria-hidden="true">
-                {i + 1}
-              </span>
-              <h3 className="h3">{l.title}</h3>
-              <p className="body muted">{l.body}</p>
-            </li>
-          ))}
-        </ol>
-        <div className="f-after" data-reveal>
-          <GetAccess />
-        </div>
-      </section>
-
-      <ProofNumbers />
-      <Pains cta={<GetAccess label="Show me the training" />} />
-      <Cases />
-      <Fit cta={<GetAccess label="I'm a fit. Show me the training" />} />
+      <TrustLine />
+      <Problem />
+      <Learn />
+      <Results />
+      <Fit />
       <Founders />
-      <Faq />
-      <div data-sticky-hide>
-        <FinalCta
-          title={
-            <>
-              Your product is good. Let&apos;s make sure people <span className="script">get it.</span>
-            </>
-          }
-          sub="Watch the free training. If it makes sense for your brand, we'll talk."
-          cta={<GetAccess label="Get the free training" />}
-        />
-      </div>
+      <NextSteps />
+      <Questions />
+      <Close />
 
       <StickyCta href="#optin" label="Get the free training" watch="#optin" />
     </>

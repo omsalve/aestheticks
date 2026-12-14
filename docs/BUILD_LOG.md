@@ -149,3 +149,44 @@
 - Covers keep their true ratio (no crop). The type plates and the "your brand next" tile size their text to the card (`cqi`). The next tile closes the grid.
 - Smaller card title and one-liner. A staggered spring entrance replaces the per-row animation.
 - **Verified:** Edge headless screenshots at 1920, 1366, 820 and 390px. tsc is clean.
+
+### v3.3: Responsive pass on /work and the /audit funnel (2026-12-14)
+- **Audit:** Playwright (Edge) on /work, a /work filter and all four /audit steps at 320, 360, 390, 430, 600, 768, 900, 1024, 1280, 1440 and 1920px. It checks horizontal overflow, console errors, tap targets under 32px and text under 11px. Result: 66/66 clean.
+- **Hydration fix:** `Enhancements` was adding `is-in` to /work hero elements before the streamed page segment had hydrated, which caused a className mismatch on every load. It now observes an element only once React has hydrated it, with a 2s fallback.
+- **/work:** the "Work (14) lately" title scales with the phone (`25vw`) and no longer overflows at 320–360px. The header fits at 320px (smaller wordmark under 360px).
+- **Funnel:** on phones the play disc and label are smaller and the label stays on one line, so it no longer covers the photo. Proof numbers are tighter (padding 24/28px, figures `11vw`); this also applies to the home page. The full-width submit is 58px. The closing CTA stays on one line down to 320px.
+- **Global:** at 420px and below, `.btn` labels tighten and can wrap instead of spilling out of the pill. The footer "back to top" link and the funnel footer email are now 44px tap targets.
+- **Not changed:** on tablets the opt-in form spans the full width (it reads fine). Card metadata can drop "Showcase" onto its own line when the tags are long.
+
+### v4: Opt-in page restructured (2026-12-14)
+- **Asked for:** /audit felt chaotic. Restructure it like high-converting founder opt-ins (journey, spacing, sections and persuasion, not branding), staying on the client's `Landing Page Structure.pdf`.
+- **Research:** 9 live pages (Scalable "Scale Session", Acquisition.com, King Kong, Russell Brunson webclass, Million Dollar Coach, consulting.com, Agency Mastery, an Indian masterclass) and Unbounce/Leadpages guidance. The calm pages share these traits:
+  - one goal;
+  - 3–4 CTAs with identical copy;
+  - a single column below the hero;
+  - no eyebrow labels;
+  - proof in one block;
+  - a problem → mechanism → proof → objections → ask order;
+  - about 10 sections.
+- **Before:** 11,054px tall at 1440 wide.
+  - Section headings were larger than the H1.
+  - The same numbers appeared 3 times.
+  - There were 8 different layout patterns, a mono eyebrow on every section, and tilted multicolour cards.
+  - Pains came after the proof.
+- **After:** 7,164px tall at 1440 wide.
+  - Order: hero (template) → trust line → problem/reframe → you'll learn + CTA → results → for/not for + CTA → founders → next steps → FAQ → close.
+  - One heading scale (`.o-h2`, max 46px against an H1 of up to 64px), centred heads, one card style, and a rule between sections.
+  - The hero is unchanged except that the mini-proof row moved out and the form title now uses the template wording ("unlock your next steps").
+- **Files:**
+  - new `components/funnel/OptinSections.tsx`;
+  - `app/(funnel)/audit/page.tsx`;
+  - `lib/funnel.ts` (REFRAME, LEARN, RESULTS, FOR_YOU, NOT_FOR_YOU, NEXT_STEPS, FAQS_OPTIN, TRUST_NAMES, OPTIN_CTA);
+  - `styles/funnel.css` (the `.o-*` block; dead `.f-learn`, `.f-pain`, `.f-fit`, `.f-founders` and `.f-clients` CSS removed);
+  - the unused `Pains`, `Fit` and `Founders` components removed from `Sections.tsx`.
+- **Verified:**
+  - eslint and tsc are clean;
+  - Playwright/Edge on all 4 funnel steps at 320, 390, 768, 1024, 1440 and 2560px: 0 overflow and 0 console errors;
+  - the H1 stays at 3 lines from 768px up.
+  - `npm run build` wasn't run, because the dev server was live.
+- **Not changed:** `/audit/watch` still uses the older proof, cases, audit and FAQ stack. It could get the same calm pass.
+- **New TBC:** the "Repeat client" card (Coco Marina) has no number. Swap one in if the client has one.

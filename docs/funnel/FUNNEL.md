@@ -4,7 +4,7 @@ Instagram and Meta ads point here. It follows the client's `Landing Page Structu
 
 | Step | Route | What's on it |
 |---|---|---|
-| Opt-in | `/audit` | The "for founders only" callout, the headline, a video thumbnail, the form (name, email, WhatsApp, role), the disqualifier note and "what you'll learn" |
+| Opt-in | `/audit` | The "for founders only" callout, the headline, a video thumbnail, the form (name, email, WhatsApp, role), the disqualifier note, then "what you'll learn" + CTA |
 | VSL | `/audit/watch` | The video and one Apply Now button (kept exact) |
 | Apply | `/audit/apply` | The headline, a 4-step application, then the Calendly calendar |
 | Thank you | `/audit/booked` | "Your application is being reviewed", what's next, the meeting link and the instructions |
@@ -12,16 +12,24 @@ Instagram and Meta ads point here. It follows the client's `Landing Page Structu
 The follow-up emails are in [EMAILS.md](EMAILS.md).
 
 ## Added beyond the template (for conversion)
-- **Opt-in:**
-  - documented proof in the hero (₹1,750 → ₹150 CPL, 80/80 villas, 200 → 50K followers);
-  - a proof band;
-  - "sound familiar" pains (the founders' own words);
-  - three case stories in brief → insight → result form;
-  - a who-it's-for / not-for section;
-  - founders;
-  - the client list;
-  - an FAQ;
-  - a closing CTA.
+- **Opt-in (v4, restructured 2026-12-14 from a study of calm strategy-call opt-ins, e.g. Scalable, Acquisition.com, Russell Brunson, consulting.com):** one linear story with 10 blocks:
+  1. hero (template: callout, headline, thumbnail and form);
+  2. a trust line of client names;
+  3. problem → reframe ("It usually isn't the product…");
+  4. "In this short, to-the-point video, you'll learn:" + CTA (template body);
+  5. one proof block of 3 named results;
+  6. for / not for + CTA;
+  7. who you'll learn from;
+  8. what happens after you click (watch → apply → free audit);
+  9. FAQ (adds "Is this a sales pitch?");
+  10. a closing CTA.
+
+  The rules it follows:
+  - every heading is a real sentence in one size, always smaller than the H1, with no eyebrow labels;
+  - text runs in a 760px column and cards are capped at 1,120px;
+  - one card style;
+  - every in-page CTA reads "Click here to get access", with the same microcopy;
+  - proof appears in one place only.
 - **Personalisation:** the visitor is greeted by first name from the VSL onwards. The application is prefilled from the opt-in.
 - **Qualification:** the template's budget and timeline questions route applicants. "No budget" or "more than 30 days" skips the calendar and lands on "under review". The rule is in `isQualified` in `lib/funnel.ts`.
 - **Desktop:** the form stays beside the headline from the top of the page.
