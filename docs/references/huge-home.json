@@ -1,0 +1,137 @@
+{
+ "group": "huge-home",
+ "framesRead": 51,
+ "perSite": [
+  {
+   "site": "hugeinc.com (home)",
+   "overallArtDirection": "Two grounds only: white #FFFFFF for the first ≈2.9k px (statement, manifesto, logo wall), then the page theme flips to near-black rgb(13,11,10) when 'Our work.' enters (frame 03 white → frame 04 dark) and stays dark to the footer. Secondary neutrals are warm off-whites rgb(247,244,238) and rgb(250,248,244), used for tiles and cards. There is one accent, magenta rgb(255,0,144), used sparingly: logo, rotating word, solution numbers, dates, arrow glyphs. Type does most of the work. Imagery appears only inside rounded cards (work, radial marquee, ideas), plus the looping 3D 'H' hero video and the showreel PiP. Density is very low: one idea per viewport, with 116–197px section padding. The mood is confident and loud but restrained in colour.",
+   "gridAndAlignment": "From metrics.json: content-grid is [40px | 1360px | 40px] at 1440. layout-grid is 12 columns of 98.66px with a 16px gutter. The master left axis is x=40, shared by the logo, 'Hello.' h1, all section h2s, the manifesto paragraph, card edges and the 'Let's talk' right edge (1400). Secondary axes: (1) the route-link list starts at x=1072, the column-10 start, beside the manifesto at cols 1–8 (w 1016). (2) The 'Our work.' block uses an inset grid (x=60, w=1320). Inside work cards the grid is x=72, w=1296, with ≈32px inner padding. (3) Solution cards are 1360 wide with headings at x=100, so 60px inner padding. (4) The footer breaks the axis to a 24px margin. Vertical rhythm: py-32 = 115.9px, section-gap-xl = 196.7px, plus 197px white spacer divs between blocks; heading-to-content row gap is 59.9px. The layout is asymmetric: headlines sit left in about 8/12 columns and the right third is kept empty for the PiP showreel. Mobile grid: 20 | 350 | 20, 4 columns of 81.5px, 8px gutter, 130px section padding.",
+   "typography": "A single family, Matter (geometric grotesk), at 600 weight for all display and body copy. Measured scale: h1 'Hello.' 284.8px, line-height 250.6px (0.88), letter-spacing -19.9px (-0.07em). display-l h2 145.6px, lh 131.1px (0.9), ls -7.28px (-0.05em). h3 57.5px, lh 0.9, -0.05em (manifesto and work-card titles). h4 43.2px, lh 0.9, -0.04 to -0.05em (hero subline, 'Never one and done' lede, ideas h3). Route links 25.2px, lh 1.1, -0.01em. Footer 'Bye.' 249px. Nav 16px/400, -0.48px; CTA 16px/600. Solution subtitles are ≈40px semibold (≈ from frames). Dates and eyebrows are ≈18–20px magenta semibold. All sentence case and every heading ends in a full stop, which works as a brand device. Two-tone headings: name at 100% and descriptor at 50% opacity, same size (work cards, ideas h3). Mobile: h1 161.85px (min(41.5vw)), statement h2 68px, section h2 52.65px, solution h2 50px, card text 36px, lede 32px, links 22px. Display sizes shrink 0.36–0.57× while the -0.05em tracking holds.",
+   "navigation": "Fixed header, 70px tall, padding 0 40px, transparent background. A progressive-blur band (≈90px) blurs any content passing under it; 'Our work.' and card text visibly blur in frames 01, 04, 12, 24 and 26. Magenta wordmark (71px wide) at x=40. Six centred links (Work, Solutions, Approach, Company, Ideas, Careers) from x=413 to x=977, 16px, ≈47px apart. Right: 'Let's talk' pill, 121×44, radius 999, padding 12×31. The header never hides. It changes colour with the theme: on dark, links and pill are white with black pill text; on the white section (frames 02–03), links turn black and the pill turns black with white text. Mobile: header 96px tall, wordmark plus 96×44 'Menu' pill; links collapse into a 32px semibold stacked menu. The footer repeats the nav as 25px links.",
+   "sections": [
+    {
+     "order": 1,
+     "name": "Hero: 'Hello.' + 3D letter video",
+     "frames": "intro-0/1/2, scroll-00, mobile scroll-00",
+     "layout": "Full-bleed, 900px tall (min-h-svh), dark rgb(13,11,10). A looping inflated 3D magenta 'H' video sits centred, ≈580px wide, x≈420–1010. The 284.8px 'Hello.' is anchored bottom-left at x=40, y=586, overlapping the video so the letter sits behind the text. The 43px subline is directly beneath at y=810. A 50px dark band is left at the bottom.",
+     "components": "White display h1 and white h4 subline. No buttons or scroll cue; the header pill is the only CTA.",
+     "motionOrInteraction": "Intro frames differ only by the cookie scrim and a ≈20px rise of the cookie banner. The hero is static except the looping video. Nothing animates in between 0.6s and 3.2s."
+    },
+    {
+     "order": 2,
+     "name": "Statement with rotating word",
+     "frames": "scroll-01, hover-0 before/after, mobile scroll-01",
+     "layout": "White section, y=900, 494px tall, 115.9px vertical padding. A 145.6px two-line headline spans the full 1360. The last word is a magenta slot ('brands.' / 'people.' / 'businesses.'; on mobile 'users.' / 'consumers.').",
+     "components": "rotating-text__word span in magenta.",
+     "motionOrInteraction": "The word swaps on a timer with a vertical slot transition. It cycled between hover-0 before and after, so it is time-driven, not hover-driven. Exiting text blurs under the header."
+    },
+    {
+     "order": 3,
+     "name": "Manifesto + route list + showreel PiP",
+     "frames": "scroll-02, hover-0, mobile scroll-02",
+     "layout": "8/4 split. A 57.5px paragraph sits at x=40, w=1016, y=1591. A 6-item link list sits at x=1072, starting at the same y as the paragraph, items 43px apart at 25.2px with a → glyph. Section padding 196.7px.",
+     "components": "Text links with trailing arrows ('See the work.', 'Discover our solutions.', 'Check our approach.', 'Latest ideas & news.', 'This is Huge.', 'Want to join us?'). These are the explicit routes to every key page. A 360×225 (16:10) showreel card with a 'Play showreel' glass pill and expand icon.",
+     "motionOrInteraction": "Scroll-scrubbed word colour on the paragraph: words go from black to deep magenta to magenta to pink to light grey, revealing left to right (hover-0 frames). The link list fades in with stagger (lower items lighter in frame 02). Hovered link: arrow nudges ≈2px right."
+    },
+    {
+     "order": 4,
+     "name": "Client logo wall",
+     "frames": "scroll-02, scroll-03, mobile scroll-03/04",
+     "layout": "4 columns of ≈333px square tiles with ≈8px gaps, in 2 rows, ending at the 1400 right edge. Mobile uses 2 columns of ≈171px squares.",
+     "components": "Tiles in off-white rgb(247,244,238), radius ≈8px, black client logos centred at ≈90–130px wide.",
+     "motionOrInteraction": "Tiles slightly offset vertically on mobile (staggered reveal)."
+    },
+    {
+     "order": 5,
+     "name": "'Our work.' pinned horizontal gallery",
+     "frames": "scroll-03 to scroll-11, mobile scroll-04 to 07",
+     "layout": "The section is 6500px tall and pinned. The 'Our work.' h2 (145.6px) stays at top-left (x≈55). Cards slide horizontally on a 1400px stride. Each card is ≈1230×630 (≈1.95:1), top at y≈251, radius ≈12px, with ≈40px between cards. The next card peeks at the right edge. Mobile cards are portrait, ≈345×620.",
+     "components": "Card = full-bleed product or hero image on a flat brand-coloured ground (blue, warm grey, green, teal, pale blue). Bottom-left text block with ≈32px padding: client name at 57.5px, 100% opacity, then a one-line outcome at the same size and 50% opacity. No tags, no buttons.",
+     "motionOrInteraction": "Vertical scroll drives the horizontal translate (≈5 cards over ≈7 viewports). The ground stays dark."
+    },
+    {
+     "order": 6,
+     "name": "'Never one and done.' radial card marquee",
+     "frames": "scroll-12 to scroll-17, mobile scroll-09/11",
+     "layout": "Section 3824px tall, pinned. h2 is 145.6px at x=40 with a 43px lede beneath at w=901. Then a row of 485px square cards (radial-cards-marquee__list, 6 children) arranged on an arc, each rotated ≈±10–20°. Mobile cards are ≈315px.",
+     "components": "Square cards, radius ≈16px. Client logo top-left in white, a full-bleed photo, and a 43px white statement bottom-left that rotates with the card.",
+     "motionOrInteraction": "Scroll rotates the wheel so cards travel along an arc from right to left, the 'long-term partnerships' metaphor."
+    },
+    {
+     "order": 7,
+     "name": "Solutions sticky card stack",
+     "frames": "scroll-17 to scroll-23, mobile scroll-13/15",
+     "layout": "'Solutions.' h2 at 145.6px with a 43px 50%-grey lede. Six cards, each 1360 wide and ≈690 tall, radius ≈24px, cream rgb(247,244,238). Each card sticks at top ≈100px, and every later card sticks 20px lower (100, 120, 140, 160, 180, 200), forming a visible deck edge.",
+     "components": "Inside each card, at 60px padding: magenta number '01'–'06' (≈60px), title h2 at 145.6px over two lines, then a one-line promise at ≈40px semibold at the bottom.",
+     "motionOrInteraction": "Each card covers the previous one. Covered cards darken progressively (grey 0x50 → 0xC0) so the stack reads as depth. Same behaviour on mobile with 50px titles."
+    },
+    {
+     "order": 8,
+     "name": "Ideas & news feature",
+     "frames": "scroll-24, scroll-25, mobile scroll-17",
+     "layout": "h2 at 145.6px. One feature card, 1360×≈600, radius ≈16px, full-bleed 3D render. Below it: magenta date, then a two-tone 43px h3.",
+     "components": "Translucent grey pill tags (≈74×44 'Ideas' top-left and '1 min read' top-right, inset 24px). The h3 is white plus 70% grey.",
+     "motionOrInteraction": "None beyond scroll."
+    },
+    {
+     "order": 9,
+     "name": "Closing CTA pair",
+     "frames": "scroll-26, hover-1 before/after",
+     "layout": "Two cards of ≈672×650, 16px gap, radius ≈16px. Left is white, right is cream. Each has a blurred magenta eyebrow ('Work.' / 'Contact.'), an ≈80px h2 and a 60px circular arrow button anchored bottom-left at 40px inset.",
+     "components": "Circle button: 1px grey border, magenta arrow.",
+     "motionOrInteraction": "On hover the circle morphs into a black pill with a horizontally scrolling marquee label ('Explore. Explore.')."
+    },
+    {
+     "order": 10,
+     "name": "Footer 'Bye.'",
+     "frames": "scroll-27, scroll-28, hover-1",
+     "layout": "Dark. 'Bye.' at 249px, x=24. Three columns below: large links (25px, 55px apart) at x=24, small links (≈13px) at x=376, newsletter at x=728 to 1416. Bottom bar at 11px. 24px side margins.",
+     "components": "Newsletter input ≈688×60, radius ≈4px, light fill, with a 40px round magenta-arrow submit. Copyright and legal at 11px.",
+     "motionOrInteraction": "Curtain reveal: the footer sits under the preceding section (footer y=20571 overlaps the 20593 spacer), so 'Bye.' shows as grey first and then brightens. The showreel PiP slides up and out as the footer arrives (frame 27 shows it leaving)."
+    }
+   ],
+   "workCardsOrProjectPresentation": "Homepage work cards carry no metadata chrome, only client name plus a one-sentence outcome. Both lines are set at h3 57.5px, with the outcome at 50% opacity, anchored bottom-left on a 32px padding. Images are product renders or people cut out on a flat ground that matches the card colour, so the card colour is art-directed per project. The aspect ratio is ≈1.95:1 on desktop and portrait ≈0.56:1 on mobile. No hover state was captured on the cards. The CTA card hover is circle → pill marquee. The secondary 'partnership' carousel uses 1:1 rotated cards with logo top-left and statement bottom-left. No filtering on the homepage.",
+   "mobileAdaptation": "Same section order and the same pinned interactions. Horizontal work cards become ≈345×620 portrait. The radial marquee shrinks to 315px cards. The solution stack keeps 20px step offsets. The showreel PiP stops floating and becomes an inline 350×219 card right after the hero. The logo wall goes 2-up. The route list stacks under the manifesto at 22px. Display type goes to 161.85px for h1 (41.5vw) and 52.65px for h2. The statement h2 at 68px wraps to 4 lines. Header is 96px with a single 'Menu' pill.",
+   "standoutDetails": [
+    "A persistent picture-in-picture showreel (360×225, 16:10, radius ≈12, 2px white border on dark, glass 'Play showreel' pill) stays in the bottom-right corner, 40px from the right edge and ≈40px from the bottom, from the manifesto to the footer. The showreel is always one click away without taking up a hero slot.",
+    "A progressive blur band under the fixed header blurs content scrolling beneath it, so there is no hard header bar.",
+    "The header inverts with the section theme: on dark, a white pill with black text; on light, a black pill with white text.",
+    "A scroll-scrubbed word-by-word colour sweep on the manifesto, moving through black, magenta and grey.",
+    "A rotating magenta last word in the statement headline, a single-word slot animation.",
+    "The manifesto plus a 6-link route list ('See the work. →' and so on) gives an explicit menu of next steps on the second screen.",
+    "The sticky card stack shows depth through 20px step offsets and progressive darkening of covered cards.",
+    "Bookend copy: 'Hello.' (284.8px) in the hero, 'Bye.' (249px) in the footer, with a full stop on every heading as a brand device.",
+    "Two-tone headings: name at 100%, descriptor at 50% opacity, same size and weight.",
+    "The CTA circle-arrow button morphs into a black pill with a marquee label on hover.",
+    "Tight display tracking of -0.05 to -0.07em with line-height 0.88–0.9 makes the type feel dense and premium."
+   ]
+  }
+ ],
+ "adoptForAestheticks": [
+  "LANDING / hero: use one oversized greeting or statement word in Montserrat 800 at ≈20vw (≈280px at 1440, ≈41vw on mobile), line-height 0.88, tracking about -0.06em. Anchor it bottom-left on the 40px axis and overlap it with a looping brand-object video on the deep green #11574A ground. Put a 43px Mulish semibold subline beneath. No extra buttons; the header pill is the CTA.",
+  "LANDING / statement: a 145px two-line headline whose last word rotates in magenta #E03890, or swaps into a Pinyon Script word for the 'witty' note (e.g. a rotating noun list). Swap it on a 2.5s timer with a vertical slot transition. Respect prefers-reduced-motion.",
+  "LANDING / routes (meets the brief's 'clear routes'): an 8/4 split with a manifesto paragraph at 57px across cols 1–8, and a 6-link route list starting at the col-10 x position, aligned to the paragraph's first line. Links at 25px with → arrows: Work, Services, Approach, About, Journal, Start a project. Add a scroll-scrubbed word colour sweep on the paragraph (cream → magenta → green).",
+  "LANDING / showreel: a persistent bottom-right PiP card (360×225, 16:10, radius 12, 2px cream border, glass pill labelled 'Play showreel' with an expand icon) that opens a fullscreen lightbox. It appears after the hero and hides when the footer arrives. On mobile it becomes an inline full-width card right after the hero. Add a close or minimise control, and keep it out of text columns.",
+  "LANDING / client wall: 4-up square tiles (≈333px, 8px gap, radius 8) in a light tint of cream #EADFC4 with single-colour logos centred. 2-up on mobile.",
+  "LANDING / services: a sticky stacked-card deck, one card per service. Each card sticks 20px lower than the previous one, and covered cards darken in steps. Inside: Fragment Mono '01'–'06' numbers in magenta, a Montserrat title at ≈120–145px, and a one-line promise at 40px Mulish. Alternate card grounds between cream, lime #D2DB76 and light pink #F3B9DD rather than one colour for every card.",
+  "LANDING / closing pair: two equal cards ('See the work' and 'Start a project'), 16px gap, radius 16, with an uppercase mono eyebrow, an 80px heading, and a 60px circle-arrow button that morphs on hover into a pill with a marquee label.",
+  "LANDING / footer: a bookend sign-off word that mirrors the hero greeting (could be set in Pinyon Script for warmth). Below it, three columns: big links, small social links, newsletter input with a round magenta submit. Add a curtain reveal under the last section.",
+  "GLOBAL / header: fixed 70px header with a progressive blur band instead of a solid bar. Centred 16px links; pill CTA that inverts with the section theme (cream pill on green, green pill on cream). Mobile: wordmark plus a 'Menu' pill that opens a 32px stacked link sheet.",
+  "GLOBAL / grid tokens: 40px desktop margin with a 1360 content box, 12 columns and a 16px gutter. Mobile: 20px margins, 4 columns, 8px gutter. Section padding of 116px and 197px. Heading-to-content gap of 60px. Keep one left axis (x=40) for logo, headings, cards and footer; do not drop to 24px in the footer as Huge does.",
+  "GLOBAL / two-tone headings: project or article name at 100%, descriptor at 55–60% opacity in the same size. Combine with uppercase tracked labels and Fragment Mono for dates, read-times and metrics.",
+  "WORK page / index: a 'Work.' 145px heading with the project count in Fragment Mono. Cards at ≈2:1 (desktop) and portrait (mobile), each on an art-directed flat ground drawn from the palette. Name plus one-line outcome sits bottom-left with 32px padding. Use pill chips (translucent, 44px tall, radius 999) for sector and service filters, styled like Huge's 'Ideas' / '1 min read' tags.",
+  "WORK page / case study: reuse the sticky stacked-card deck as the narrative spine. Five cards for Challenge, Observation, Idea, Execution and Outcome, numbered 01–05 in Fragment Mono magenta, each with a one-line headline plus body and media. Outcome card: big Fragment Mono metrics.",
+  "WORK page / 'more work' rail: a short (≤2 viewport) radial or arc marquee of square project cards at the end of a case study, as a playful way to move to the next project."
+ ],
+ "avoid": [
+  "Scroll-jacked length: the horizontal work gallery is pinned for 6500px (≈7 viewports for 5 projects) and the radial marquee for 3824px. Cap pinned sections at about 2–3 viewports, or use native swipe or horizontal scroll with visible progress.",
+  "The PiP showreel covers content: it hides the CoinTracker descriptor (frame 05), the Google title (frame 11), and the solution card subtitles and right edges (frames 18–23). Keep it clear of text, make it minimisable, and hide it over dense sections.",
+  "Low contrast: 50%-opacity grey descriptors over beige and pale imagery (frame 05, frame 11), and the 50% grey solutions lede on black (frame 17). Keep descriptor contrast at or above 4.5:1 against the Aestheticks palette.",
+  "Turning the whole page near-black after the first screen kills warmth. Aestheticks should keep one shared ground and use deep green as its 'dark' mode rather than black. Limit theme flips to one deliberate transition.",
+  "Every h2 at the same 145.6px flattens hierarchy, since all sections shout equally. Vary the scale between section openers and supporting statements.",
+  "Rotated radial cards (±15–20°) make statements hard to read. If you use the arc, keep text upright or short.",
+  "Cropping: work cards crop product and people images heavily inside the 2:1 frame, and a card slides off the viewport mid-image. Aestheticks must not crop photos; art-direct grounds and use contain-fit or purpose-made aspect ratios.",
+  "Mobile: the 68px statement wraps to 4 lines with a lot of empty space, and the footer uses a 24px margin that breaks the 20/40 axis. Keep the axis consistent.",
+  "Do not copy Huge's assets or signature devices: the inflated 3D letter, the 'Hello.' / 'Bye.' wording, Matter typeface, the full-stop-on-everything voice, or their magenta-on-black scheme. Adopt only the structures (PiP reel, route list, sticky stack, bookend sign-off)."
+ ]
+}

@@ -1,0 +1,218 @@
+{
+ "group": "Sandwich home + RNO1 about/services/connect",
+ "framesRead": 81,
+ "perSite": [
+  {
+   "site": "sandwich.co (home)",
+   "overallArtDirection": "Pure white ground (#FFF), black type (#000 is 752 of the colour samples), and full-bleed cinematic video (27 <video> elements, 5 <img>) carrying the emotion. The only colour comes from a 7-hue rainbow taken from the logo: yellow rgb(246,190,0), green rgb(151,215,0), teal rgb(0,171,132), blue rgb(0,163,224), indigo rgb(84,97,200), magenta rgb(199,36,177), red/orange. It appears only as thin bars, underlines and stripes, never as fills. Contrast is high. Density is low: each section is one statement, one paragraph and one strip of proof. Copy is in charge: the headlines are spoken sentences ('This should be simple.', 'We got numbers too.', 'What's good?'), and the video works as atmosphere behind them.",
+   "gridAndAlignment": "1440 canvas with one main text axis at x=144 (10% margin). Every paragraph sits at x=144 with w=806 (≈56% of the viewport, about 85–95 characters per line at 22px). Headline plates start at x=74, so the heading text inside lands on x=144 (≈70px inner padding) and lines up with the body. Section headings are left-aligned on that axis. Only the hero is centred (h1 w=1440, text centred; the intro paragraph sits at x=468 w=504). Media is full-bleed at 1440. The work strips are 3×480px tiles with 0 gutter. Sections are tall (1082–1444px) with padding-bottom 115px. There is roughly 240–300px of empty white under each CTA link before the next video (scroll-02, -05, -07), which is deliberate breathing room but reads as a gap. The right ≈40% of every text section stays empty, so the layout is asymmetric and left-weighted. The footer has 4 columns at x=144 / 451 / 686 / 921.",
+   "typography": "Display: Averta 900, h1 90px / lh 180px / ls -2.25px (-0.025em), centred. Section headings are also 90px/900 with ls -2.16px, split into line spans (line1/line2, ≈99px line pitch). Body: brixsans 400 at 22px / 30.8px (1.4). Intro copy: brixsans 300 at 18/24.3. Aside: 14px/300 grey ('That sentence is for the robots. Hi, robots.'). Nav and labels: Averta 14px uppercase, ls 2px. CTA labels are 'SEE OUR' in regular plus 'WORK' in black weight, ≈13px with ≈2px tracking. Footer CTA ≈50px: light 'Ready to get started?' then black-weight 'Get in touch →'. On mobile everything is scaled by vw: h1 drops to 23.4px, section headings to 27.3px, body to 18/25.2 and the intro to 16/21.6. The headline-to-body ratio falls from about 4:1 to 1.5:1.",
+   "navigation": "Hidden on load: the nav links sit at y=-77 and no header shows in intro or scroll-00/01. After the hero (scroll-02 on) a fixed 80px black bar appears. It holds the full-colour logo tile at x≈18 (44px), uppercase links WORK / CLIENTS / ABOUT / CONTACT at 14px with ls 2px, white, ≈30px apart from x=90, and a search icon. On the right is 'Get in touch →' in ≈22px Averta 900 white with an arrow; it is the only bold item in the bar. The bar stays put through the footer and does not hide on scroll down. On mobile the same 80px black bar holds the logo plus a 3-line hamburger (≈40px). The overlay menu uses 22px uppercase links with ls 3px and 60px line-height, centred.",
+   "sections": [
+    {
+     "order": 1,
+     "name": "Intro / hero",
+     "layout": "Centred stack. Logo tile ≈120×124 at y≈210, h1 90px at y≈415–490, two-line subhead 22px light at y≈560 and 595 ('We make commercials. The kind people like. / Scroll down to see some.'). Then a dotted vertical line (2px dots every ≈15px) runs from y≈650 off the bottom of the viewport. Everything above the fold is white.",
+     "components": "Logo, h1, two-line witty subhead, and the dotted scroll-cue line. No nav and no CTA.",
+     "frames": "desktop intro-0/1/2, scroll-00; mobile scroll-00",
+     "motionOrInteraction": "intro-0 (0.6s): a 14px multi-colour segmented frame runs around all 4 viewport edges (indigo top, green/teal left, red right, yellow/orange bottom). By intro-1 (1.6s) it has retracted, and the dotted line has drawn down while the subhead settled ≈8px upward (595 vs 603). Inferred: a load 'curtain' border wipe, then the dot line draws in and the text fades up."
+    },
+    {
+     "order": 2,
+     "name": "SEO / robots aside",
+     "layout": "Centred 504px paragraph (18px/300) at x=468, plus a 14px grey aside centred below. It sits between the dot line and the first video.",
+     "components": "A plain descriptive sentence ('...video production company that makes launch and explainer films... like Slack, Airbnb and Square'), then the joke aside 'That sentence is for the robots. Hi, robots.'",
+     "frames": "desktop scroll-01; mobile scroll-01/02",
+     "motionOrInteraction": "None visible."
+    },
+    {
+     "order": 3,
+     "name": "Feature: 'This should be simple.'",
+     "layout": "Full-bleed 16:9 video (≈1440×810 desktop). A white headline plate rises out of the video's bottom edge at x=74; it is stepped, with line 1 wider (to x≈671) and line 2 narrower (to x≈609). The 90px headline sits inside with a segmented colour underline bar (≈18px tall, 4–6 coloured segments) behind the baseline of each line. Below is the 22px body at x=144 w=806, then the CTA ≈60px further down.",
+     "components": "Stepped white plate, rainbow-segment underline (a different colour order on each line), body paragraph, and a CTA made of a 36px outlined 'toast-face' icon plus 'SEE OUR WORK' (≈13px, tracked, last word bold).",
+     "frames": "desktop scroll-01/02, hover-1-before/after",
+     "motionOrInteraction": "Video autoplays muted. In hover-1 the toast icon fills yellow rgb(246,190,0) and the face changes expression (wink/eyes); the label does not change. Underline colour sequences vary between frames (scroll-02 vs hover-1), so the bars cycle or re-randomise."
+    },
+    {
+     "order": 4,
+     "name": "Multi-feature: 'We're tech-obsessed filmmakers at heart.' + work strip",
+     "layout": "Same plate-over-video pattern with a 2-line heading (plate to x≈1038). Body at x=144. Then a full-bleed carousel of 3×480px tiles (≈480×270, 16:9), 0 gutter, with 3 dash-pagination bars (30×3px, black active, grey inactive) centred 12px below.",
+     "components": "Work tile: video thumbnail, a dark bottom gradient, and a caption at 10px inset bottom-left, white 18px: client in black weight + title in regular ('Perplexity Hall of Questions').",
+     "frames": "desktop scroll-03/04, hover-2-before/after; mobile scroll-02/03",
+     "motionOrInteraction": "Tiles autoplay video. In hover-2 the first tile (the reel) keeps cycling client logos (Uber to Calendly). No scale, border or overlay change on hover."
+    },
+    {
+     "order": 5,
+     "name": "Feature: 'We got numbers too.'",
+     "layout": "Plate-over-video again (plate x=74 to 1024). Body 2 lines, then CTA 'SEE OUR CASE STUDIES'. About 230px of empty space follows.",
+     "components": "Same plate, underline, body and toast CTA.",
+     "frames": "desktop scroll-05; mobile scroll-04",
+     "motionOrInteraction": "Video background (dog shot)."
+    },
+    {
+     "order": 6,
+     "name": "Multi-feature: 'Sandwich Not Sandwich' + strip",
+     "layout": "Darker, moodier full-bleed video, plate (x=74 to 1164), 4-line body, then a 3×480 strip with 2 dash pages and the CTA 'SEE MORE EXAMPLES'.",
+     "components": "As above.",
+     "frames": "desktop scroll-06/07; mobile scroll-04/05",
+     "motionOrInteraction": "Autoplay video."
+    },
+    {
+     "order": 7,
+     "name": "Multi-feature: 'What's good?' + recent strip",
+     "layout": "Plate (x=74 to 754), 2-line body, then a 3-tile strip with 3 dash pages.",
+     "components": "Captions 'Robot.com Hello, Robot', 'Brex Spend Smarter'.",
+     "frames": "desktop scroll-08/09; mobile scroll-06",
+     "motionOrInteraction": "Autoplay."
+    },
+    {
+     "order": 8,
+     "name": "Footer CTA + footer",
+     "layout": "A 14px full-width segmented rainbow stripe (6 hues) tops a black footer (h=579). A centred ≈50px CTA line sits ≈150px below the stripe. Then 4 columns: wordmark plus address (22px) at x=144, uppercase nav at x=451 (14px, ls 2px, 31px pitch), category links at x=686 (22px), and 'Follow @sandwichvideo' (36px/900) plus 4 social icons (≈40px) at x=921.",
+     "components": "Rainbow stripe, mixed-weight sentence CTA with arrow, wordmark, link lists, social icons.",
+     "frames": "desktop scroll-09/10; mobile scroll-06/07",
+     "motionOrInteraction": "The stripe segment order differs between scroll-09 and scroll-10 (orange-led vs yellow-led), so the stripe animates or shifts."
+    }
+   ],
+   "mobileAdaptation": "390px wide with 30px side padding (text x=30, w=330). Videos drop to 16:9 letterboxed inside taller black blocks (≈390×280 black, with the video ≈220 tall). The headline plate keeps the overlap (x≈12) but the heading shrinks to 27.3px, and the underline bars stay. Section padding-bottom drops from 115 to 60px. Carousels show 1 tile per view (390×220) with up to 9 dash bars. The hero is centred with the h1 at 23.4px, so the hierarchy goes weak. The footer CTA becomes a single ≈16px line. The black nav bar plus hamburger is fixed.",
+   "standoutDetails": [
+    "Copy as the design. Headlines are conversational, first-person, self-deprecating sentences, and the robots aside makes the dull SEO sentence part of the joke.",
+    "The stepped white plate overlaps the bottom of the full-bleed video, tying each image to its headline and keeping the type left-aligned to the x=144 axis.",
+    "Brand colour is rationed to segmented underline bars and stripes, so the palette stays recognisable without tinting the photography.",
+    "The CTA icon is a tiny mascot (toast face) that fills with brand yellow and changes expression on hover. A micro-interaction carries the personality.",
+    "The nav is hidden until the hero has been read, so the first viewport is all greeting and no chrome.",
+    "A load-time coloured border wipe (≈1s) gives a branded 'curtain' without a preloader screen.",
+    "Every claim is followed right away by visual proof: a strip of 3 real work tiles with Client (bold) and Title (regular) captions."
+   ],
+   "workCardsOrProjectPresentation": "Full-bleed, gutterless 3-up strips of 480×270 (16:9) autoplay video tiles. Caption is bottom-left at 10px inset over a dark gradient: client name in black weight plus title in regular, white ≈18px. Pagination is 30×3px dashes. There are no tags, years or services on the card, and no hover zoom; the video playback is the hover reward. Each strip sits under a themed claim (craft, results, range, latest), so proof is grouped by argument rather than by category filter."
+  },
+  {
+   "site": "rno1.com (about / services / connect)",
+   "overallArtDirection": "Dark Framer build. Grounds alternate between pure black #000 and charcoal rgb(29,28,31), section by section. Giant condensed uppercase display type is set in low-contrast grey rgb(87,91,95), so it reads as texture rather than headline. Body is grey rgb(119,124,129) with white lead phrases. The single accent is violet rgb(151,71,255), used on the Connect button, 3D icon objects, the avatar ring, the slider track and the hover arrow disc. Imagery is sparse: square team portraits on a light grey studio ground, a few rounded project photos, and spinning 3D extruded logo glyphs. The mood is corporate-confident, quiet and very spacious. Type dominates imagery.",
+   "gridAndAlignment": "Outer margins 32px (content 1376). The base grid is 3 columns of 442.66px with a 24px gutter (team grid framer-viiapz: '442.656px ×3', gap 80px row / 24px col). Primary text axes are x=32 (display, hero copy, footer) and x≈621 (all right-column narrative: h3s, body, services lists, w=707, ending ≈x=1328). The approach and services sections are a 2-column split: an object or image in x=32–527 (≈495w), copy from x=621. The benefits grid is 2 columns of 388px with a 64px gap and 80px row gap, starting x=511, so it is offset right. The team grid is staggered: row 1 uses columns 2–3 (x=499, 965), row 2 columns 1–2 (x=32, 499), row 3 columns 2–3 plus a 'join us' tile. Section padding is 120–220px vertical (about header 180/220, team 120, approach 32/220). Recent-wins cards are 380×380 with a 16px gap, overflowing the right edge.",
+   "typography": "Display: a custom condensed grotesque (font-family '.'), uppercase, weight 400, colour #575B5F. Sizes: h1 362px / lh 325.8 (0.9), section h2 180px / lh 165.6 (0.92) with ls 1px, 'OUR APPROACH' 316px, footer 'LET'S / CHAT' 330px, benefit numerals 01–04 at 180px. Body: Saans Regular. Hero lead 24/36 with ls -0.48px (-0.02em), w=764 (about 60 chars). Narrative 20/30 with ls -0.4px. Names 20/32.8 white with role 20px grey. Service h3 24/36 white, sub-items 20/30 grey on a 38px pitch. Nav 16/26 with ls 0.32px. Two-tone paragraphs: the first clause is white and the rest #777C81. On mobile: display 232px for the marquee hero, h2 110px / lh 90.2 (0.82), h3 benefits 116px, and body stays 20–24px.",
+   "navigation": "Desktop: transparent bar. Logo wordmark at x=32 y≈52, links Services / Work / About / Blog at 16px white spaced ≈48px, and a violet filled 'Connect' button (112×46, radius ≈8px) at the right edge, x=1296–1408. It is not sticky: it is absent from every scroll frame after 00. Mobile: logo plus a text 'Menu' button. The header node sits at y=-104, so it hides on scroll down and probably reappears on scroll up.",
+   "sections": [
+    {
+     "order": 1,
+     "name": "Page hero (ABOUT / SERVICES / GET IN TOUCH)",
+     "layout": "Display word at x=32, top at y=180–300, 362px tall. The About page adds a 3D spinning badge ≈310px wide on the right (x≈945–1258). Lead paragraph at x=32, y≈706, w=688–764. About also has an outlined 'Our Services' button (178×56, 1px white border, radius 8) about 100px below. The Services hero ground is charcoal; About and Connect are black.",
+     "components": "Giant word, 3D object (About), two-tone lead paragraph, outline button.",
+     "frames": "about intro-0/1/2, scroll-00/01; services intro-0/1/2, scroll-00; connect intro-0/1/2, scroll-00",
+     "motionOrInteraction": "Per-letter masked rise. At 0.6s the letters are clipped by a mask line at the cap-top (y=218/300) and staggered, with left letters fully up and right letters still rising and tilted ('SERVIC' visible, 'E' and 'S' partial). Complete by 1.6s. The About badge rotates in 3D across frames (US coin, smiley face, edge-on disc). The lead paragraph fades from ≈40% to its two-tone state."
+    },
+    {
+     "order": 2,
+     "name": "About: Team leads",
+     "layout": "Charcoal section. 'OUR TEAM LEADS' 180px at x=32. Story paragraph at x=621 w=707 (20/30, first sentence white). Then the 3-column staggered portrait grid. Tiles are square, ≈442×442 with ≈8px radius, on a light grey ground rgb(212,213,218). Name and role sit below with a ≈24px gap. The last tile is a black 'Want to join us? / Drop us a line' card in the same square size.",
+     "components": "Portrait card (square, radius 8, name white 20px, role grey 20px) and a recruitment card.",
+     "frames": "about scroll-01..04; mobile scroll-02..06",
+     "motionOrInteraction": "Scroll-scrubbed text colour on the story paragraph: words further along are darker until scrolled past (mobile scroll-02 shows a white-to-grey-to-near-black gradient across lines). On mobile the join card is violet filled with the email, so on desktop it likely turns violet on hover."
+    },
+    {
+     "order": 3,
+     "name": "About: Our Approach",
+     "layout": "Black. 'OUR APPROACH' 316px edge to edge (x=32–1408). Then 4 rows, each with a violet 3D glyph (≈340px) at x≈80–480 and copy at x=621: an h3 24px white plus 20/30 grey body, ≈3 lines. There is ≈250px between rows, and the final row has an outline button.",
+     "components": "3D extruded violet logo fragments (smiley, R, star, cross) and statement headings ('Vendor no more – we're part of your Team.', 'R is for real results.').",
+     "frames": "about scroll-05..07; mobile scroll-08..10",
+     "motionOrInteraction": "The 3D glyphs rotate on their y-axis as you scroll (seen face-on, edge-on and three-quarter across frames)."
+    },
+    {
+     "order": 4,
+     "name": "Services: service lines (REVOLVE / RYDE / CUSTOM)",
+     "layout": "Black. Left: a project image ≈495×330 (3:2, radius 8) at x=32 with caption 'Client' white plus descriptor grey (20px) 25px below. Right at x=621: the line name at 180px, a 20/30 description, then groups. Each group has an 8px white square bullet at x≈603 (hanging, outdented 18px), an h3 24px white, and sub-items 20px grey on a 38px pitch, with ≈100px between groups. CUSTOM swaps the image for a violet 3D globe and adds a 'Let's discuss' outline button.",
+     "components": "Square-bullet hanging list, client caption pair, image card, outline CTA.",
+     "frames": "services scroll-01..05, hover-0/1 before/after; mobile scroll-02..06",
+     "motionOrInteraction": "List items enter with a stagger: lower items sit more indented to the right (621 to 659px) and at lower opacity, sliding left and fading in. On hover the image card insets by ≈10px (frame scales down to ≈0.96 and the corners keep their radius) and an 80px violet circle with a white arrow appears centred."
+    },
+    {
+     "order": 5,
+     "name": "Services: Benefits 01–04",
+     "layout": "Charcoal. A 2-line 180px heading at x=32. A 2×2 grid at x=511 (columns 388px, gap 64 col / 80 row): numeral 180px grey, then an h3 22px white and 3 lines of body at ≈17px grey.",
+     "components": "Giant numerals as section counters.",
+     "frames": "services scroll-06/07; mobile scroll-08..10",
+     "motionOrInteraction": "None visible beyond the reveal."
+    },
+    {
+     "order": 6,
+     "name": "Services: Recent Wins",
+     "layout": "Black. Two-tone lead at x=32 w≈700. Then a horizontal row of 380×380 cards (bg rgb(29,28,31), radius ≈12, gap 16) bleeding past the right edge. Each card has the logo top-left at 24px inset, a 20px white headline ('Fluxa Acquired by Emerson') and an uppercase grey tag bottom-left ('ACQUISITION', 'INVESTMENT').",
+     "components": "Outcome cards with a category tag.",
+     "frames": "services scroll-07..09; mobile scroll-10",
+     "motionOrInteraction": "The overflow implies drag or horizontal scroll, or a marquee."
+    },
+    {
+     "order": 7,
+     "name": "Connect: contact + enquiry form",
+     "layout": "Black. Left column x=32 holds 'Have a question?' / email and 'Speak to someone?' / phone (20px white over grey) and is sticky (it stays at y≈97 through scroll-01/02). Right column x=604–1408 (w=804) holds rounded charcoal cards (radius ≈24). Card 1: a 120px circular avatar on violet, name 16px grey, 'Chat with our founder.' 24px white, and a violet 'Book a call' button. Card 2: a two-tone lead ('Let's Create Radical.' white, rest grey), 'You're Interested In' with pill chips (h≈50, radius full, 1px grey border, 16px grey text, 16px gaps, wrapping), a 2-column field grid (350px each, 24px gap; label 20px white above each input; inputs h58, radius 8, 1px border), a budget range slider (violet fill, white 28px knob, min/max labels '$25,000' / '$500,000+', live value in the label), a textarea h155, a select h58, and a right-aligned outline 'Submit' (101×46, radius 8).",
+     "components": "Founder card, service chips (multi-select), labelled inputs, budget slider, textarea, select, outline submit.",
+     "frames": "connect scroll-00..02; mobile scroll-00..04",
+     "motionOrInteraction": "Sticky left column. The chips presumably toggle to a filled state."
+    },
+    {
+     "order": 8,
+     "name": "Connect: Find us in + closing card",
+     "layout": "Charcoal. Image ≈500×333 radius 8 at x=32. 'FIND US IN' at 180px at x=613, 'Meeting Locations' 24px grey, and a 2-column city/address list (city 22px white, address 20px grey; columns at x=613 and 970). Then a black rounded panel (x=32–1408, radius ≈24) with a two-tone statement left, a violet 3D hexagon glyph right, and an outline button.",
+     "components": "Location list, rounded statement panel.",
+     "frames": "connect scroll-03..05; mobile scroll-04..06",
+     "motionOrInteraction": "The 3D glyph rotates."
+    },
+    {
+     "order": 9,
+     "name": "Footer LET'S / CHAT",
+     "layout": "Charcoal, h=632. 'LET'S' at x=32 and 'CHAT' at x=1001, both 330px, pushed to opposite edges. A 4-column info row below: contact at x=32, then Go to / Follow us / Legal at x=720 / 953 / 1185 (20px, white heads, grey links, 34px pitch). Wordmark bottom-left.",
+     "components": "Split display word, link columns. On mobile a violet 64px arrow disc sits between LET'S and CHAT.",
+     "frames": "about scroll-08; services scroll-09; connect scroll-05; mobile about scroll-12/14, services 12, connect 08",
+     "motionOrInteraction": "The letters of 'CHAT' animate in one by one with rotation (the A tilted and the T clipped in all desktop frames). It is scroll-triggered."
+    }
+   ],
+   "mobileAdaptation": "20px side padding (w=350). The hero display word becomes a horizontal marquee: 3 copies of 'ABOUT US' / 'SERVICES' at 232px (x=-477, 132, 740), so only a fragment ('US', 'ES', 'TOUCH') is visible at any moment. h2 is 110px with 0.82 line-height and wraps to 2 lines ('OUR TEAM / LEADS'). The 3-column team grid becomes 1 column (gap 64). Service images move below their lists. The form becomes full width with chips stacked inside their own rounded card and a full-width pill Submit (radius full). The header hides on scroll. The footer stacks with links at 20px on a 41px pitch. Scroll-scrubbed paragraph highlighting is much more visible on mobile.",
+   "standoutDetails": [
+    "Two-tone paragraphs: the lead clause is white and the rest is muted grey, so a skim reads only the claim and a full read gets the argument.",
+    "Display type in a near-ground grey (#575B5F on #000/#1D1C1F) at 180–362px works as architecture and section signage without shouting. It only works because the body copy carries the contrast.",
+    "Per-letter masked rise with stagger and slight rotation on every display word, including the footer 'CHAT', gives the whole site a single motion signature.",
+    "A hanging 8px square bullet outdented 18px from the text axis keeps the service lists flush on x=621.",
+    "Staggered (checkerboard) team grid instead of a full 3-column block, plus a recruitment tile occupying a portrait slot.",
+    "Founder 'chat with our founder / Book a call' card above the form makes the enquiry personal before it gets bureaucratic.",
+    "Budget slider with live value and min/max labels in place of a dropdown. Chips for service interest.",
+    "Hover on project imagery shrinks the frame inward and reveals a violet arrow disc, an inset rather than a zoom.",
+    "The sticky contact column on Connect keeps email and phone visible the whole way down a long form."
+   ],
+   "workCardsOrProjectPresentation": "The services page uses single project cards as proof next to each service line: a 3:2 image with ≈8px radius and a caption on one line, client name in white plus a one-line descriptor in grey (20px). Hover insets the frame and shows an 80px violet arrow disc. The Recent Wins cards are 380×380 squares with logo, outcome headline and uppercase category tag; they show results rather than visuals. No filters were seen."
+  }
+ ],
+ "adoptForAestheticks": [
+  "LANDING hero (from Sandwich): a centred plain-spoken greeting with no nav chrome above the fold. Montserrat 800 at ≈88–96px with ls -0.025em, then a 2-line Mulish subhead at 20–22px where line 2 is a wry turn. Add a drawn scroll cue (a Fragment Mono dotted line or a Pinyon Script 'scroll on' flourish). Reveal the nav only after the hero (an 80px bar, deep green #11574A, cream links at 13–14px uppercase with ls 0.14em, right-side CTA 'Let's talk →' in Montserrat 800).",
+  "LANDING load moment: a ≈1s branded edge wipe in place of a preloader, with a 10–14px frame in the 4 brand colours (green, magenta, lime, pink) that retracts as the hero text fades up 8px. It must finish by 1.2s.",
+  "LANDING observational humour as microcopy: one small 14px muted aside under the SEO sentence (Sandwich's 'for the robots' device), written in Aestheticks' own Mumbai voice. Keep it to one joke per section so the wit stays rationed.",
+  "LANDING feature sections (Sandwich plate pattern): a full-bleed 16:9 film or photo, with a cream #EADFC4 headline plate rising out of its bottom edge at x≈5% and stepped to the length of each line. Inside it, a Montserrat 800 headline at 72–90px. Under each line put a segmented underline bar ≈14–18px tall in green, magenta, lime and pink, behind the descenders. This becomes Aestheticks' signature in place of Sandwich's rainbow.",
+  "LANDING single text axis: put all section headings, body and CTAs on one left axis at 10% (x=144 at 1440) with body at w≈800 (Mulish 20–22px / 1.4). Leave the right ≈40% empty so the page feels editorial and confident.",
+  "LANDING claim-then-proof rhythm: each section makes one claim (headline plus 2–3 lines), then shows a gutterless full-bleed 3-up strip of 16:9 work tiles. Captions sit bottom-left at 12px inset on a soft dark gradient: Client in Montserrat 800 plus project title in Mulish regular, cream. Pagination is 30×3px dashes in magenta and cream at 30%.",
+  "LANDING 'We got numbers too' moment: a results section where the proof is Fragment Mono numerals (e.g. reach or uplift figures) at 120–180px in a 2×2 grid offset to the right half (RNO1 benefits grid: columns ≈388px, gap 64/80), each with a Montserrat 20px label and 2 lines of Mulish.",
+  "LANDING two-tone paragraphs (from RNO1): the first clause in full-strength ink (deep green on cream, or cream on green) and the rest at ≈60% opacity. Optionally scrub the brightening word by word on scroll, with a no-JS fallback to full opacity.",
+  "LANDING CTA links with a mascot micro-interaction: an outlined 36px brand glyph next to 'SEE OUR WORK' (12–13px uppercase with ls 0.15em, last word bold). On hover the glyph fills magenta #E03890 and its expression changes or it gives a little wink.",
+  "LANDING services summary (RNO1 services list): service name in Montserrat at 48–64px on the right column axis (≈43% from the left), a two-tone description, then sub-services as a hanging list with 8px square bullets in lime, outdented 18px so the text stays flush, Mulish 18–20px on a ≈38px pitch. Pair each with one 3:2 rounded (8px) project image on the left and a 'Client · one-line descriptor' caption.",
+  "LANDING footer: a 12px four-colour brand stripe, then a big mixed-weight sentence CTA ('Got a brief? Let's make it ← interesting →' pattern: light plus 800 with an arrow) at ≈48px. Optional RNO1-style split display ('LET'S' left / 'TALK' right at ≈20vw) with per-letter staggered rise, in a low-contrast tone such as #11574A on #0C3F35.",
+  "LANDING / WORK motion signature: a per-letter masked rise with 40–60ms stagger and slight rotation on the large display words only, finishing within 1.0s. Use one easing everywhere so it reads as a single system.",
+  "WORK index: 16:9 or 3:2 rounded (8px) cards in a 2-column grid (gutter 24px, the RNO1 12-column logic at 32px margins). Card anatomy: image, then 'Client' in Montserrat 800 cream/green plus a one-line idea in Mulish muted, then 2–3 uppercase discipline labels (11–12px, ls 0.15em). Hover insets the frame ≈10px and reveals a 64–80px magenta disc with a cream arrow. Filters are pill chips copied from the RNO1 form chip style (1px border, radius full, 16px), with lime fill when active.",
+  "WORK case page structure: label the five stages (Challenge, Observation, Idea, Execution, Outcome) with small Fragment Mono counters ('01 / Challenge') and use a Sandwich plate headline per stage. Write each stage's body as a two-tone paragraph: the insight sentence at full strength, the explanation muted. Set the Observation stage as a large Pinyon Script pull-quote in magenta.",
+  "WORK outcome block: RNO1 'Recent Wins' square cards (≈380px, radius 12, dark green ground) with the metric in Fragment Mono at 56–72px, a 20px headline and an uppercase outcome tag at the bottom-left (REACH / SALES / LAUNCH). Lay them out as a horizontally scrollable row that bleeds off the right edge to signal there are more.",
+  "CONTACT / landing enquiry block (RNO1 connect): a sticky left column with email, phone and WhatsApp; a right rounded card (radius 24) that starts with a founder card (100–120px avatar on a magenta disc, 'Chat with our founder' and a 'Book a call' button); then service chips, 2-column labelled inputs (h56, radius 8), a budget slider in INR with live value and min/max labels (Fragment Mono for the figures), a goals textarea, and Submit. On mobile, full-width fields and a full-width pill submit.",
+  "ABOUT-type content on landing: a staggered team grid (rows offset by one column) with square portraits on a light pink #F3B9DD or cream ground, name in Montserrat 20px and role in Mulish muted, with the last tile a 'Want in? Drop us a line' card that turns magenta on hover or tap.",
+  "Mobile: keep side padding at 20–24px. Do not vw-scale the headline down to ≈23px as Sandwich does; clamp the h1 to at least 40px and section heads to at least 34px. Move images below their lists (RNO1). Turn work strips into 1-up swipe carousels with dash pagination. Keep a slim nav that hides on scroll down and returns on scroll up."
+ ],
+ "avoid": [
+  "Sandwich's 7-colour rainbow as is. It belongs to their logo and would clash with Aestheticks' 4-colour palette. Use only green, magenta, lime and pink segments.",
+  "27 autoplaying videos on one page (Sandwich). It is heavy on mobile data in India. Use poster images and play on hover or when in view, at most one hero video.",
+  "Vw-only type scaling (Sandwich mobile h1 23.4px, section heads 27.3px). The hierarchy collapses and the greeting loses its punch; use clamp() with sensible floors.",
+  "Dead white gaps of ≈240–300px after each CTA (Sandwich scroll-02/05/07). They read as unfinished on a 900px viewport; keep spacing to ≈120–160px or fill it with proof.",
+  "RNO1's low-contrast grey display type (#575B5F on #000, ≈2.4:1) as the only heading. Fine as decoration, but Aestheticks' warmth needs real colour contrast for anything that must be read.",
+  "The all-dark, monochrome corporate mood of RNO1. It contradicts 'warm, witty, young-adult'. Keep a cream or green ground and use dark sections sparingly.",
+  "Trademark-heavy buzzword copy ('Radical Digital Experiences™', 'Flexible—Agency Model'). Aestheticks' copy should be plain and observational, as Sandwich's is.",
+  "Mobile marquee heroes that show only a fragment of the word ('US', 'ES', 'TOUCH'). The page title becomes illegible on first view.",
+  "Content that sits at 0 opacity until a scroll or JS trigger (RNO1 lists and paragraphs fade to near-black). It risks invisible content and fails if JS is slow; always fall back to visible.",
+  "A non-sticky desktop nav with no way back up (RNO1). Long pages need a persistent or reappearing nav.",
+  "Copying any brand device literally: Sandwich's toast mascot and 'Hello. We're X.' line, RNO1's violet 3D logo glyphs and the LET'S/CHAT wording. Adopt the patterns and create Aestheticks' own glyph and copy.",
+  "Cookie banners or overlays covering the first viewport. Keep any consent UI to a small corner toast."
+ ]
+}

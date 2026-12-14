@@ -1,0 +1,131 @@
+{
+ "group": "aryz31-work (WORK PAGE presentation and personality reference)",
+ "framesRead": 36,
+ "perSite": [
+  {
+   "site": "ARYZ31 (captured URL is the home page aryz31.co/; its 'OUR WORK / RECENT PROJECTS' block is the work presentation. No separate /work listing was captured)",
+   "overallArtDirection": "Built on Wix. Hard monochrome with bands of contrast. Grounds: black #0F0F0F/#111 with visible film-grain noise (hero, What we do, Years, Clients), pure white (About, In Studio, Talk, footer), and light grey #E2E2E2 used only for the Work band. Inside the work band, colour comes only from project photography. The one accent is an orange ≈#FF5F14 64px fixed circle at bottom-right. Type does more work than imagery: four 186px Monument Extended marquees act as section titles, and 1125px hollow italic numerals fill the Years section. Mood is streetwear/sneaker culture: loud, uppercase, with high contrast between huge display type and 10-15px body. Density is uneven: the 4500px Years section is mostly empty black across 5 consecutive frames (scroll-03 to 07).",
+   "gridAndAlignment": "Full-bleed 1440 with no centred max-width container. Hero grid is 72/216/864/216/72 (metrics). Header grid starts at x=72 (logo x=72; hamburger x=1316 w40, so the right edge is 1356 and the right margin ≈84). Left axes are not consistent: 34 (What we do), 43 (Work heading and cards, IN STUDIO), 58-68 (In Studio, footer), 72 (logo, Years label), 155 (About). The right text column keeps landing near the 50% line: x=720 (work intro, clients para), 740 (about body), 828 (what-we-do body), 775 (contact para). That sets a repeated pattern of heading plus pill CTA on the left half and a 15px paragraph on the right half. Work grid: 2 columns at x=43/740, card width ≈657, gutter ≈40, outer margins 43. In Studio: 3 columns at x=68/552/1055, width ≈412-431, gutter ≈72-84. Clients logos: 5x2, centres ≈203/461/719/977/1235 (≈258 pitch), row pitch ≈140. Footer: 3 columns at x≈68/411/755 (≈343 pitch). Sections are often exactly 900px (100vh).",
+   "typography": "Five display families. (1) Monument Extended Ultrabold: marquees 186px/700 (OUR WORK 185.6px, lh 1.4) and 'IN STUDIO' 207px static. (2) Gobold Hollow Italic: hero outline text and numerals '2' and '7' at 1125px. (3) Bebas Neue: labels and project names, 'RECENT PROJECTS' 36px/50.4, card titles ≈24px, 'YEARS OF EXPERIENCE' 20.7px, all caps. (4) Switzer: About h2 52px/52px (lh 1.0), first line semibold #2F2B36, lines 2-3 light #858585 (two-tone). (5) Helvetica Neue Medium Extended: 25px/35px underlined white statement. Body is Helvetica Light 13.5-15px, lh 1.6, #999 on black and #2F2B36 on white. Eyebrows are Arial 11.7px/700 caps. Mobile: marquees 65px (work marquee 50.3px), About h2 22px/22, numerals 333px, body 10-11px, project titles ≈16px.",
+   "navigation": "64px solid black header (mobile 48px): logo left at x=72, then 'BRAND REVIEW' text CTA at x=1041, a cart '0' and a two-bar hamburger 40x40 on the right. Not sticky: it is gone from scroll-01 onward and never returns or inverts. Persistent fixed UI instead: (a) a rotating circular text badge 'OPEN FOR NEW PROJECTS · LET'S BEGIN NOW', ≈125px at bottom-left (x≈33-160, y≈690-815); its rotation differs in every frame, so it spins continuously, and it stays legible over grey and photos, likely via mix-blend; (b) an orange 64px circle at bottom-right; (c) a custom cursor ring ≈24px. The menu opens as a full overlay (vertical-menu items at 24px).",
+   "sections": [
+    {
+     "order": 1,
+     "name": "Preloader / intro",
+     "layout": "Full-screen black with grain. Wordmark rotated 90° and centred.",
+     "components": "Vertical logo, 4-dot loader that turns into a 48px progress hairline.",
+     "frames": "desktop intro-0/1/2; mobile intro-2",
+     "motionOrInteraction": "Dots at 0.6s, hairline at 1.6s. At 3.2s a #F9F9F9 panel wipes over the left 671px, and hero word 'YOUR' fades from grey #B5B5B5 to white."
+    },
+    {
+     "order": 2,
+     "name": "Hero",
+     "layout": "Split: left 710px grayscale video (sneaker macro), right 730px black. A 186px 'MAKE YOUR BRAND SHINE' marquee runs across both halves at y≈290-420. A 12px blurb sits bottom-right at x=1166 (w216). Height 900.",
+     "components": "Marquee headline, background video, small blurb, rotating badge.",
+     "frames": "desktop scroll-00, full.png; mobile scroll-00",
+     "motionOrInteraction": "Horizontal marquee loop. full.png shows hollow italic text over a different video moment, so the hero changes over time."
+    },
+    {
+     "order": 3,
+     "name": "About / positioning",
+     "layout": "White, 900px. Eyebrow at x=155. Two-tone 52/52 headline in 3 lines (w900). Body offset right to x=740 (w545) ≈40px below. Text link below it.",
+     "components": "Eyebrow, two-tone headline, offset body, underline text link.",
+     "frames": "desktop scroll-01, scroll-02; mobile scroll-01",
+     "motionOrInteraction": "The link is half-clipped in frame, so it uses a line mask reveal."
+    },
+    {
+     "order": 4,
+     "name": "What we do",
+     "layout": "Black, 438px, 720/720 split. Left: eyebrow x=34 plus 25/35 underlined white statement. Right: 14px #999 body at x=828 plus text buttons 'GET STARTED' / 'WHY ARYZ31?'.",
+     "components": "Underlined extended-sans statement, grey body, caps text buttons.",
+     "frames": "desktop scroll-02; mobile scroll-02",
+     "motionOrInteraction": "The last lines are clipped mid-reveal (mask slide-up)."
+    },
+    {
+     "order": 5,
+     "name": "Years of experience (scroll-pinned)",
+     "layout": "4500px black. Pinned Bebas label at y≈175. Hollow '2' (x0-864) and '7' (x651-1440) at 1125px.",
+     "components": "Outline numerals, sticky label.",
+     "frames": "desktop scroll-03 to 08; mobile scroll-04",
+     "motionOrInteraction": "Scroll-scrubbed entry. 4-5 empty viewports before the '7' enters from bottom-right."
+    },
+    {
+     "order": 6,
+     "name": "OUR WORK marquee band",
+     "layout": "#E2E2E2 band at y=6738, 292px tall. 185.6px #0F0F0F marquee edge to edge.",
+     "components": "Marquee used as the section title.",
+     "frames": "desktop scroll-08, scroll-09, hover pairs; mobile scroll-04, scroll-05",
+     "motionOrInteraction": "Right-to-left constant loop, ≈370px shift between the before and after hover frames."
+    },
+    {
+     "order": 7,
+     "name": "Recent Projects grid",
+     "layout": "Header row: 'RECENT PROJECTS' Bebas 36 at x=43, black pill 'SEE MORE' 196x58 at x≈306 on the same line, 15/27 intro at x=720 (w504). Then a 2-col grid at x=43/740, 657 wide, 40 gutter, 6 projects. Row 1 images ≈657x351 (1.87:1); rows 2-3 ≈657x460 (1.43:1). Title ≈16px under the image. Next image ≈63px below the title (≈79px image to image). ≈130px of grey after the last row.",
+     "components": "Frameless image tile (no radius or shadow), Bebas uppercase name only, pill CTA with circled-arrow icon.",
+     "frames": "desktop scroll-09/10/11, hover-0/1/2; mobile scroll-05 to 08",
+     "motionOrInteraction": "SEE MORE hover goes from a black fill to a transparent fill with a 1px outline, and the letters scramble."
+    },
+    {
+     "order": 8,
+     "name": "Clients",
+     "layout": "Black, 1072px. White 186px 'CLIENTS' marquee. Pill 'FILL OUT FORM' at x=262 with a grey para at x=720. 5x2 white logo wall.",
+     "components": "Marquee, pill, monochrome knocked-out logos.",
+     "frames": "desktop scroll-11, scroll-12; mobile scroll-10",
+     "motionOrInteraction": "Marquee loop."
+    },
+    {
+     "order": 9,
+     "name": "In Studio",
+     "layout": "White. Static 207px 'IN STUDIO'. 3 cards with images ≈420x268 (1.6:1), Bebas 24 title, 15/24 caption, bold 'Coming soon' text CTA.",
+     "components": "Editorial BTS cards.",
+     "frames": "desktop scroll-12/13/14",
+     "motionOrInteraction": "Headline captured blurred (blur-to-sharp reveal). Captions clipped on the left (horizontal mask wipe)."
+    },
+    {
+     "order": 10,
+     "name": "Let's talk + footer",
+     "layout": "White. 186px 'LETS TALK WE READY' marquee. Pill 'CONTACT US' at x=262 with a para at x=775. 3-column footer plus copyright at the right.",
+     "components": "Marquee, pill, plain text footer.",
+     "frames": "desktop scroll-14; mobile scroll-10, scroll-11",
+     "motionOrInteraction": "Marquee loop."
+    }
+   ],
+   "workCardsOrProjectPresentation": "Anatomy: a full-colour photo tile (no border, radius or shadow) plus a single Bebas ≈24px uppercase project name 16px below. No category, year, services or results. Aspect ratios change by row: 1.87:1 in the top row, 1.43:1 below. On mobile tiles become portrait/variable (≈328 wide x 414-540 tall). Hover (hover-1, hover-2): the photo cross-fades to a solid #000 panel; a 14/22.4 white description appears at card-x+152 (x=195/892, w433) around the vertical middle, with a white pill 'SEE WORK' ≈200x58 and a circled-arrow icon whose label scrambles. hover-1-before shows the tile mid-fade (blank grey), so it is an opacity transition of ≈300-500ms. No filtering or categories. The listing rhythm is 3 rows x 2, then the SEE MORE pill leads off-page.",
+   "mobileAdaptation": "Header 48px with logo x=20, BRAND REVIEW, cart and hamburger kept. Marquees scale to 65px (work 50px). Two-column splits stack with 20px margins (some blocks at 31px, the CONTACT US pill at x≈4, which is inconsistent). The work header keeps 'RECENT PROJECTS' 22px and a 197x58 pill side by side. Cards become single-column at x=31, w≈328, portrait with variable height, gap ≈38px, titles ≈16px. Hover descriptions and 100x30 SEE WORK pills exist in the DOM (x=107) but are unreachable on touch. There is a ≈230px blank gap before the first card (lazy image, no reserved ratio). Logos go 2-column. The footer stacks into Contact / Locations / Social.",
+   "standoutDetails": [
+    "Marquees replace section headings: one 186px extended-sans loop per section gives the page its personality with almost no copy.",
+    "The card hover replaces the image with an information panel rather than overlaying it, which reads as a deliberate reveal of the project story.",
+    "Pill CTA invert plus letter-scramble on hover is a cheap micro-interaction that feels bespoke.",
+    "Rotating circular 'open for new projects' badge as a persistent, non-intrusive CTA.",
+    "Two-tone headline (dark first clause, grey rest) at lh 1.0 creates an editorial hierarchy within one sentence.",
+    "Grain texture only on the black bands; the white and grey bands are clean, so contrast swaps feel tactile.",
+    "Repeated right-column axis near x=720-775 for supporting paragraphs gives the page an asymmetric but recognisable rhythm."
+   ]
+  }
+ ],
+ "adoptForAestheticks": [
+  "WORK page title as a moving band: replace a static h1 with a full-bleed marquee band. Use Montserrat 800 at ≈clamp(64px, 13vw, 186px) in deep green #11574A on cream #EADFC4, and break the loop with a magenta #E03890 Pinyon Script word such as 'the thinking'. Use one marquee per page, not four.",
+  "Work grid: 2 columns, outer margin 40-48px, gutter 40px. Lead row wide (≈16:9 / 1.87:1), later rows ≈4:3 / 1.43:1, ≈80px image-to-image spacing. Choose the aspect per project so key subjects are never cropped.",
+  "Card metadata under the image: Montserrat 700 caps 20-24px name, plus a Fragment Mono 12px line of sector · year · one outcome metric (e.g. '+38% saves').",
+  "Hover reveal panel: the image cross-fades (≈300ms) to a solid #11574A or #E03890 panel holding a 2-line challenge → idea teaser in Mulish 15/24 cream and a cream pill 'SEE THE THINKING' with a circled arrow. On touch, show the teaser line under the title.",
+  "Section header row pattern: on the left, a caps label and pill CTA on one baseline; on the right, starting at the 50% column, a 15-16px intro (≤500px). Reuse it on landing for services, clients and contact so every supporting paragraph shares one right-column axis.",
+  "Pills: 58px tall desktop / 44px mobile, radius 50px, caps 13-14px bold, circled-arrow icon. Hover inverts to a 1px outline. An optional label scramble under 400ms fits the witty tone.",
+  "Two-tone landing headline: first clause in green Montserrat 700, the continuation in a lighter tint or Mulish light, lh ≈1.0-1.05.",
+  "Fixed rotating circular badge at bottom-left (≈120px): 'OPEN FOR NEW BRANDS · MUMBAI' in Fragment Mono caps (magenta on cream, lime #D2DB76 on green), with reduced-motion support.",
+  "Client logo wall on landing: 5x2, logos knocked out to cream on deep green, ≈258px column pitch.",
+  "Line-by-line mask reveals for headings, plus one blur-to-sharp display word per page, such as the closing CTA.",
+  "Alternate section grounds (cream, deep green, cream). Give the work grid its own tinted ground so project photos carry the colour. Add real film grain on the dark bands only.",
+  "Mobile work list: single column, 20px margins, natural aspect ratios with reserved boxes, titles ≈18px, 40px gaps."
+ ],
+ "avoid": [
+  "The 4500px scroll-pinned numeral section: it produced 4-5 empty viewports. For stats, use at most one viewport with a Fragment Mono count-up.",
+  "Inconsistent left edges (34/43/58/68/72/155px). Use one margin token (48 desktop / 20 mobile) and a 12-col grid.",
+  "Mobile issues: 10-11px body, a pill touching the screen edge at x≈4, and a ≈230px blank gap from lazy images with no reserved aspect ratio.",
+  "Project info that only appears on hover and is invisible on touch devices.",
+  "Five display families. Keep to Montserrat / Mulish / Pinyon Script / Fragment Mono.",
+  "A header that scrolls away with no return. Use a hide-on-down / show-on-up header that inverts per band.",
+  "Copying ARYZ's black/grey/orange palette, outline italic numerals, or repeated 'OUR WORK' wording. Carry over only the patterns.",
+  "Bare-name cards with no sector, year or outcome, which contradicts 'show the thinking'.",
+  "Two competing floating elements (orange bubble plus badge). Keep only one."
+ ]
+}

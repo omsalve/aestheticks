@@ -1,0 +1,492 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Tokens (docs/DESIGN_SPEC.md §1) ───────────────────────── */
+:root {
+  --ground: #eadfc4;
+  --paper: #f4eedf;
+  --sand: #dccfae;
+  --ink: #11574a;
+  --ink-press: #0b3a31;
+  --ink-muted: #3f6158;
+  --ink-muted-lg: #5d8775;
+  --black: #141414;
+  --accent: #e03890;
+  --accent-text: #b8236f;
+  --highlight: #d2db76;
+  --blush: #f3b9dd;
+  --on-ink: #eadfc4;
+  --on-ink-muted: #cfc9ae;
+  --rule: rgb(17 87 74 / 0.18);
+  --focus: #0e2b25;
+
+  --margin: clamp(20px, 4vw, 40px);
+  --gutter: clamp(12px, 1.67vw, 24px);
+  --maxw: 1600px;
+  --section-y: clamp(96px, 12.8vw, 184px);
+  --head-gap: clamp(40px, 4.6vw, 72px);
+  --row-gap: clamp(64px, 6.9vw, 104px);
+  --header-h: 72px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  /* Bounce family (fresh, a little playful). Fallbacks first; real springs via linear() below. */
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1); /* ~12% overshoot: reveals, cards, nav */
+  --ease-bounce: cubic-bezier(0.34, 1.8, 0.64, 1); /* ~27% overshoot: small pops (buttons, script, badge) */
+
+  --f-display: var(--font-display), "Montserrat", system-ui, sans-serif;
+  --f-body: var(--font-body), "Mulish", system-ui, sans-serif;
+  --f-script: var(--font-script), "Pinyon Script", cursive;
+  --f-mono: var(--font-mono), "Fragment Mono", ui-monospace, monospace;
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    /* damped springs (zeta .55 / .38), sampled */
+    --ease-spring: linear(0, 0.038, 0.135, 0.268, 0.417, 0.568, 0.708, 0.831, 0.933, 1.011, 1.067, 1.103, 1.122, 1.126, 1.121, 1.108, 1.091, 1.072, 1.053, 1.035, 1.02, 1.007, 0.998, 0.991, 0.987, 0.985, 0.984, 0.985, 0.987, 0.989, 0.991, 0.994, 0.996, 0.998, 0.999, 1, 1.001, 1.002, 1.002, 1.002, 1.001, 1);
+    --ease-bounce: linear(0, 0.051, 0.182, 0.364, 0.567, 0.767, 0.944, 1.087, 1.19, 1.251, 1.275, 1.266, 1.233, 1.185, 1.13, 1.074, 1.024, 0.983, 0.952, 0.933, 0.925, 0.926, 0.934, 0.946, 0.961, 0.977, 0.991, 1.003, 1.012, 1.018, 1.02, 1.021, 1.019, 1.015, 1.011, 1.007, 1.003, 1, 0.997, 0.995, 0.994, 0.995, 0.997, 0.999, 1);
+  }
+}
+@media (max-width: 767px) {
+  :root {
+    --header-h: 64px;
+  }
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-ink: var(--ink);
+  --color-accent: var(--accent);
+  --font-display: var(--f-display);
+  --font-body: var(--f-body);
+  --font-mono: var(--f-mono);
+}
+
+/* ───────────────────────── Base ───────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 24px);
+}
+/* Lenis owns smooth scrolling; native smooth behaviour would fight it */
+html.lenis {
+  scroll-behavior: auto;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--f-body);
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* film grain is a background layer: media always sits above it */
+  background: url("/grain.png") repeat, var(--ground);
+  background-size: 256px 256px, auto;
+}
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+[data-theme="green"] :focus-visible {
+  outline-color: var(--highlight);
+}
+::selection {
+  background: var(--highlight);
+  color: var(--ink);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.skip-link {
+  position: fixed;
+  left: var(--margin);
+  top: -100px;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--on-ink);
+  padding: 12px 20px;
+  border-radius: 999px;
+  font: 700 12px/1 var(--f-display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+/* The page lifts off the footer (curtain); it needs its own ground */
+.page {
+  position: relative;
+  z-index: 1;
+  display: block;
+  background: url("/grain.png") repeat, var(--ground);
+  background-size: 256px 256px, auto;
+}
+
+/* ───────────────────────── Layout ───────────────────────── */
+.wrap {
+  width: min(100% - 2 * var(--margin), var(--maxw));
+  margin-inline: auto;
+}
+.grid12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+@media (max-width: 767px) {
+  .grid12 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.section {
+  padding-block: var(--section-y);
+}
+.section + .section {
+  padding-top: 0;
+}
+
+/* ───────────────────────── Type ───────────────────────── */
+.d1,
+.d2,
+.d3,
+.h3,
+.d-work {
+  font-family: var(--f-display);
+  color: var(--ink);
+  text-wrap: balance;
+}
+.d1 {
+  font-weight: 800;
+  font-size: clamp(44px, 7.6vw, 112px);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+}
+.d2 {
+  font-weight: 800;
+  font-size: clamp(40px, 6.4vw, 92px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+.d3 {
+  font-weight: 700;
+  font-size: clamp(28px, 3.9vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+.h3 {
+  font-weight: 700;
+  font-size: clamp(22px, 2.2vw, 32px);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+.lede {
+  font-family: var(--f-body);
+  font-weight: 500;
+  font-size: clamp(18px, 1.6vw, 24px);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.body {
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.65;
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+.muted {
+  color: var(--ink-muted);
+}
+.label {
+  font-family: var(--f-display);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.mono {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.eyebrow {
+  color: var(--accent-text);
+}
+.stat {
+  font-family: var(--f-mono);
+  font-size: clamp(48px, 6.4vw, 96px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+/* One script word inside real text. Never below 40px (§8). */
+.script {
+  font-family: var(--f-script);
+  font-weight: 400;
+  font-size: 1.22em;
+  line-height: 0.8;
+  letter-spacing: 0;
+  color: var(--accent);
+  padding-inline: 0.04em 0.08em;
+  display: inline-block;
+  transform: translateY(0.06em);
+}
+[data-theme="green"] .script {
+  color: var(--highlight);
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* script words pop in a beat after their line, then wiggle on hover */
+  html.js:not(.reveal-all) .is-in .script,
+  html.js .hero-rise .script {
+    animation: script-pop 900ms var(--ease-bounce) both;
+    animation-delay: calc(var(--d, 0ms) + 420ms);
+  }
+  .script:hover {
+    animation-name: script-pop, wiggle;
+    animation-duration: 900ms, 600ms;
+    animation-timing-function: var(--ease-bounce), var(--ease-bounce);
+    animation-delay: -10s, 0ms; /* keep the pop finished; only the wiggle plays */
+    animation-fill-mode: both, none;
+  }
+}
+@keyframes script-pop {
+  from {
+    opacity: 0;
+    transform: translateY(0.25em) rotate(-14deg) scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0.06em) rotate(0) scale(1);
+  }
+}
+/* rotate/scale are separate properties, so the wiggle composes with the script's own transform */
+@keyframes wiggle {
+  0%,
+  100% {
+    rotate: 0deg;
+    scale: 1;
+  }
+  25% {
+    rotate: -7deg;
+    scale: 1.06;
+  }
+  60% {
+    rotate: 5deg;
+  }
+}
+.count {
+  font-family: var(--f-mono);
+  font-weight: 400;
+  font-size: 0.16em;
+  letter-spacing: 0.02em;
+  vertical-align: super;
+  color: var(--accent-text);
+  margin-left: 0.2em;
+}
+
+/* ───────────────────────── Buttons & links ───────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 56px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font: 700 12px/1 var(--f-display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition:
+    background-color 200ms var(--ease-out),
+    color 200ms var(--ease-out),
+    transform 600ms var(--ease-bounce);
+  white-space: nowrap;
+}
+.btn:hover {
+  background: var(--highlight);
+  color: var(--ink);
+}
+.btn .arrow {
+  display: inline-block;
+  transition: transform 600ms var(--ease-bounce);
+}
+.btn:hover .arrow {
+  transform: translateX(6px) rotate(-12deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn:hover {
+    transform: translateY(-3px) rotate(-1.5deg) scale(1.03);
+  }
+  .btn:active {
+    transform: scale(0.95);
+    transition-duration: 120ms;
+  }
+}
+.btn--sm {
+  height: 44px;
+  padding: 0 22px;
+}
+.btn--outline {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.btn--outline:hover {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.btn--lime {
+  background: var(--highlight);
+  color: var(--ink);
+}
+.btn--lime:hover {
+  background: var(--on-ink);
+}
+.text-link {
+  font: 700 12px/1 var(--f-display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding-block: 8px;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size 300ms var(--ease-out);
+}
+.text-link:hover {
+  background-size: 0% 1px;
+  background-position: 100% 100%;
+}
+.underline-draw {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat;
+  transition: background-size 300ms var(--ease-out);
+}
+a:hover .underline-draw,
+.underline-draw:hover {
+  background-size: 100% 1px;
+}
+
+/* ───────────────────────── Media plates ───────────────────────── */
+.tint-green {
+  --tint: var(--ink);
+}
+.tint-lime {
+  --tint: var(--highlight);
+}
+.tint-blush {
+  --tint: var(--blush);
+}
+.tint-sand {
+  --tint: var(--sand);
+}
+.tint-paper {
+  --tint: var(--paper);
+}
+
+/* ───────────────────────── Reveal grammar (§1.6) ───────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not(.reveal-all) [data-reveal] {
+    opacity: 0;
+    transform: translateY(56px) scale(0.96) rotate(0.6deg);
+    transform-origin: 50% 100%;
+    transition:
+      opacity 500ms var(--ease-out),
+      transform 1000ms var(--ease-spring);
+    transition-delay: var(--d, 0ms);
+  }
+  html.js:not(.reveal-all) [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+  /* line mask-rise */
+  html.js:not(.reveal-all) [data-rise] .line > span {
+    transform: translateY(110%) rotate(5deg);
+    transform-origin: 0 100%;
+    transition: transform 1000ms var(--ease-spring);
+    transition-delay: calc(var(--d, 0ms) + var(--i, 0) * 80ms);
+  }
+  html.js:not(.reveal-all) [data-rise].is-in .line > span {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js [data-reveal] {
+    transition: opacity 150ms linear;
+  }
+}
+.line {
+  display: block;
+  overflow: clip;
+  /* room for the spring's overshoot and for script descenders */
+  overflow-clip-margin: 0.2em;
+  padding-bottom: 0.04em;
+}
+.line > span {
+  display: inline-block;
+}
+
+/* shared springy keyframes */
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(56px) scale(0.95) rotate(0.8deg);
+  }
+  35% {
+    opacity: 1;
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes num-pop {
+  from {
+    transform: scale(0) rotate(-90deg);
+  }
+  to {
+    transform: none;
+  }
+}

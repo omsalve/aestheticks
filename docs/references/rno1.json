@@ -1,0 +1,161 @@
+{
+ "group": "RNO1: work listing (/work) + case study (/work/reach-talent)",
+ "framesRead": 61,
+ "perSite": [
+  {
+   "site": "rno1.com/work (work listing)",
+   "overallArtDirection": "Dark, two-tone ground: hero band and footer on #1D1C1F (body bg), the work grid sits on pure #000 (section bg rgb(0,0,0)), so the page reads as near-black, then black, then near-black. Type uses only 4 tones: white #FFF (primary), #D4D5DA (pill text), #777C81 (secondary, about 5:1 on black), and #575B5F for the giant display words (about 2.5:1 on #1D1C1F, so the display reads as tonal texture, not loud). The only chroma is violet #9747FF: the Connect button, the hover circle and lazy-load placeholders. Imagery carries all the colour. 24 project tiles, each an environmental mockup (billboards, banners, laptops). Density is low. Type is only big at the top (h1) and bottom (LET'S CHAT). In between it is a quiet image grid with one-line captions.",
+   "gridAndAlignment": "One hard left axis at x=32 for everything: logo (x32), h1 (x32), subline (x32), grid (x32), caption text (x32), footer LET'S (x32). Right edge at 1408 (32px margin): Connect button right edge, grid right edge, CHAT (x1001+w407=1408). Content width is 1376. Work grid: CSS grid 'cols 672px 672px', 'gap 64px 32px' (row 64, gutter 32), 25 children. The second column starts at x736, and its caption text also starts at x736. Row pitch measured 1422 to 1975 = 553px: 448 image + about 41 caption + 64 gap. Hero header h=846 with padding 180/32/32. Grid section padding 24/32/120. Footer h=632, padding 32/32/40. Footer columns: contact block x32; 'Go to' x≈720 (the viewport centre line); 'Follow us' x≈953; 'Legal' x≈1185, about 232px pitch. Hero is asymmetric: h1 is 888 wide (about 62% of viewport) and leaves the right 520px empty.",
+   "typography": "Display: custom condensed grotesk (font-family '.'), weight 400, uppercase. h1 'OUR WORK' is 362px with line-height 325.8px (0.9), normal tracking, colour #575B5F. Footer h2 'LET'S'/'CHAT' is 330px/297px (0.9). Body/UI: Saans Regular, weight 400 everywhere; no bold is used anywhere on the page. Subline is 24px/36px, ls -0.48px (-0.02em), with a two-tone sentence: 'Radical. Results. Recognized.' in white, then 'Check Out…' in #777C81. Card captions are 20px/32.8px: project name in white plus descriptor in #777C81 on the same baseline, separated by a space (name x32, descriptor x151). Nav links are 16px/26px, ls +0.32px (+0.02em). Filter pill text is 20/32 #D4D5DA. Hierarchy comes only from size and white-vs-grey, never weight. Mobile: h1 232px/208.8 (as a marquee); captions drop to 16px/26.24 and stack name over descriptor; subline stays 24/36 and wraps to 3 lines; footer display 233px/209.7.",
+   "navigation": "Desktop: logo (60×24) at x32, y≈40. Links Services/Work/About/Blog are right-aligned, with hit areas 81–111px wide × 46px tall (about 24px horizontal padding) and text 16px white. Connect is a filled #9747FF button, ≈112×46, radius ≈6px, with right edge at 1408. Transparent over the #1D1C1F hero. It hides on scroll-down: it is absent from every scroll frame from scroll-01 on, and metrics show the nav at y=-65/-75, translated off-screen. Mobile: logo at x20 plus the text label 'Menu' (16px, x316); no hamburger icon, and the 'Close' label swaps in when open. Hides on scroll the same way.",
+   "sections": [
+    {
+     "order": 1,
+     "name": "Hero: giant 'OUR WORK' plus two-tone subline",
+     "layout": "Header 846 tall, top padding 180. h1 at y372, 326 tall, left on x32, spanning 888px. Large dead space above (y80 to 372) and right of it. Subline at y778 (≈80px below the h1 bottom), single line, 688 wide.",
+     "components": "Display word in low-contrast grey #575B5F. Subline has a white lead clause and a grey continuation. No image, no CTA.",
+     "motionOrInteraction": "intro-0 (0.6s): letters rise from below a mask clipped at y≈372. Each letter has its own offset (O,U,R almost up; W,O,R,K lower), so it is a per-letter staggered y-reveal. intro-1 (1.6s): settled. Subline: at 0.6s the whole line is grey; by 1.6s the lead clause has turned white, a colour-fill reveal on the lead sentence.",
+     "frames": "desktop intro-0/1/2, scroll-00; mobile intro-0, intro-2, scroll-00"
+    },
+    {
+     "order": 2,
+     "name": "Filter control",
+     "layout": "Centred pill ≈340×72 (x550–890), sitting ≈24px into the black section, ≈24px above the first row of cards. Breaks the left axis on purpose; it is the only centred element on the page.",
+     "components": "Fully rounded pill, bg ≈#1D1C1F on #000, 'All Work' 20px #D4D5DA at left padding ≈24, chevron-up icon at right. Dropdown, so categories are hidden.",
+     "motionOrInteraction": "Not exercised in captures.",
+     "frames": "desktop scroll-01, hover-0/1; mobile scroll-01 (full-width 350×72)"
+    },
+    {
+     "order": 3,
+     "name": "Work grid (24 projects)",
+     "layout": "2 equal columns 672/672, 32 gutter, 64 row gap. Image 672×448 = exact 3:2, radius ≈8px. Caption baseline ≈12px under the image, then a 64px gap to the next row. Last row has a single orphan card (Cirkul) left-aligned, with an empty right column. 120px bottom padding before the footer.",
+     "components": "Card = image + one-line caption (white name + grey descriptor, same size). No tags, year, services or numbering. Lazy-load placeholder is a solid #9747FF block at full tile size (visible in scroll-01/03/04/06/09).",
+     "motionOrInteraction": "Hover (hover-N pairs): the image frame insets ≈13px on every side (672×448 becomes ≈646×430, about 0.96 scale) while the photo inside scales up, a counter-zoom. An 80px #9747FF circle with a white → arrow appears centred on the cursor and follows it. Easing is slow: hover-1-before and hover-2-before still show the previous card mid-transition, so the release is ≈400ms+. Captions do not change on hover.",
+     "frames": "desktop scroll-01..11, hover-0..2 before/after; mobile scroll-01..12"
+    },
+    {
+     "order": 4,
+     "name": "Footer: 'LET'S … CHAT' sign-off plus link columns",
+     "layout": "Band #1D1C1F, 632 tall. LET'S pinned left (x32) and CHAT pinned right (ends 1408), 330px, with a ≈560px void between them. Below, ≈100px lower: contact block on x32 (question labels white 16px, values grey), and 3 link columns starting at the centre line x≈720 at about 232px pitch. Logo repeated bottom-left.",
+     "components": "Column headers white, links #777C81, 16–18px. Cookie icon under Legal.",
+     "motionOrInteraction": "Letters of LET'S/CHAT rise individually on scroll-in (scroll-10 shows CHA mid-rise with T missing; scroll-11 settled). Same mask-rise as the h1. On mobile an ≈64px violet arrow circle sits between LET'S and CHAT; on desktop it is presumably the cursor follower.",
+     "frames": "desktop scroll-10, scroll-11; mobile scroll-12, 14, 15"
+    }
+   ],
+   "workCardsOrProjectPresentation": "Anatomy: 3:2 image (672×448 desktop, 350×233 mobile), radius ≈8, then a caption ≈12px below: [Client name, white] [one-line benefit descriptor, #777C81]. Same 20px size, single line on desktop, stacked on mobile. Imagery: every tile is an in-situ brand application (billboard, transit screen, banner, container, laptop), never a logo on flat colour. The listing feels like 'brand in the world', not 'logo sheet'. Rhythm: perfectly uniform; no featured or wide tiles, no variation across 12 rows. Filter: one centred dropdown pill. Hover: frame shrink + image zoom + cursor-following violet arrow disc. Loading: solid brand-violet placeholders.",
+   "mobileAdaptation": "Margins go from 32 to 20 (x20, content 350). Grid becomes 1 column (cols '350px', row gap 40). Card images 350×233 keep 3:2. Caption stacks: name (16px white) over descriptor (16px grey). h1 'OUR WORK' becomes a 232px horizontal marquee (3 copies at x-497/153/802) drifting left (scroll-00 shows 'RK', intro-2 shows 'WORK') rather than being shrunk to fit. Filter pill goes full width. Footer LET'S (left) and CHAT (right-aligned, x83 to 370) stack on two lines with a violet arrow disc between, and the link columns stack (footer becomes 1686 tall). Nav becomes logo + 'Menu' text.",
+   "standoutDetails": [
+    "The display type is deliberately low-contrast (#575B5F on #1D1C1F, ≈2.5:1). Huge type acts as texture and architecture, so the full-colour work is the loudest thing on the page.",
+    "Only one font weight (400) on the whole page. Hierarchy is white vs grey, as in the caption 'Name' white + 'descriptor' grey on one baseline.",
+    "The x=32 axis is never broken except by the centred filter pill. The right edge at 1408 is honoured by the CTA, the grid and the 'CHAT' word.",
+    "Hover is a counter-motion: the frame shrinks while the image grows, plus a cursor-follow arrow disc. It feels tactile without moving the layout.",
+    "Tonal ground shift (#1D1C1F hero/footer vs #000 grid) marks 'chrome' vs 'work' without any divider lines.",
+    "The headline becomes a marquee on mobile instead of being scaled down, which keeps its 232px scale.",
+    "Footer sign-off is split to opposite edges and acts as a bookend to the h1 (same face, same tone, same mask reveal)."
+   ]
+  },
+  {
+   "site": "rno1.com/work/reach-talent (minimal case study)",
+   "overallArtDirection": "Pure #000 ground (body bg rgb(0,0,0)) for the whole case. Every gallery tile carries its own background (sand #EDEAE5, platinum #C8C2B9, white, onyx #1A1A1A), so the client palette appears as a patchwork of rounded panels on black. Text appears in only 3 places: the title, one Overview paragraph plus a services list, and 'OTHER WORK'. Everything else is 10 image modules. It is minimal to the point of being image-only; the 'case study' is effectively a brand-guidelines lookbook.",
+   "gridAndAlignment": "Same 32px margins and 1376 content width, same left axis x32. Header padding 180/32/0. Eyebrow '■ Reach Talent' at y180: 8px square bullet at x32, label text at x54 (22px indent). h1 full width (w1376) at y232. Hero image ≈1376×918 (3:2) starts ≈40px under the h1. Overview section padding 220/0: 'Overview' column x32 to 663 (631w ≈ 46% of content), 'Details' column bullet at x879 and text at x903 (≈63% across). The gap between the columns is 240px; it is a 2-column text block on an implied 12-col grid (about 6 cols + 1 empty + 5). Gallery modules each end with 32px bottom padding, so the vertical gap equals the 32px gutter and the gallery reads as one tight mosaic. Module heights measured: 704 = 2-up 672×672 squares; 806 = full-width 1376×774 (16:9); 950 = full-width 1376×918 (3:2). Sequence: 704, 806, 950, 704, 704, 950, 704, 806. 'OTHER WORK' section padding 220/32.",
+   "typography": "h1 is 180px/165.6px (0.92), ls +1px, uppercase, display face, #575B5F, 2 lines ('FLEXIBLE TALENT MANAGEMENT' / 'FOR COMPANIES'), the project's positioning line not the client name. Eyebrow and Overview/Details headers are Saans 20px/30px, ls -0.4px, white, preceded by an 8px white square. Overview body is 20px/30px ls -0.4: first sentence white, rest #777C81 (same two-tone device as the listing). Details list is 16px/24px ls -0.32, #777C81, 32px pitch, 9 service names. 'OTHER WORK' is 180px display. Mobile: h1 80px/73.6 (3 lines), 'OTHER WORK' 110px/90.2, body stays 20/30.",
+   "navigation": "Identical to the listing: transparent bar, logo x32, 4 text links + violet Connect button, hidden after the first scroll step (absent from scroll-01 onward). No back-to-work link, breadcrumb or next/prev project. The only way onward is the 2-card 'OTHER WORK' block.",
+   "sections": [
+    {
+     "order": 1,
+     "name": "Title block: eyebrow + positioning headline",
+     "layout": "Eyebrow ■ + client name at y180; h1 starting at y232, 331 tall, full 1376 width, left on x32, line 1 nearly reaching the right edge (≈1380).",
+     "components": "Square bullet marker (8px) used as the page's only ornament, repeated for Overview and Details.",
+     "motionOrInteraction": "intro-0: words fade in sequentially left to right ('MANAGEMENT' darker, 'FOR' at ≈15% opacity and offset ≈58px right of its final x). intro-1: settled. So there is a word-stagger fade plus a short x-slide. The eyebrow also shifts ≈3px.",
+     "frames": "desktop intro-0/1/2, scroll-00; mobile intro-0, scroll-00"
+    },
+    {
+     "order": 2,
+     "name": "Hero image",
+     "layout": "Contained, not full-bleed: 1376×≈918 (3:2) inside the 32px margins, radius ≈8. Same asset as the listing thumbnail, so listing to case has visual continuity.",
+     "components": "Single photograph of the identity in situ.",
+     "motionOrInteraction": "Rises ≈24px (y595 to 571) and fades in from dark during the intro, after the headline.",
+     "frames": "desktop intro-0/1, scroll-00/01; mobile scroll-00"
+    },
+    {
+     "order": 3,
+     "name": "Overview + Details",
+     "layout": "220px top padding (lots of air after the hero). Left column 631w with one 8-line paragraph; right column from x879 with 9 stacked services. Both headers share baseline y≈1709. About 220px of black below, then the gallery.",
+     "components": "■ Overview / ■ Details headers. Two-tone paragraph (white lead sentence = the 'what', grey continuation = the 'how'). Services list as plain grey text, no chips.",
+     "motionOrInteraction": "None captured (static).",
+     "frames": "desktop scroll-02; mobile scroll-01/02 (Details moved ABOVE Overview)"
+    },
+    {
+     "order": 4,
+     "name": "Identity gallery (modular tiles)",
+     "layout": "10 modules, 32px gaps, radius ≈8 on every tile. 2-up squares: symbol on sand / logo construction grid over lockup on platinum+onyx. Full 16:9: colour palette (blocks inset with ≈118px side margins inside a white tile, with tiny tracked uppercase labels and RGB/CMYK/HEX in a mono-like caption). Full 3:2: type specimen with bezier outlines. 2-up: lifestyle photo / texture inset on white. 2-up: icon set on white / icon construction (45° guides) on onyx. Full 3:2: slide-deck spread in two staggered rows. 2-up: app-icon grid / phone home screen crop. Full 16:9: three phone screens centred on white.",
+     "components": "Tiles act as self-contained 'cards' each with their own bg colour. There are no captions on any tile; the work is unlabelled.",
+     "motionOrInteraction": "Phone screen shows 'Repeat|' with a text caret, a typing animation inside the tile. The slides tile has rows offset horizontally (row 1 starts ≈198, row 2 cut at the left edge), which suggests an opposing-direction horizontal marquee (1 canvas element on the page). Otherwise static.",
+     "frames": "desktop scroll-02..11; mobile scroll-02..08"
+    },
+    {
+     "order": 5,
+     "name": "Other work",
+     "layout": "220px top padding; 'OTHER WORK' 180px display at x32; ≈110px below, 2 listing cards (same 672×448 3:2 + caption component); 220px bottom padding.",
+     "components": "Reuses the listing card verbatim, so the system is consistent.",
+     "motionOrInteraction": "Display text fades in (scroll-11 shows it partly faded).",
+     "frames": "desktop scroll-11/12; mobile scroll-08/09"
+    },
+    {
+     "order": 6,
+     "name": "Footer LET'S CHAT",
+     "layout": "Identical to the listing footer.",
+     "components": "Same.",
+     "motionOrInteraction": "Per-letter mask rise on enter (scroll-13 shows CHA mid-rise).",
+     "frames": "desktop scroll-12/13; mobile scroll-09..11"
+    }
+   ],
+   "workCardsOrProjectPresentation": "Narrative depth is minimal: one paragraph plus a services list, then 10 unlabelled visual modules (logo, construction, palette with values, type specimen, photography, icons, deck, app, mobile). Module grammar has 3 tile sizes (1:1 half, 16:9 full, 3:2 full) and a uniform 32px gap. Each tile frames one artefact on a flat client-palette ground, with generous inner whitespace (artefact ≈40–60% of tile). Ends with 2 'other work' cards. There is no challenge, insight, result or metric.",
+   "mobileAdaptation": "20px margins. h1 80px over 3 lines. Hero becomes 350×233. Section padding goes from 220 to 120. Details block is moved ABOVE Overview (so services read first). Every gallery tile becomes full width 350, keeping its own aspect (squares 350×350, 3:2 350×233, 16:9 350×197), with gaps ≈24px. 'OTHER WORK' becomes 110px. Footer stacks as on the listing.",
+   "standoutDetails": [
+    "The 8px square bullet before 'Reach Talent', 'Overview' and 'Details' is the only ornament, and it brands every label.",
+    "The h1 is the project's positioning line, not the client name. The client name is demoted to a 20px eyebrow.",
+    "Gallery tiles use the client's own palette as their backgrounds, so the case page takes on the client's identity while the RNO1 chrome stays black.",
+    "The palette tile shows hex/RGB/CMYK in tiny tracked caps, a 'designer's proof' detail that signals rigour.",
+    "There are only three tile sizes (1:1 half, 3:2 full, 16:9 full) and a single 32px gap, so 10 different assets still feel ordered.",
+    "Hero image = listing thumbnail, so the click-through has continuity.",
+    "Micro-motion lives inside tiles (typing caret, drifting slides), not in the page chrome."
+   ]
+  }
+ ],
+ "adoptForAestheticks": [
+  "WORK page grid: 32px outer margins (20 on mobile), a 2-column grid with a 32px gutter and 64px row gap, every tile on a fixed 3:2 frame (e.g. 672×448 at 1440). Do not crop photos with object-fit: cover. Export or art-direct each thumbnail at 3:2, or set the tile ratio from the asset. Break RNO1's uniformity once every 3–4 rows with a full-width 1376-wide feature tile, so 'work speaks' through rhythm.",
+  "Caption as a two-tone single line, adapted to 'work over names'. Lead with the IDEA/outcome line in Montserrat 600 ≈20px in deep green #11574A (on cream #EADFC4 ground), followed by the client name and category in Fragment Mono 12–13px uppercase at ≈60% opacity. Mobile stacks them on two lines, as RNO1 does.",
+  "One hard left axis. Logo, page title, filters, grid, captions and footer contact all start on x=32. The right edge at 1408 is honoured by the CTA and the right column.",
+  "Giant display word as page architecture: WORK page h1 in Montserrat 800–900 uppercase at ≈ clamp(120px, 25vw, 360px), line-height 0.9, left on x32, leaving the right ≈35% empty. Render it tonally (e.g. #11574A at ≈20–25% on cream, or #EADFC4 on #11574A) as texture. The real accessible sentence underneath is a 24/36 Mulish line with a two-tone split: the first clause full colour, the rest muted. Add a single Pinyon Script word (e.g. 'selected') overlapping the display for warmth.",
+  "Per-letter mask-rise intro on the display word (letters translateY 100% to 0, stagger ≈40ms, ≈700ms ease-out-expo), and a colour-fill on the subline lead clause (muted to full colour, ≈0.6–1.0s). Reuse the exact same reveal on the footer sign-off as a bookend.",
+  "On mobile, turn the giant display word into a slow horizontal marquee at ≈232px instead of shrinking it.",
+  "Card hover: the frame insets ≈2% (scale 0.96) while the image scales up ≈1.06 inside (counter-zoom). An 80px magenta #E03890 disc follows the cursor, carrying a → or 'VIEW' in Fragment Mono 11px cream. Keep the release at ≤250ms so two cards never show hover at once (RNO1 lags).",
+  "Lazy-load placeholders in brand colour, but rotate through lime #D2DB76 / pink #F3B9DD / cream tints per tile (not one shouty colour), with a blur-up into the image.",
+  "Filters: replace RNO1's centred dropdown with a left-aligned row of visible uppercase chips (Fragment Mono 12px, ls +0.08em, 1px green outline, active = filled green with cream text), placed on the x32 axis under the subline.",
+  "CASE STUDY title block: an 8px square marker (magenta) + client name as a small eyebrow; the h1 is the IDEA in a single positioning line (Montserrat uppercase ≈120–180px, lh 0.92), not the brand name. Then a contained 3:2 hero (1376 wide, radius ≈8, same asset as the listing thumbnail for continuity) that rises 24px and fades in after the headline's word-stagger.",
+  "Case study info split: a left narrative column ≈46% wide (Mulish 20/30, lead sentence full colour, rest muted) and a right column starting at ≈63%, showing Details in Fragment Mono (services, year, team, timeline, and outcome numbers large in Fragment Mono). Use 220px section padding on desktop and 120px on mobile.",
+  "Turn RNO1's one Overview block into the thinking spine: Challenge, Observation, Idea, Execution, Outcome. Each beat is a ■-marked label + two-tone paragraph, interleaved between gallery modules so text and visuals alternate.",
+  "Gallery grammar: only three tile types (half 1:1, full 3:2, full 16:9) with a single 32px gap and radius ≈8. Each tile sits on a flat client-palette ground with the artefact at ≈50% of the tile. Put small micro-motion inside tiles (a typing caret, a drifting deck marquee), not in the chrome.",
+  "Palette and type proof tiles with tiny tracked uppercase labels and values in Fragment Mono. This shows craft and rigour at Aestheticks scale.",
+  "End each case with 'MORE WORK' (display) + 2 listing cards, then the footer sign-off. Add an explicit next-project link, which RNO1 lacks.",
+  "LANDING page: borrow the footer bookend. A split sign-off pins 'LET'S' at x32 and 'TALK' at the right edge, with a Pinyon Script connector ('let's make it') and a magenta arrow disc between them. Use the per-letter rise on scroll-in. A 4-column footer below starts its link columns at the centre line (x≈720), with the contact block on the left axis.",
+  "LANDING page selected-work strip: reuse the exact work card component (3:2, two-tone caption, counter-zoom hover), 4–6 tiles, so the landing and the work page share one system.",
+  "Navigation: transparent bar (logo x32; text links 16px ls +0.02em; one filled CTA in magenta, ≈46px tall) that hides on scroll-down and returns on scroll-up. On mobile use the text label 'Menu'/'Close' instead of a hamburger, which suits a type-led brand.",
+  "Tonal banding without rules: hero/footer on one shade and the work area on a slightly different shade of the same ground (e.g. cream #EADFC4 vs a lighter #F1E9D6), so 'chrome' and 'work' separate without dividers while keeping one shared ground."
+ ],
+ "avoid": [
+  "The all-black SaaS mood (#000/#1D1C1F with grey type). It contradicts Aestheticks' warm, young palette. Take the structure, not the darkness.",
+  "Display type at ≈2.5:1 contrast (#575B5F on #1D1C1F) carrying meaning. If Aestheticks uses tonal display, keep a full-contrast text equivalent next to it. Never put a CTA or key message only in the low-contrast layer.",
+  "Image-only case studies. RNO1 has one paragraph and then 10 unlabelled tiles, which fails the brief to show the thinking (challenge to outcome) and gives no results or metrics.",
+  "A single weight everywhere. RNO1 builds hierarchy only from size and grey. Aestheticks should use Montserrat's heavy weight for display, Mulish for reading, and Fragment Mono for data, so the hierarchy has personality (bold/witty).",
+  "Generic title-case slogans ('Radical. Results. Recognized.', 'The Future Of…'). Write captions as specific ideas in sentence case, matching the clear, direct tone.",
+  "The centred dropdown filter that hides categories and breaks the left axis.",
+  "Twelve identical rows of 2-up tiles with an orphan last card. Introduce feature tiles or balance the count.",
+  "Saturated full-tile violet placeholders that flash during scroll. Use soft palette tints with a blur-up instead.",
+  "Slow hover release that leaves two cards in hover state at once.",
+  "Cropping key visuals to force a uniform frame (object-fit: cover). Art-direct the 3:2 exports instead.",
+  "Laptop/billboard mockup monotony. Mix real photography, process artefacts and in-situ shots so the work reads as marketing thinking, not only identity mockups.",
+  "A case page with no back or next navigation and a nav that is hidden on arrival scroll. Keep a persistent minimal 'Work / Next →' affordance."
+ ]
+}

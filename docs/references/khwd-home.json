@@ -1,0 +1,108 @@
+{
+ "group": "khwd-home (homepage section flow reference)",
+ "framesRead": 31,
+ "perSite": [
+  {
+   "site": "https://www.khwdcreativeco.com/ (KHWD Creative Co., Wix build)",
+   "overallArtDirection": "One warm cream ground across the whole page: rgb(251,247,239) / #FBF7EF on every section (metrics sections all report this). Ink is pure black (#000, 1329 uses) with charcoal rgb(46,47,49) for big h2s. Three flat accent blocks, each with one job: periwinkle #93B6EF for buttons and the services accordion, terracotta #B44539 for stat cards and links, and butter #FAD589 for the Audit panel. The client band is the only dark section, ≈#32312F. Nothing has a gradient, shadow or radius except the footer card. The mood is editorial, warm and a bit cheeky, carried by hand-drawn illustrated women lounging on the letterforms, a serif-italic word swapped into sans sentences, and 1px black outlines on every interactive box (a 'printed stationery' feel). Density is low with a lot of empty cream; type leads, and photography enters only in the work cards, the services image and the audit/call panels.",
+   "gridAndAlignment": "Viewport 1440, no max-width container: sections span the full 1440 width (grid cols 1440px). The main left axis is x≈45–48: h1 x=45, hero wordmark K ≈48, footer col 1 x=46. Nav links start at x=58 and the CTA ends at x=1384 (≈56 right margin). Placement is free-form Wix, not a column grid. Our Services h2 sits at x=150 and its accordion at x≈36–684 (648 wide), with a portrait image at x≈719–1397 (678 wide, ≈35 gutter). Our Clients and the 'brag' h2 are centred in a 783-wide measure (x=328–1111, centre ≈720). Stat cards alternate on two axes, right card x≈963 and left card x≈559, so they zig-zag across centre. The Audit/Call block is a 2×2 checkerboard: image 0–670 next to butter panel 671–1440 (≈47/53), then periwinkle panel 0–770 next to image 770–1440 (≈53/47). The deliberately unequal splits stagger the vertical seam by 100px. Work cards are 382.47 wide at a 405 pitch, so the gutter is ≈23px. The footer has 4 columns at x≈46/357/667/1016 (≈310 pitch). Vertical rhythm: hero 900, featured-work pinned section 2880 (3.2 viewports), clients ≈513 visible, services ≈935, brag/stats 707+2481, Audit 639, Call 641, footer 953. There is ≈250–300px of empty cream above and below each major block.",
+   "typography": "Two families. Wix Madefor Text 400 is the sans for all running text. Playfair Display italic 400 is swapped in for one or two key words per sentence: 'creative agency', 'strategy', 'identities', 'high-converting', 'Services', 'Audit', 'Call', 'brag', 'success stories'. The same pattern runs through buttons, accordion labels and footer headings ('Work with us', 'Learn more', 'Legal stuff'). Measured desktop sizes: h1 42.35/59.3 (lh 1.4), w=783, 4 lines. Section h2 ('Our Services', 'The Audit', 'Discovery Call') 85.74/120.03, mixed sans + Playfair italic. 'Our Clients' 38.25/53.55 white. 'Brag' statement h2 42.35/59.3. Stat numerals 104.76 Playfair italic white. Stat body 23.57/33.0, body/sub 20.25/28.35. Accordion labels ≈30px Playfair italic. Buttons ≈28px Playfair bold italic. Nav ≈15px sans uppercase with the active item terracotta and underlined. Tracking is normal everywhere and there is no all-caps display type. The hero wordmark is a custom high-contrast didone 'KHWD' at ≈330px cap height (≈y517–845), not live text. Mobile: h1 32/44.8 centred (renders fully italic), section h2 28/39.2, statement 31.64/44.3, stat numerals drop to 31.64 (a weak reduction), body 15/21.",
+   "navigation": "Desktop: a 65px header with no background. Left: HOME / SERVICES / CASE STUDIES at x=58, 132, 234 (y=22), uppercase sans ≈15px, active link terracotta with an underline. There is no logo in the header; the giant hero wordmark acts as the logo. Right: a split CTA, a white 91×58 box with a hand-drawn arrow joined to a periwinkle 257×58 'Start a project' box (Playfair bold italic), both with 1px black borders and radius 0, at x=1037–1384, y=4. The header is NOT sticky: it is gone from scroll-01 onward and never reappears, with no colour inversion. Mobile: a 3-bar hamburger at top-left (50×50, x=12) and the same split CTA scaled to ≈48+137×31 at top-right. It is also not sticky (absent from scroll-01).",
+   "sections": [
+    {
+     "order": 1,
+     "name": "Hero / banner: giant illustrated wordmark",
+     "frames": "desktop intro-0/1/2, scroll-00; mobile intro-0/2, scroll-00",
+     "layout": "Section y=65, h=900. The top ≈250px under the nav is empty cream. The wordmark runs nearly full width (≈x48–1425) and sits on the bottom of the fold (baseline ≈y845). Illustrated characters overlap the glyphs: one lies across the M/W, one stands as the 'L', one sleeps on its foot. No tagline, no CTA and no subhead in the hero.",
+     "components": "Didone wordmark with hand-drawn character illustrations that turn the letterforms into furniture. The split nav CTA is the only button.",
+     "motionOrInteraction": "intro-0 and intro-1 (0.6s, 1.6s) show only the nav on blank cream, so the hero loads late, by ≈3.2s (intro-2). Between intro-2 and scroll-00 the wordmark shifts right ≈23px (K x≈25→48) and the reclining figure ≈45px, which suggests a slide-in/settle entrance. On mobile, the headline and first card render before the wordmark (intro-0), and the wordmark plus figures assemble in intro-2."
+    },
+    {
+     "order": 2,
+     "name": "Headliner + featured work (pinned horizontal scroll)",
+     "frames": "desktop scroll-01..04, full.png; mobile scroll-00..04",
+     "layout": "The h1 statement sits at x=45, w=783, y=965, on the left axis. Work cards start at x=608 (right of centre) just under it, so the first row is offset like a staggered column. The section is 2880 tall: the cards pin at viewport y≈137 and translate horizontally while the h1 stays behind them, faded to ≈35% grey. The track holds 6 cards and ends on an illustrated figure plus an 'All Case Studies' outline button (≈234×58, white, 1px black). It then releases, leaving the grey h1 alone (scroll-04).",
+     "components": "Card = image 382×≈432 (≈8:9 portrait, full-bleed inside the card, the client's brand applied on the photo), then a 58px white strip with a 1px black border holding service tags 'Brand Strategy | Visual Identity | Web Design' (≈15px sans, centred, pipe-separated), then a 58px periwinkle button 'View Case Study' (Playfair bold italic ≈28px, 1px black border). Unfinished projects show 'Coming soon…' in the same button. Cards sit 23px apart.",
+     "motionOrInteraction": "Scroll-driven horizontal translate: scroll-02 shows cards 1–4 at x=25…1240, scroll-03 shows cards 4–6 at x≈-115…1078. The headline drops in opacity once the cards overlap it. No hover frames were captured. On mobile the horizontal track becomes a vertical stack of 328-wide cards (x=31–359) over the sticky, greyed italic headline."
+    },
+    {
+     "order": 3,
+     "name": "Clients logo band",
+     "frames": "desktop scroll-05; mobile scroll-04",
+     "layout": "The only full-bleed dark band, ≈#32312F, ≈513px tall at desktop. A centred 'Our Clients' (38px, white, mixed italic) sits ≈70px from the top. Below it are two rows of white logos at ≈100px logo height, the rows offset by about half a slot and bleeding off both edges.",
+     "components": "White monochrome client logos with no dividers or cards, ≈220px pitch.",
+     "motionOrInteraction": "Logos are cut off at both viewport edges, and their order differs between full.png and scroll-05 (≈ two marquee rows; direction cannot be confirmed from stills)."
+    },
+    {
+     "order": 4,
+     "name": "Services accordion + portrait photo",
+     "frames": "desktop scroll-05..07; mobile scroll-04..06",
+     "layout": "h2 'Our Services' 85.7px at x=150, which is NOT on the 45 axis (indented ≈105). It has two columns: accordion x≈36–684 and image x≈719–1397 (≈678×722, ≈0.94 ratio, full-bleed inside its box, no radius). The note 'Curious if our agency is the right fit for you? Book a call.' is pinned to the bottom of the left column, level with the image's bottom edge, leaving ≈370px of empty space mid-column.",
+     "components": "5 stacked accordion rows ≈52px tall, periwinkle fill, 2px black dividers, Playfair italic ≈30px label at x≈76, '+' at x≈638. The inline text link is terracotta and underlined.",
+     "motionOrInteraction": "An accordion that expands on click ('+'). No expanded state was captured. On mobile the rows go full width (20–371), labels wrap to 2 lines ('Packaging & / Graphic Design'), and the image moves below."
+    },
+    {
+     "order": 5,
+     "name": "'Not trying to brag' statement + results stat cards (sticky stack)",
+     "frames": "desktop scroll-07..11; mobile scroll-06..08",
+     "layout": "The statement h2 (42.35px, centred measure x=328–1111) pins at viewport y≈170, with the illustrated 'L' figure at x≈75–350 to its left. Over a 2481px section, four terracotta cards rise from below and pass over the sticky text. They alternate right (≈x773–1281) and left (≈x334–912) placements.",
+     "components": "Stat card: flat #B44539 fill, 1px dark border, radius 0. Numeral 104px Playfair italic white, then 23.6px white sans description, then 'Client Industry: ' + Playfair italic industry. Inner padding ≈65px left.",
+     "motionOrInteraction": "The cards scale as they travel: the 781% card is ≈368×217 near the bottom of scroll-10 and ≈578 wide in scroll-11. The 300% card measures 508 wide entering, the 600% card 578, so they grow ≈0.64→1.0 while the text stays pinned and is covered. On mobile the cards stay ≈157 wide, so the copy wraps one or two words per line, which is broken."
+    },
+    {
+     "order": 6,
+     "name": "How we work: The Audit + Discovery Call (checkerboard)",
+     "frames": "desktop scroll-11..13; mobile scroll-10..11",
+     "layout": "Two full-bleed rows, ≈639 and ≈641 tall. Row 1: photo 0–670, butter panel 671–1440. Row 2: periwinkle panel 0–770, photo 770–1440. Each panel centres an 85.7px mixed h2 with a 20px charcoal parenthetical subline ('(it's free, and here's why.)'). Body copy is left-aligned at ≈x748 (600 measure) or ≈x77 (≈615 measure), 20.25/28.35. Photos are full-bleed cover crops of the same model and shoot, which keeps the block coherent.",
+     "components": "Italic-word swaps carry the emphasis in body copy ('analyze in real time', 'constructive feedback'). Each panel ends with a CTA line using an underlined terracotta link ('Interested? Fill out this form…'). There are no buttons in this block.",
+     "motionOrInteraction": "None visible between frames (static). On mobile, rows stack text panel then photo; the butter/periwinkle panels go full width with centred h2 28px and 15/21 body."
+    },
+    {
+     "order": 7,
+     "name": "Footer card",
+     "frames": "desktop scroll-13..14; mobile scroll-11..12",
+     "layout": "An inset card ≈12px from the viewport edges with a 1px black border and ≈40px radius top and bottom, h=953. Four columns ('Work with us' / 'Learn more' / 'Legal stuff' / newsletter form) at x≈46/357/667/1016. Email and city sit at the bottom-left of column 1. A giant pale-grey KHWD wordmark watermark (≈#F5F5F5, x46–1394, ≈400px tall) fills the bottom half, with the centred terracotta copyright line over it.",
+     "components": "Mixed italic headings ≈32px; terracotta sans links ≈19px; inputs 312×42 cream with 1px border; terracotta full-width 'Join the newsletter' button 312×42; IG and LinkedIn icons ≈30px.",
+     "motionOrInteraction": "None captured."
+    }
+   ],
+   "mobileAdaptation": "390 wide, docH 9117 (vs 11355 desktop). Header becomes a hamburger at left and a mini split CTA at right; not sticky. The wordmark shrinks to ≈12–330 wide at the top and the 32px headline is centred and fully italic. The pinned horizontal work track becomes a plain vertical stack: cards 328 wide, image ≈328×208 (landscape ≈1.58, recropped from the desktop portrait), tag strip and full-width 50px periwinkle button bleeding to the screen edges. The clients band keeps two rows of ≈3 visible logos. The accordion goes full width with wrapping labels. The stat cards stay ≈157 wide and break copy one or two words per line, which is broken. The checkerboard stacks panel then photo. The footer goes to one column with the watermark kept at the bottom.",
+   "standoutDetails": [
+    "A serif-italic word swapped into a sans sentence is used everywhere, in headlines, buttons, accordion labels and footer headings, so the brand voice reads in the type itself rather than in a logo.",
+    "Illustrated characters live on the letterforms and come back as section punctuation: the 'L' figure beside the stats, the dancing figure ending the work track. They tie the hero to later sections.",
+    "The split CTA (outlined arrow box + filled label box) is repeated in nav and at mobile size; 1px black outlines with radius 0 on every interactive element give a stationery, print feel.",
+    "The pinned horizontal work track ends on an illustration plus 'All Case Studies', so the scroll finishes on a character moment rather than a bare button.",
+    "Stat cards scale up as they scroll over a sticky 'we're not trying to brag' statement, a witty line and an animation that land the same point together.",
+    "The how-we-work steps are split into asymmetric colour/photo checkerboard rows (47/53 then 53/47), and each step's headline has a conversational parenthetical subline.",
+    "The footer is an outlined, rounded inset card with a ghost wordmark watermark, closing the page on the same mark it opened with."
+   ],
+   "workCardsOrProjectPresentation": "Homepage only. The 6-card pinned horizontal track has this anatomy: client-branded hero photo 382×≈432 (≈8:9 portrait), a 58px outlined strip of pipe-separated discipline tags, and a 58px periwinkle 'View Case Study' button in Playfair bold italic. Unfinished work stays in the row as 'Coming soon…'. There is no year, no outcome metric and no hover state captured (no hover frames exist). Results live separately in the stat-card section, labelled only by industry and not linked to the projects. Rhythm: 23px gutters, cards begin offset at x=608, the track ends with an illustration and an outline 'All Case Studies' button."
+  }
+ ],
+ "adoptForAestheticks": [
+  "LANDING hero: make the Aestheticks wordmark (Montserrat 800 stand-in for Nexa) the hero object, ≈85–95vw wide, bottom-aligned to the fold with ≈25% empty cream (#EADFC4) above it. Add one brand-owned illustrated or 3D motif that sits on the letters, and reuse that motif later as section punctuation (beside the results block and at the end of the work track) so the hero and later sections connect.",
+  "Signature type device: in every h1/h2 and in button labels, set 1–2 key words in Pinyon Script magenta (#E03890) inside a Montserrat sentence, e.g. 'brands with *feeling*', 'Our *Services*'. Use the swap at most once per line and keep it on the 'thoughtful' word, as KHWD does with Playfair. On mobile, never let the whole line inherit the script or italic.",
+  "Measured type scale to adapt: h1 ≈42/1.4 in a ≈780px measure on the left axis; section h2 ≈86/1.4; stat numerals ≈104 in Fragment Mono, not script, which fits the data role; body 20/1.4 Mulish; uppercase labels 12–13px +0.12em for tags and nav. Mobile: h1 32, h2 32–36 (KHWD's 28 is too timid), numerals ≥56.",
+  "Headliner + featured work: after the hero, put the positioning sentence on a single left axis (x≈48 at 1440), then a pinned horizontal track of 5–6 work cards starting right of centre (x≈600) with ≈24px gutters. Dim the headline to ≈35% as the cards pass over it, and end the track on the motif plus an outlined 'All work' button. Card anatomy to borrow: 8:9 portrait image, an outlined tag strip (uppercase Mulish labels separated by ' · '), and a full-width action bar in deep green #11574A with cream text. Add what KHWD lacks: client name, year and a one-line outcome in Fragment Mono.",
+  "Clients: one full-bleed deep-green #11574A band (the only dark section, ≈510px), centred 'Our *clients*' with the script swap in lime #D2DB76, and two rows of cream monochrome logos as opposite-direction marquees, offset half a slot, pausing on hover.",
+  "Services: a 2-column block (accordion ≈45% / portrait image ≈47%, ≈35px gutter). Rows ≈56px, 1px deep-green rules, Montserrat 600 ≈28px labels with a mono index '01–05' at left and '+' at right; the open row reveals deliverables as uppercase tags. Anchor a 'Not sure what you need? *Book a call*' line to the bottom of the left column, level with the image's bottom edge.",
+  "How we work: two asymmetric checkerboard rows (photo 47% | colour panel 53%, then 53% | 47%) with panels in light pink #F3B9DD and lime #D2DB76, each step headline followed by a witty parenthetical subline. Extend to 3–4 steps with numbered Fragment Mono step counters ('STEP 02 / 04').",
+  "Results / core values: a pinned witty statement (≈42px, centred 780 measure) with magenta stat cards that scale ≈0.65→1 and alternate left/right axes (≈x560 / ≈x960) as they pass over it. Each card: Fragment Mono numeral, one-line Mulish outcome, 'CLIENT · INDUSTRY' label, and a link to the matching case study (KHWD's stats are orphaned). Core values can reuse the same sticky-text + rising-card mechanic, or the checkerboard.",
+  "Interactive chrome: a split CTA (outlined square with a hand-drawn arrow + filled label box) in the nav and at page end; 1px ink outlines and radius 0 on buttons, inputs and cards for a printed-stationery finish. Make the header sticky with a hide-on-scroll-down / reveal-on-scroll-up behaviour, which KHWD lacks.",
+  "Footer: an inset outlined card (≈12px from the edges, ≈40px radius) on cream with 4 columns at ≈310px pitch, mixed script/sans headings, and a giant tone-on-tone Aestheticks wordmark watermark (cream on a slightly darker cream) behind the copyright, closing on the mark the page opened with.",
+  "WORK page: open with a pinned horizontal strip of the 3 lead projects, then a grid of the same 8:9 cards in 3 columns at 1440 (≈24px gutters) with discipline filter chips styled like the outlined tag strip. On each case-study page, run challenge → observation → idea → execution → outcome as the checkerboard rows (text panel | full-bleed image alternating sides), with the outcome rendered as the scaling magenta stat card.",
+  "Mobile: keep the work track as a vertical stack with full-width cards (image recropped to 4:5, not KHWD's 1.58 landscape). Stat and result cards must go full width (≥350px) with the numeral ≥56px. Checkerboard steps stack panel then image."
+ ],
+ "avoid": [
+  "Non-sticky header with no logo: once past the hero there is no navigation or CTA on 11,355px of page. Use a slim sticky header instead.",
+  "The ≈3s blank hero on load (intro-0/1 show only nav on cream). Render the wordmark immediately and animate only the decorative layer.",
+  "Free-form Wix placement: section heads at x=45, 150, 328 and 750 with no shared grid. Keep Aestheticks on a 12-column grid with one left axis (≈48px) and a deliberate centred measure.",
+  "A hero with no line about who the agency is and no CTA. Add a short positioning line plus a CTA near the fold.",
+  "Mobile stat cards at ≈157px wide with one or two words per line, and mobile headlines rendering fully italic. Both are breakages, not style.",
+  "'Coming soon…' cards in the featured work rail. Show only finished work.",
+  "Stats split off from the work: results labelled only by industry with no link to a case study undercuts the 'show the thinking' goal.",
+  "Copying KHWD's palette pairing (periwinkle + terracotta + butter), Playfair italic, illustrated women on letterforms, or their wordmark. Borrow the mechanics, not the look or content.",
+  "Typos and casual copy errors ('if were were', 'somethings off'). Wit must still be proofread for a classy positioning.",
+  "Very long scroll-pinned sections (2880px for 6 cards, 2481px for 4 stats) that feel like dead scrolling. Cap pin distance at ≈1.5–2 viewports and respect prefers-reduced-motion with a static fallback."
+ ]
+}

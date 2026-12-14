@@ -1,0 +1,140 @@
+{
+ "group": "rno1-takeup (case study structure: context, challenge, scope, approach)",
+ "framesRead": 28,
+ "perSite": [
+  {
+   "site": "https://www.rno1.com/work/takeup (RNO1, TakeUp case study, Framer build)",
+   "overallArtDirection": "Pure black ground (#000) for the whole page except the footer (#1D1C1F). The chrome is almost all greyscale: display type is mid-grey #575B5F, body copy is #777C81 and only the emphasis text is white. The only UI colour is the purple CTA #9747FF. All colour comes from the client's work (yellow, pale blue ~#CFE2FA, navy ~#002D47), so the agency frame stays neutral. Density is low. Long text sections (220px vertical padding) alternate with tightly stacked media (32px gaps). Imagery dominates: about 85% of the 10616px document is media. Type appears only in the title, two short text sections, OTHER WORK and LET'S CHAT.",
+   "gridAndAlignment": "1440 wide, docH 10616. Outer margin is 32px each side (header pad 180px 32px 0), so the content width is 1376 (every section w=1376). No CSS grids are declared (grids: []); layout uses flex and fixed x offsets. There are three vertical axes. (1) x=32, the left margin, shared by the H1, the Overview paragraph, media edges, OTHER WORK, LET'S and footer contacts. (2) ~x619, which starts the logo-rationale paragraph (~619-1277, ~658 wide); it sits left of centre on purpose to give an offset reading column. (3) x=903, the Details column (w505, to 1408), about 63% across. Overview text spans 32-663 (w631), so 240px of empty black separates the two columns. Section labels (h2 Overview at x54, h3 Details at x903+) are indented 22px to clear an ~8px white square bullet. Media: full-width blocks are 1376 wide; half blocks are 672 + 32 gutter + 672 (32-704 / 736-1408), so the gutter equals the page margin. Card radius ~8px. Vertical rhythm: text sections pad 220/220 (Overview y1489 h822) or 188/220 (rationale y3117 h528); media sections are 806 or 950 tall with only 32px bottom pad, alternating 806/950/806/950. The page is 'breathe, then flood', with two text breaks in ~7000px of media. Footer columns: contacts at x32; Go to x720 (exactly 50%), Follow us x953, Legal x1185 (~232px pitch).",
+   "typography": "Display face is a condensed grotesk ('.' custom font; it reads like a compressed Druk/Anton-type cut). H1 is 180px, line-height 165.6px (0.92), +1px tracking, uppercase, colour #575B5F, at x32 y232, w1376, two lines ('ADAPTIVE HOTEL PRICING / PLATFORM'). OTHER WORK repeats the same 180px style. Footer 'LET'S' and 'CHAT' are 330px, line-height 297 (0.9). Text face is Saans Regular. Section labels, the eyebrow and lead paragraphs are 20px/30px with -0.4px tracking, the same size as body. Hierarchy comes from colour (white vs #777C81), not size or weight. The Details list is 16/24 at -0.32px, grey, with a 32px row pitch. 'Visit live' is 16/25.6 with an underline. Nav links are 16/26 at +0.32px, white. A two-tone paragraph is used throughout: the first sentence is white and the remainder continues inline in grey. Mobile: H1 drops to 80px/73.6 (3 lines), OTHER WORK to 110/90.2, LET'S CHAT to 233/209.7. Body stays 20/30 and labels stay 20px, so on mobile the body is relatively large (~16 words per line at 350 wide).",
+   "navigation": "Logo at x32 (60x24 SVG). Links Services/Work/About/Blog (16px white, ~48px apart, x939-1264) and a filled CTA 'Connect' (purple #9747FF, ~112x46, radius ~6px, white text) ending at x1408, the right margin. Header sits ~52px from the top on transparent black. It is not sticky. Metrics record the nav at y=-65 after scrolling, and it is absent in every scroll frame from scroll-01, so it hides on scroll-down (reappearance on scroll-up could not be checked). There is no colour inversion. Mobile: logo at left; right side is a text toggle 'Menu'/'Close' (16px, x316), with no hamburger icon. A full-screen menu header was captured at y=-104 h85.",
+   "sections": [
+    {
+     "order": 1,
+     "name": "Hero: eyebrow + giant title + full-width key visual",
+     "frames": "desktop intro-0/1/2, scroll-00, scroll-01; mobile intro-0/2",
+     "layout": "Header pad-top 180. Eyebrow '■ TakeUp' (20px white, square bullet at x32, text at x54) at y180. H1 starts at y232, 52px below. The image card starts ~38px under the title (y~571) and runs to ~y1457: 1376 x ~886, ~1.55:1, radius 8, inside the 32px margin (not full-bleed). The H1 fills only ~1100px of the width on line 1, leaving a ragged right that echoes the image.",
+     "components": "Square-bullet eyebrow carrying the client name; uppercase condensed title in muted grey; a single hero photograph (billboard mockup) with no caption.",
+     "motionOrInteraction": "Intro diff: at 0.6s the second title line 'PLATFORM' is ~36px right of its final x and darker (still fading in); by 1.6s all words are settled, so words/lines slide and fade in left with a stagger. The eyebrow text shifts ~2px. The image card rises from y~587 to y571 (~16px) with the fade. Mobile intro-0 shows each line progressively offset (line 2 +10px, line 3 +25px), the same staggered line reveal, settled by 3.2s."
+    },
+    {
+     "order": 2,
+     "name": "Overview (context + challenge) / Details (scope)",
+     "frames": "desktop scroll-02; mobile scroll-01, scroll-02",
+     "layout": "220px padding above and below. Two columns with a large gap: Overview at x32-663 (paragraph 631 wide, 11 lines, 330px tall); Details at x903. Both labels share the baseline y1709 (H2 'Overview', H3 'Details'). The body starts 52px below the label (y1761) in both columns, so the column tops align. On mobile, Details comes FIRST (y814) and Overview follows (y1251), so scope is read before story.",
+     "components": "The Overview paragraph puts the context in white ('TakeUp ... is an adaptive pricing platform...'), then continues in grey with the challenge ('The current hotel pricing model is broken...'), the brief and the approach. There is no separate Challenge heading; the challenge is folded into one paragraph. Details is a 7-item scope list (Brand Strategy, Brand Architecture, Content Strategy, Design System, Dynamic Guidelines, UX/UI Design, Development), grey 16px without bullets, followed after a 22px gap by an underlined 'Visit live' link.",
+     "motionOrInteraction": "Not captured. Frames show the final state only; Framer appear-on-scroll is likely."
+    },
+    {
+     "order": 3,
+     "name": "Logo reveal block",
+     "frames": "desktop scroll-02 bottom, scroll-03; mobile scroll-02/03",
+     "layout": "Full-width 1376 x ~774 navy card, radius 8, with the logo lockup centred (~420px wide). Section height 806 = card + 32 pad.",
+     "components": "A flat brand-colour plate with the mark centred and no text; it works like a cover slide for the identity.",
+     "motionOrInteraction": "Probably a video or animated mark (metrics count 3 video elements); stills show a static lockup."
+    },
+    {
+     "order": 4,
+     "name": "Approach rationale (symbol logic)",
+     "frames": "desktop scroll-04; mobile scroll-03",
+     "layout": "Single paragraph on the offset axis x~619, ~658 wide, 4 lines, padding 188 top / 220 bottom. Nothing sits on the left, which creates an empty left 'gutter column' of ~587px.",
+     "components": "The same two-tone device: the first sentence in white ('The ... symbol is composed of seven times repeated ...') states the idea, and the grey follow-on explains its meaning. No label or heading.",
+     "motionOrInteraction": "None visible."
+    },
+    {
+     "order": 5,
+     "name": "Execution gallery: half-split logo construction",
+     "frames": "desktop scroll-04/05; mobile scroll-03/04",
+     "layout": "Two 672 x ~672 square cards with a 32px gutter: a pale-blue card with the mark, and a white card with the construction grid and one highlighted stroke. On mobile they stack at 350 x 350 with a 24px gap.",
+     "components": "Plain flat colour cards with mark and grid line art; no captions.",
+     "motionOrInteraction": "The left mark appears in different rotation states between frames (scroll-04 partial ring, scroll-05 full ring; mobile scroll-03 partial), so the mark animates by rotating or assembling."
+    },
+    {
+     "order": 6,
+     "name": "Execution gallery: 3x2 identity mosaic",
+     "frames": "desktop scroll-05/06; mobile scroll-04",
+     "layout": "Full-width light-grey (#F3F3F3) plate 1376 wide, ~1180 tall. A 3x2 mosaic of square tiles (~355px each, ~11px gutters) is centred inside, ~1086 wide, with ~145px side insets and ~98px top inset. The mix is photo / graphic / photo, then type pattern / portrait / typographic poster.",
+     "components": "Mixes environment photography, brand-pattern tiles and typographic posters into a mood-board grid; no captions.",
+     "motionOrInteraction": "None visible."
+    },
+    {
+     "order": 7,
+     "name": "Execution gallery: social stories",
+     "frames": "desktop scroll-06/07",
+     "layout": "Same grey plate (1376 x ~918). Three phone story mockups (~192 x 416, 9:19.5) are centred with a ~58px gap and large empty margin (~340px each side), so a lot of air surrounds small artefacts.",
+     "components": "Instagram story frames with UI chrome (progress bar, avatar, Learn More pill).",
+     "motionOrInteraction": "None visible."
+    },
+    {
+     "order": 8,
+     "name": "Execution gallery: in-context photography (conference stage, street hoardings)",
+     "frames": "desktop scroll-07/08/09/10; mobile scroll-06",
+     "layout": "Full-width 1376 cards, ~918 tall (~1.5:1), stacked with 32px gaps. The photography is cropped edge to edge inside the rounded card.",
+     "components": "The stage photo shows a slide ('The TakeUp curve' bar chart); the hoarding mockup runs posters in sequence. Both show the system working in real environments.",
+     "motionOrInteraction": "The hoarding is likely a video loop (3 video elements)."
+    },
+    {
+     "order": 9,
+     "name": "Execution: website showcase",
+     "frames": "desktop scroll-10/11; mobile scroll-06",
+     "layout": "Grey plate 1376 x ~1150. The desktop page mock (~708 wide, x190-897) sits beside a tall mobile/long-scroll column (~308 wide, x942-1250); both bleed off the bottom of the plate.",
+     "components": "The website contains run-in bold 'The Problem —' / 'Our Solution —' paragraphs (client content, not RNO1 structure).",
+     "motionOrInteraction": "Possibly autoscrolling video of the page."
+    },
+    {
+     "order": 10,
+     "name": "Other Work",
+     "frames": "desktop scroll-11/12/13; mobile scroll-06/07",
+     "layout": "Section pad 220px 32px. 'OTHER WORK' at 180px, x32. Cards are 2-up, 672 wide; images 672 x 448 (3:2), radius 8. The caption sits ~16px below the image. On mobile they stack at 350 wide (~350 x 232) with the name and descriptor on separate lines.",
+     "components": "Inline caption: client name in white plus descriptor in grey on the same 20px line ('ResiQuant One fund for all alternative investments'). There are no tags, year or arrow. Purple-backed cards are visible before their images load (scroll-11), so the placeholder colour is the brand purple.",
+     "motionOrInteraction": "No hover pairs were captured, so hover is unknown."
+    },
+    {
+     "order": 11,
+     "name": "Footer: LET'S CHAT + link columns",
+     "frames": "desktop scroll-12/13; mobile scroll-07/08/10",
+     "layout": "bg #1D1C1F, pad 32px 32px 40px, 632 tall. LET'S sits at the left margin (x32-439) and CHAT is pushed to the right margin (x1001-1408), leaving a 562px void between them. The link block sits ~120px below. Contacts on the left: 'Have a question?' (white 16) over an email in grey, and 'Speak to someone?' over a phone number. Three columns start at the exact centre (x720). The logo sits bottom-left.",
+     "components": "Huge outlined-feel grey letters; white column titles with grey links at a ~35px row pitch; a cookie icon in Legal. On mobile a 64px purple circular arrow button sits between LET'S and CHAT.",
+     "motionOrInteraction": "Letters of CHAT are vertically staggered and cropped differently across frames (desktop: T raised ~45px above the baseline, A raised; mobile: CHAT letters at scattered heights and partly clipped). This is a per-letter, scroll-linked bounce/jump reveal."
+    }
+   ],
+   "mobileAdaptation": "Margin 20px, content 350. The H1 goes from 180 to 80px (0.44x) and wraps to 3 lines. The two-column Overview/Details split stacks with Details first. Text-section padding drops from 220 to 120 (Overview) and from 188/220 to 96/80 (rationale). Media gaps go from 32 to 24 or 20. Half cards stack as squares. The 3x2 mosaic keeps its 3 columns, scaled (~92px tiles). Image heights compress heavily (sections 806 to 221, 950 to 257) because aspect ratios are kept. Other Work cards stack with the caption on two lines. The footer goes to 1686 tall, with every column stacked and LET'S/CHAT stacked plus a purple circle CTA. The nav becomes logo + 'Menu' text toggle.",
+   "standoutDetails": [
+    "Two-tone inline paragraph: the first sentence in white is the thesis and the rest in #777C81 is the argument, so a 330px block can be skimmed in one line.",
+    "Same 20px size for labels and body: hierarchy comes only from colour and the ~8px square bullet, which keeps the page quiet next to the 180px display type.",
+    "Media gutter (32) = page margin (32) = card spacing, so every image edge snaps to the same frame lines.",
+    "The rationale paragraph is moved to a second axis (~x619) instead of the left margin, which marks a change from context to idea.",
+    "Neutral grey plates (#F3F3F3) hold small artefacts (stories, mosaics) with ~145-340px insets, so small deliverables still fill a full-width beat.",
+    "Footer split headline with the words pinned to opposite margins and a 562px void, plus per-letter staggered motion.",
+    "Purple placeholder backgrounds on loading cards keep the brand present during loading.",
+    "Details appears before Overview on mobile: scope is read first on small screens."
+   ],
+   "workCardsOrProjectPresentation": "Other Work uses 2-up cards, 672 x 448 (3:2), radius 8, 32 gutter, with a caption 16px below in the format 'Name' (white) + 'one-line positioning' (grey) on one 20px line. There is no category tag, no year, no hover info and no filtering. The case study itself has no results/outcome section: the structure is context, challenge and approach folded into Overview, scope as the Details list, approach as the symbol rationale, execution as ~7 media beats, then other work. There are no section numbers and no captions on any gallery image."
+  }
+ ],
+ "adoptForAestheticks": [
+  "WORK case-study hero: square-bullet eyebrow (client name, Mulish 20px cream) placed 52px above a giant uppercase Montserrat 800 title, clamp(80px, 12.5vw, 180px), line-height 0.92. Put it on deep green #11574A with the title in cream #EADFC4 (not muted grey), then a 1376-wide hero image (radius 8, ~1.55:1) inside 32px margins, starting ~38px below the title.",
+  "Intro motion pattern: title lines slide in from +36px x with a fade and ~150ms stagger, and the hero card rises 16px. Everything settles by ~1.5s. Use it on both the landing hero and the case-study hero.",
+  "Context/Scope split as the case-study opener: a narrative column about 631px wide at x32 and a scope column at ~63% (x~903), with labels on a shared baseline and a 52px label-to-body gap. Fill scope with Aestheticks services in Mulish 16/24 plus a Fragment Mono meta row (year, sector, duration). On mobile, stack scope first, as RNO1 does.",
+  "Two-tone lead paragraph: the first sentence at full cream is the takeaway, and the rest at ~60% opacity cream is the reasoning. Use it for every beat of challenge, observation, idea, execution and outcome so each beat can be skimmed in one sentence.",
+  "Make the beats explicit where RNO1 merges them. Label each with a square bullet plus a Fragment Mono index ('01 Challenge', '02 Observation', '03 Idea', '04 Execution', '05 Outcome'). Pad text beats 220px top and bottom on desktop and 120 on mobile; media beats get 32px gaps, giving the same 'breathe, then flood' rhythm.",
+  "Put the Idea beat on a second axis (start ~x619 or 43% of the width, ~660 wide) with the left side empty, so the shift from problem to idea shows in the layout.",
+  "Media beat system: full-width 1376 cards alternating with 2-up 672 + 32 + 672 cards. The gutter equals the margin and the radius is 8. Use the brand colours as plates (cream, light pink #F3B9DD, lime #D2DB76) instead of #F3F3F3 to hold small deliverables (social posts, packaging, phone mocks) with generous 145-340px insets.",
+  "Outcome beat (missing in RNO1): numbers in Fragment Mono at display scale on magenta or lime, each with a one-line grey caption. This completes the thinking narrative that RNO1 leaves out.",
+  "WORK index and the landing 'selected work' strip: 2-up 3:2 cards with an inline caption, client name in cream plus a one-line positioning in muted cream on the same 20px line. Add a Fragment Mono category tag and a hover state (RNO1 shows none).",
+  "End-of-case 'Other work' with a 180px Montserrat heading, then a footer CTA split headline pinned to opposite margins (e.g. LET'S at the left margin and TALK at the right margin), with a Pinyon Script magenta word in the void and a magenta circle-arrow button between the words on mobile. Add a per-letter scroll stagger.",
+  "Nav: logo left, 4 text links plus one filled magenta CTA right-aligned to the margin. Hide on scroll-down and show on scroll-up. On mobile use a text 'Menu'/'Close' toggle instead of a hamburger (fits the witty tone).",
+  "Use brand colour as the loading placeholder colour for image cards (RNO1 uses purple), e.g. lime or pink, so slow images still look on-brand."
+ ],
+ "avoid": [
+  "Grey-on-black display type: #575B5F on #000 is about 3:1 contrast and reads as dim. Aestheticks needs cream on green or green on cream for a warm, bold feel.",
+  "An all-black, colourless agency frame: it fits RNO1's tech-corporate look but conflicts with Aestheticks' warm, witty palette. Use one shared green/cream ground with colour plates.",
+  "Merging context, challenge and approach into one 330px paragraph with no labels: it hides the thinking, which is exactly what Aestheticks wants to show.",
+  "No outcome or results section and no captions on ~7 media beats: images without a one-line 'why' turn the case study into a gallery.",
+  "Labels at the same 20px as body with only colour hierarchy: on cream or light grounds this flattens. Use uppercase tracked Mulish labels at 12-13px plus mono numbering instead.",
+  "Cropping work tightly to fill fixed card ratios (hoarding and stage shots are cropped edge to edge). Per house feedback, never crop deliverables; contain them on colour plates.",
+  "Mobile image collapse: keeping desktop aspect ratios shrinks 950px beats to 257px, and the 3x2 mosaic to ~92px tiles that cannot be read. On mobile, reflow mosaics to 2 columns or 1 column.",
+  "The per-letter footer animation leaves letters clipped or overlapping mid-scroll (mobile scroll-08). Cap the offsets so the words always stay readable.",
+  "Copying TakeUp, RNO1 imagery, the condensed display face or their purple. Adopt only the structure and rhythm."
+ ]
+}

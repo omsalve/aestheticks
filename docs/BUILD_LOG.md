@@ -1,0 +1,144 @@
+# Build log
+
+## 2026-12-13: Landing page + Work page (v1)
+
+**Scope:** landing (`/`), work index (`/work`), 14 project pages (`/work/[slug]`), 404, shared header and footer.
+**Stack:** Next 16.5.1 (App Router, Cache Components), React 19.3, Tailwind 4 (tokens only; the styling is plain CSS in `app/globals.css` and `styles/*.css`).
+
+### Inputs used
+- `Website FINAL.pdf`: sitemap, reference roles, page order, tone, banned words, founders' interview.
+- Homepage copy doc: services (9), manifesto, principles (5), section headings, case-study copy.
+- Drive project folders: 61 images and 2 Coco Marina films exported to `public/work/<slug>/`.
+- `logos.zip`: mark and wordmark, converted to alpha masks in `public/brand/`.
+- Live reference teardowns (8 sites, desktop and mobile captures): `docs/references/*.json`, synthesised into `docs/DESIGN_SPEC.md`.
+
+### What was built
+| Area | Files |
+|---|---|
+| Tokens, type, buttons, reveal grammar | `app/globals.css` |
+| Header (hide on scroll down, inverts over green, mobile menu sheet), footer, cursor disc, lightbox, PiP | `components/Header.tsx`, `Footer.tsx`, `Enhancements.tsx`, `styles/chrome.css` |
+| Landing: hero + reel plate, manifesto + route list, selected work, services index, 5-step sticky deck, client lattice, principles, numbers, closing CTA | `app/page.tsx`, `components/home/HeroReel.tsx`, `components/ClosingCTA.tsx`, `styles/home.css` |
+| Work index with service filter (URL `?service=`, live region, arrow-key chips) | `app/work/page.tsx`, `components/work/WorkIndex.tsx` |
+| Shared work grid and cards | `lib/rows.ts`, `components/WorkRows.tsx`, `WorkCard.tsx`, `Cover.tsx`, `styles/work.css` |
+| Case study / showcase template | `app/work/[slug]/page.tsx` |
+| Content | `lib/projects.ts`, `lib/site.ts`, `lib/image-dims.json` |
+
+### Key decisions
+- **No cropping anywhere.** Every frame uses its asset's own aspect ratio. Pairs are justified rows: both covers keep their true ratio and share one height. A lone last card pairs with a "your brand next" tile, so there are no orphans.
+- **Hero WOW:** the 3:2 Coco Marina still with the 9:16 teaser playing in an inset card, plus "Play with sound" in a native `<dialog>`. A PiP shows only over the Intro, Clients and Principles sections (desktop only).
+- **One cream ground** with fine film grain (a background layer, never over media). Green appears only in contained plates and the footer.
+- Services is a sticky-aside index; How we work is the sticky card deck. They were swapped from the spec because the copy doc has 9 services.
+- **Testimonials are omitted** until real quotes exist; none were fabricated.
+- Fonts are the brief's alternates (Montserrat, Mulish, Pinyon Script, Fragment Mono) via `next/font`.
+
+### Verification
+- `npm run lint` → 0 problems. `npm run build` → 22 static pages, no errors.
+- Playwright (Edge) at 1440×900 and 390×844 on home, work (and a filter), case and showcase pages, and the 404: no console errors and no horizontal overflow (the chip row scrolls by design).
+- Fixed after the visual pass:
+  - grain was too heavy; the tile was regenerated (mean alpha 2.6%);
+  - the hero now puts the reel plate in the first viewport, with load animation instead of the scroll observer;
+  - doubled section gaps;
+  - mobile reel controls overlapped the reel card;
+  - portrait case heroes were ~1700px tall (they now pair with the first gallery image);
+  - the landing card repeated the hero still (it now uses another frame from the shoot).
+
+### Open items (client input needed)
+- Enquiry email, Instagram and LinkedIn handles, final domain (`lib/site.ts`, marked TBC).
+- Testimonials (section ready to add), process-step parentheticals (`app/page.tsx`).
+- Assets: August Villas and Atharva Realty imagery or films (type plates for now), Atlantis reels, client logo files for the lattice (text wordmarks for now).
+- Project years (only Coco Marina 2026 and Energise 2025 confirmed).
+- Licensed font files: Nexa, Europa, Bethany Elingston (swap to `next/font/local` in `app/layout.tsx`).
+- Not built yet: About, Services and Contact pages; contact form (CTAs use `mailto:`).
+
+---
+
+## v2: Lenis, spacing, animated nav, bouncier motion (2026-12-13)
+
+**Asked for:** Lenis smooth scroll, slightly more space, the pink/green mismatch logo at top left, an interactive animated nav bar, and bouncy, energetic motion instead of "very classy".
+
+### What changed
+| Area | Files |
+|---|---|
+| Lenis smooth scroll: singleton, scroll lock, hash links, popstate reset | `lib/lenis.ts`, `components/SmoothScroll.tsx`, `app/layout.tsx` |
+| Mismatch badge logo: green disc with pink mark, swaps on hover and on green sections | `components/Logo.tsx`, `styles/chrome.css` |
+| Nav: floating pill, a lime blob that follows hover and the current section (scrollspy), rolling labels, a CTA with a pulse dot; the wordmark collapses on scroll; mobile toggle morphs to an X; circular-reveal menu sheet | `components/Header.tsx`, `styles/chrome.css` |
+| Spring and bounce easings via CSS `linear()` (`--ease-spring`, `--ease-bounce`) | `app/globals.css` |
+| Spacing: `--section-y`, `--head-gap` and the new `--row-gap` raised about 10–15%; looser line-heights | `app/globals.css`, `styles/work.css` |
+| Motion: reveals have spring overshoot and tilt; script words pop and wiggle; buttons, cards, chips and the reel card bounce; number count-up; the How-we-work deck tilts in | `globals.css`, `home.css`, `work.css`, `components/Enhancements.tsx` |
+| New crossing marquee bands (lime and pink) after the hero, with a pause button; they pause when offscreen | `components/home/Marquee.tsx`, `styles/home.css` |
+
+### Decisions
+- **"Mismatch logo"** means the kit's Asset 11 (green disc, pink mark). On hover it spins and swaps to its twin, Asset 10.
+- **The header never hides.** It compacts on scroll instead, because the nav is now a feature.
+- **Hover transforms use individual `translate`/`rotate`/`scale` properties**, so they don't fight the reveal transforms. Entrance animations use `backwards` fill.
+- Reduced motion: Lenis turns itself off, reveals are static, the marquee doesn't move (its toggle is hidden), and chrome keeps state changes without travel.
+
+### Verification
+- Review workflow: one adversarial pass with verify. Confirmed and fixed:
+  - mobile menu hash links were dead;
+  - anchors had a double offset (192px instead of 96px);
+  - the lightbox scroll lock survived unmount and Back;
+  - glide carried over Back navigation;
+  - the menu used aria-modal with the toggle outside it (now a disclosure with an inert background);
+  - resizing past 900px with the menu open;
+  - aria-current on case pages;
+  - the blob offset;
+  - focus on green sections;
+  - the wordmark collapse;
+  - the CTA hover was blocked by the reveal;
+  - the script wiggle;
+  - chip-pop;
+  - the mobile reel pop;
+  - the lightbox wasn't centred;
+  - the marquee had no pause control (WCAG 2.2.2).
+- `npm run lint` → 0 problems. `npm run build` → 22 static pages.
+- Playwright (Edge) results:
+  - desktop: anchor lands at 96px, hash updates, the wordmark collapses from 135px to 0, the lightbox is centred and the lock releases on Esc, the marquee toggle pauses, and the CTA hover applies;
+  - mobile: the menu inerts `#main`, a menu link closes the sheet and lands at 88px;
+  - no console errors.
+
+---
+
+## v3: Ad funnel for Instagram / Meta ads (2026-12-14)
+
+**Asked for:** a landing page built from the client's `Landing Page Structure.pdf`, in the main site's design, made more salesy.
+**Built:** a 4-step funnel at `/audit`: opt-in → VSL (`/watch`) → apply + Calendly (`/apply`) → thank you (`/booked`). There's also a 4-email follow-up sequence. Details are in `docs/funnel/FUNNEL.md` and `docs/funnel/EMAILS.md`.
+
+### What changed
+| Area | Files |
+|---|---|
+| Route groups: the site keeps its header and footer; the funnel gets a nav-free shell (noindex) | `app/layout.tsx`, `app/(site)/layout.tsx`, `app/(funnel)/layout.tsx`, `app/not-found.tsx` (brings its own chrome) |
+| Funnel pages | `app/(funnel)/audit/{page,watch/page,apply/page,booked/page}.tsx` |
+| Lead capture: server actions with validation, POSTed to `LEAD_WEBHOOK_URL`; UTM and fbclid attribution | `app/(funnel)/audit/actions.ts`, `components/funnel/lead.ts` |
+| Opt-in form; 4-step application with qualification routing and the Calendly embed | `components/funnel/OptinForm.tsx`, `ApplyForm.tsx` |
+| VSL facade player (mp4, YouTube, Vimeo), sticky phone CTA, greeting by first name | `components/funnel/VslPlayer.tsx`, `StickyCta.tsx`, `Greeting.tsx` |
+| Meta Pixel, site-wide (PageView, Lead, ViewContent, SubmitApplication, Schedule) | `components/funnel/Pixel.tsx` |
+| Shared proof sections and styles | `components/funnel/Sections.tsx`, `styles/funnel.css` |
+| Content | `lib/funnel.ts`, `.env.example` |
+
+### Verification
+- `npm run lint` → 0 problems.
+- `npm run build` → 26 static pages.
+- Playwright (Chromium) at 1440×900 and 390×844, walking the full flow (opt-in → watch → apply in 4 steps → booking placeholder → thank you):
+  - no console errors and no horizontal overflow;
+  - the name is prefilled on apply;
+  - the UTMs arrive in the lead payload.
+- Fixed after the visual pass:
+  - the form was below the fold on desktop (it now sits beside the headline and stays in view as the page scrolls);
+  - a 21px overflow on mobile (the grid needed `minmax(0, 1fr)`);
+  - a heading was invisible on the green audit card;
+  - the case card repeated the thumbnail still (it now uses the sunset-portrait frame);
+  - the footer legal text wrapped badly.
+
+### Open items
+- Before launch: `LEAD_WEBHOOK_URL`, the Pixel ID, the VSL video and the Calendly link.
+- Client TBCs: the offer name, the ₹1L budget threshold, the founders' portraits, the audit-steps copy, a privacy page and the email tool.
+
+### v3.1: Opt-in hero refinements (2026-12-14)
+- **Headline:** smaller, set as exactly three lines on every laptop and desktop (`white-space: nowrap` from 1024px up, `clamp(38px, 3.3vw, 64px)`). Phones wrap naturally (4 lines at 390px).
+- **Labels removed:** "Free training · For founders" (header), "Free training · Watch now" (form) and the captions on the thumbnail.
+- **Audience callout:** "For founders and business owners only." is now a quiet muted line with a pink rule, not a lime badge.
+- **Video:** the left column now takes all the width the form doesn't need (the form is `clamp(340px, 27vw, 440px)`). Softer vignette and a deeper shadow.
+- **Form:** the opt-in card is more compact, so the whole form, submit button included, fits the first screen from 1280×800 up.
+- **"Inside the training" cards:** reveal with a long, soft rise and a clearing blur, a 160ms stagger, and the content layering in. No overshoot; hover eases smoothly.
+- **Verified:** Playwright at 1024–2560px wide (3 lines everywhere, 65–83% of the video in the first screen on laptops, no overflow) and the full-flow rerun (no console errors). Lint is clean.

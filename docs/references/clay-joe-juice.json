@@ -1,0 +1,157 @@
+{
+ "group": "clay-joe-juice (case-study page: clay.global/work/joe-and-the-juice)",
+ "framesRead": 36,
+ "perSite": [
+  {
+   "site": "Clay — Joe & The Juice case study (https://clay.global/work/joe-and-the-juice)",
+   "overallArtDirection": "Mostly white page (#FFFFFF), with near-black text rgb(6,7,10) and very high contrast. Colour comes almost only from the client's own visuals: a baby-blue 3D product pattern, pink and yellow app screens, and food photos. The agency chrome stays neutral. There are three ground shifts: #F4F4F4 for the 'Waiting' band (y4194, h1210) and the Magazine panel; #24272A for the dark website-concept band (y12037 to 14313); #171921 for the footer. Density is low: one idea per section, about 80px vertical padding, and large empty right halves next to the text. Imagery dominates. Type is one family (Universal Sans) in two weights, used quietly. Docs: 16085px tall at 1440, with 14 images and 10 videos, so much of the 'imagery' is looping motion.",
+   "gridAndAlignment": "Content box is x75 to 1365, so 1290px wide with symmetric 75px outer margins (about 5.2%). H1 and H2 sit at x72, an optical 3px pull-left of the 75 text edge. The main grid is 2 columns of 637px with a 16px gutter, so the second column starts at x728. Every split-header section (Creating Unique Perks, User-Friendly Features) puts its paragraph at x726/728, exactly on that column line. Text measure is capped at 516px (about 40% of the content box), and H2 width is capped at about 519px, which forces two-line headings ('Continued / Collaboration'). The services list in the intro starts at about x1057 (≈ the last quarter of the content box). Image grids vary per section but stay inside the 1290 box: the 2-up is 637+16+637; Cascade-2 has 344px columns with an 80px gap, centred at x185 (1071 wide); Cascade-Right-3 has 326px columns with a 102px gap starting at x611 (the right 754px), next to a sticky text column; Cascade-3 has 287px columns with a 135px gap across the full 1290. Only the hero video, the dark store photo and the next-project video bleed full width (1440). The logo sits at x45, outside the 75 axis, but the Contact pill's right edge is 1365, on the axis.",
+   "typography": "Universal Sans throughout. H1 is 74px, weight 740, line-height 81.4 (1.1), letter-spacing -2.96px (-4%), sentence case. H2 is 52px/740/57.2, -1.56px (-3%), capped at about 520px wide. The lede under the H1 is 28px/500/39.2 (1.4), -0.28px, max-width 774. Body is 22px/500/29.7 (1.35), -0.44px (-2%), 516px measure. Captions are 20px/500/26 in grey (≈#8A8F99), 28px under the media. The dark-band caption is an H3 style at 30px/740/36, -0.6px, white. The 'Next Case Study' label is 28px/500 and the next project name is 74px/740. Nav links are 20px/500. The services list is ≈20px at weight 740; store links are ≈20px/500 with a 1px underline. Mobile scale: H1 40/44 (-1.2px), H2 30/36 (-0.9px), lede/intro 18/25.2, body 16/21.6, captions 15/21, footer title 40/44. No uppercase anywhere in the agency layer; all caps appears only inside the client UI screenshots.",
+   "navigation": "Desktop header is 110px tall and transparent over white. The logo (110x40) is at x45, y35. Links are Work, Clients, Services, Industries (with a chevron dropdown that opens a dark panel: white 20px links at x957, y113+), About and Blog, at 20px/500 with about 17px between items, starting at x656. The Contact CTA is a solid black pill, 110x50 with radius ≈25, white 18px/740 text, right edge at x1365. The header appears in none of the desktop scroll frames 01 to 20, so it either scrolls away or hides while you scroll down; nothing showed it reappearing. Mobile header is 64px: logo mark only (40x32 at x16), a black Contact pill (87x40 at x229) and a two-line hamburger. The menu opens a dark full-screen overlay with 30px/700 white links stacked at 52px pitch and Industries sub-links at 20px/400.",
+   "sections": [
+    {
+     "order": 1,
+     "name": "Title block (brand name + one-line descriptor)",
+     "layout": "The H1 'Joe & The Juice' sits at y200 (90px below the 110 header) and x72. The lede follows at y309, 28px after the H1 baseline box, 774px wide, wrapping to 2 lines. There is about 80px of white below it before the hero media at ≈y468. The right ≈590px is deliberately empty.",
+     "components": "Only the H1 (black, 74/740) and the lede (28/500). No tags, date or category chip.",
+     "frames": "desktop intro-0/1/2, scroll-00; mobile intro-0, scroll-00",
+     "motionOrInteraction": "The H1 has class animation--fade-position (fades in while translating up). The lede has fade-position too. Both are already settled at 0.6s."
+    },
+    {
+     "order": 2,
+     "name": "Full-bleed hero loop (3D product pattern)",
+     "layout": "1440 wide from ≈y468 to ≈y1278, so ≈810px tall (16:9). It is edge to edge with no radius. A diagonal staggered lattice of 3D objects on flat baby blue (≈#B3E3EE), objects ≈145px with soft contact shadows.",
+     "components": "A single looping video. No overlay text.",
+     "frames": "desktop intro-0/1/2, scroll-00, scroll-01; mobile intro-0, scroll-00",
+     "motionOrInteraction": "Between 0.6s, 1.6s and 3.2s, each column of the lattice swaps object type in sequence (coffee cup → muffin → smoothie → wrapped sandwich) while drifting vertically. It reads as a product 'slot machine' loop that establishes the brand's menu without words."
+    },
+    {
+     "order": 3,
+     "name": "Overview + scope list",
+     "layout": "Section y1791 with 80px top padding. Left: 2 paragraphs at 22px, 516 wide at x75, 26px between them. Right: the services list at ≈x1057, top-aligned with paragraph 1, then store links 65px below. A 2-up image row follows at y1871 (637+16+637, each ≈637x867, portrait ≈3:4): a UI phone mock on a #F7F5F7 tile on the left, a macro food photo on the right.",
+     "components": "The services list is 6 items of 20px weight 740 at 40px pitch, with no bullets, label or 'Services' heading. Store links (App Store / Google Play) are 20px/500 with a 1px grey underline under the text width.",
+     "frames": "desktop scroll-01, 02, 03; mobile scroll-00, 01, 02",
+     "motionOrInteraction": "Paragraphs fade in. The images are static or video."
+    },
+    {
+     "order": 4,
+     "name": "Chapter: Continued Collaboration (heading-stack + staggered phones)",
+     "layout": "The H2 is at y2898, a 2-line stack 114px tall. The 22px body follows 28px later at y3040 (178px tall). About 80px below that is a Cascade-2 grid: 344px phones with an 80px gap, centred at x185 to 1256. The right phone is ≈100px lower than the left, forming a step.",
+     "components": "Phone renders are flat with a black bezel and no drop shadow, on white.",
+     "frames": "desktop scroll-03, 04, 05",
+     "motionOrInteraction": "The H2 uses animation--fade; the body uses fade-trigger (in on scroll)."
+    },
+    {
+     "order": 5,
+     "name": "Chapter: Waiting Made Entertaining (grey band, captioned 2-up)",
+     "layout": "A full-bleed #F4F4F4 band, y4194 to 5404. The H2 and body are left-aligned as in chapter 4. A 2-up of white square tiles follows (637x637 each, 16px gutter), with grey 20px captions 28px under each tile at x75 and x728.",
+     "components": "The captions ('Preparation', 'Courier on the Way') name the state, not the asset. Each tile is a video of a 3D illustration centred on white.",
+     "frames": "desktop scroll-05, 06; mobile scroll-04, 06",
+     "motionOrInteraction": "The tiles are looping videos (the knife cutting a carrot is mid-motion). The band change signals a new chapter without a divider line."
+    },
+    {
+     "order": 6,
+     "name": "Chapter: Illustrated in 3D (sticky text + cascading right column)",
+     "layout": "Section y5403, h1584. The left text column (H2 + 418px body) pins: the H2 is at ≈y235 in scroll-07 and ≈y188 in scroll-08, staying in view while the content moves under it. On the right, a CascadeRight list: 3 phones in 2 columns of 326px with a 102px gap, from x611 to 1365, offset vertically so they read as a zig-zag.",
+     "components": "Phones only. The body text is shorter (3 lines).",
+     "frames": "desktop scroll-07, 08; mobile scroll-06",
+     "motionOrInteraction": "A sticky left column with the right column scrolling past it is the page's main scroll device. On mobile it becomes a horizontal swipe row with the next phone peeking about 60px in from the right edge."
+    },
+    {
+     "order": 7,
+     "name": "Chapter: Magazine Style (component collage panel)",
+     "layout": "The H2 and body sit at the top, then a contained 1290-wide #F4F4F4 panel (not full bleed) ≈960px tall. Inside it, UI fragments are laid out in 3 loose columns (≈330px each, ≈100px gutters, ≈55px inner padding). The bottom-right food photo is cropped by the panel edge.",
+     "components": "Isolated UI cards with soft shadows (product cards, an envelope, a store card, tabs, a tip selector, a CTA bar), exploded out of the app to show the system.",
+     "frames": "desktop scroll-09, 10",
+     "motionOrInteraction": "No motion visible between frames. It fades in."
+    },
+    {
+     "order": 8,
+     "name": "Chapter: Creating Unique Perks (split header)",
+     "layout": "Section y8128, h279: header only. The H2 is a single line at x72 (526 wide). The paragraph is in the right column at x726, 639 wide, top-aligned with the H2 cap height. The next section (y8407) is a 2-up: a phone in the left 637 column and 2 stacked loyalty-card visuals (≈533x357 each, ≈40px apart, soft wide shadow) in the right column.",
+     "components": "Big flat colour cards (lime #E0EBA4, lilac #E2C8EE) carrying the client's own type.",
+     "frames": "desktop scroll-10, 11, 12; mobile scroll-08",
+     "motionOrInteraction": "Fade in."
+    },
+    {
+     "order": 9,
+     "name": "Chapter: Simplified Product Search (descending 3-phone stair)",
+     "layout": "The H2 (2 lines) and body are stacked on the left. Below them, a Cascade-3 grid: 287px phones with a 135px gap across the full 1290. Phone tops sit at ≈675, 775 and 875 in-frame, so each steps down exactly ≈100px, left to right.",
+     "components": "Three flat phones on white, no shadow.",
+     "frames": "desktop scroll-12, 13; mobile scroll-10",
+     "motionOrInteraction": "The staircase gives a left-to-right reading order that matches the user flow (map → menu → product). On mobile it becomes a swipe row."
+    },
+    {
+     "order": 10,
+     "name": "Chapter: User-Friendly Features (split header + lifestyle 2-up)",
+     "layout": "The same split header as chapter 8 (H2 left, paragraph at x726). It is followed by a 2-up of photos at 637px each, ≈637x≈1000 (portrait ≈2:3), 16px gutter, inside the 1290 box.",
+     "components": "Lifestyle photography: the product in hand and people with the product. This is the only place where people appear.",
+     "frames": "desktop scroll-14, 15; mobile scroll-12",
+     "motionOrInteraction": "Static or fade."
+    },
+    {
+     "order": 11,
+     "name": "Dark band: store photo + website concept",
+     "layout": "#24272A, y12037. A full-bleed photo (1440 x ≈1300) darkens into the band colour at the bottom. A 30px/740 white caption (516 wide, 5 lines) sits bottom-left at x75. Then, with 80px padding, a desktop browser mock is shown in a dark device frame: 1290 wide, radius ≈24, ≈13px bezel, at x75.",
+     "components": "The bezel frame is the only rounded container on the page. The caption is set heavier (740) than body text, which makes it a pull statement.",
+     "frames": "desktop scroll-15, 16, 17, 18; mobile scroll-12, 14",
+     "motionOrInteraction": "The mock is a video. Its headline word swaps ('JOE & THE COFFEE' on desktop, 'JOE & THE SANDWICH' on mobile), so the website concept is shown in motion."
+    },
+    {
+     "order": 12,
+     "name": "Next Case Study",
+     "layout": "White band. The 28px label is at x75 and the next project name is 74px/740 at x66 with a → arrow ≈40px to its right. Below that is a full-bleed video of the next project (≈1440x≈1000) with a floating, inset screen mock (≈1070 wide, radius ≈20, centred).",
+     "components": "Label, title, arrow. The whole block is the link.",
+     "frames": "desktop scroll-18, 19, 20; mobile scroll-14",
+     "motionOrInteraction": "On mobile scroll-14 only the arrow had rendered: the title was not yet visible, so the title reveals on viewport entry. The next project's media is a looping video."
+    },
+    {
+     "order": 13,
+     "name": "Footer",
+     "layout": "#171921, padding 77px 0 35px. It uses the same 637/637 grid: on the left, 'Let's Talk' (74px, white) with underlined email and phone (≈26px); on the right, a 2-col nav (≈26px underlined links) above a 3x2 grid of offices (15px grey #B2B8C2 addresses) and a bottom row with social icons and legal links. A dark 3D clay-like ribbon graphic sits in the background at low contrast.",
+     "components": "Underlined links throughout. Social icons are ≈22px white.",
+     "frames": "desktop scroll-20; mobile scroll-16",
+     "motionOrInteraction": "Static."
+    }
+   ],
+   "workCardsOrProjectPresentation": "This page is the case-study template, not a listing. Project anatomy: the brand name as a black 74px H1 on white → a one-line descriptor → a full-bleed signature loop → overview text plus a scope list → 7 named chapters, each an H2 (2-4 words, Title Case) + 1 paragraph (≤6 lines) + one dedicated visual composition, then a dark finale and a 'Next Case Study' teaser. Each chapter gets its own layout (2-up, cascade-2, captioned squares, sticky+cascade, collage panel, split-header, stair-3, lifestyle 2-up), so the rhythm never repeats twice in a row. Chapter spacing: 80px section padding, so ≈160px between chapters, plus ≈80px from text to visual. No numbered chapters, no metrics or outcome block, no client quote.",
+   "mobileAdaptation": "Margins go from 75 to 24px (content 342 wide). Section padding drops from 80 to 40px. All 2-up grids stack to one column of 342px. Every cascade or stair of phones becomes a horizontal swipe row with the next phone peeking at the right edge (≈60px visible), so device scale stays large (≈290px phones). Split headers stack (H2, then paragraph). The full-bleed hero drops to 390x≈300. The services list moves under the paragraphs. The dark-band caption drops to 20/25. Type scale: 74→40, 52→30, 22→16, 28→18. The doc shrinks from 16085 to 12082px.",
+   "standoutDetails": [
+    "Every chapter uses a different image layout, but all of them lock to the same 75px edges and the 637|16|637 column line. That gives variety without looking messy.",
+    "The H2 width cap (~520px) forces 2-line headings, so headings read like a stack of two words and match the 516px text measure below.",
+    "The paragraph in split headers starts exactly on the column-2 line (x726/728), the same line the right image of every 2-up starts on. It is a hidden vertical axis that runs through the whole page.",
+    "Phone cascades step down in exact ≈100px increments, giving a deliberate left-to-right flow order.",
+    "A sticky left text column with a scrolling right column of visuals in the 3D chapter keeps the 'why' visible while the 'what' passes by.",
+    "Grey (#F4F4F4) bands and panels mark chapters instead of rules or numbers, and only one is full bleed.",
+    "The services list is unlabelled bold text with no 'Services:' heading. Store links are quiet underlined text, not buttons.",
+    "10 videos: the hero, state illustrations, the website mock and the next project all loop, so the page feels alive without scroll-jacking.",
+    "Optical alignment: headings at x72 versus body at x75, to cancel the heavy face's side bearing.",
+    "The dark finale band (photo fading into #24272A) builds weight just before the next-case teaser and the dark footer, so the page ends darker than it starts."
+   ]
+  }
+ ],
+ "adoptForAestheticks": [
+  "WORK detail page, title block: put the client brand name as a black H1 (Montserrat 800, ≈72–76px, tracking -3% to -4%, line-height 1.1) on a white or very light cream page, at y≈200 under a ≈100px header. Give it one 26–28px Mulish descriptor line, max ≈770px, and keep the right ≈40% empty. This answers the client's 'brand name in black on white' request directly. Keep Aestheticks colour out of this block.",
+  "WORK detail page, signature loop: follow the title block with one full-bleed, 16:9, edge-to-edge looping visual built from the client's own brand assets (pattern or product loop). Use no overlay text and no radius.",
+  "WORK detail page, chapter system: map Clay's 'H2 + 1 paragraph + one dedicated visual' unit onto Challenge → Observation → Idea → Execution → Outcome. Each chapter gets a short Title Case H2 (Montserrat ≈52px, capped at ≈520px wide so it wraps to 2 lines) and one paragraph of ≤6 lines (Mulish 20–22px/1.35, 516px measure). Add a small Fragment Mono uppercase label above each H2 (e.g. '02 / OBSERVATION') in deep green #11574A. Clay has none, but Aestheticks needs it to make the thinking sequence visible.",
+  "Grid: use a 1290px content box with 75px margins and a 2×637 + 16px gutter at 1440. Use the column-2 line (x≈728) as a page-long axis: split-header paragraphs and the right image of every 2-up start there. Pull display headings left by ≈3px optically.",
+  "Vary the visual layout per chapter, but never two in a row the same: 2-up portrait (≈3:4) for Challenge; captioned square 2-up on a tinted band for Observation (captions are short grey Mulish 16–20px naming the insight, 28px under the media); sticky left text with a cascading right column for Idea; a contained collage panel of exploded brand elements (logo lockups, packaging, social posts) for Execution; full-bleed lifestyle 2-up or a dark band for Outcome.",
+  "Swap Clay's neutral #F4F4F4 chapter bands for Aestheticks cream #EADFC4 (or 40–60% tints of it). Swap the dark finale band (#24272A) for deep green #11574A. That keeps 'white page + black brand name' at the top while the page ends in Aestheticks colour.",
+  "Use descending stair cascades (3 columns, each item ≈100px lower than the previous) for social posts, reels or poster series, so the reading order shows campaign progression. On mobile, turn every cascade into a horizontal swipe row with the next item peeking ≈60px.",
+  "Scope list in the overview: unlabelled bold Montserrat ≈18–20px items at 40px pitch, right-aligned to the last quarter of the grid. Put deliverable/live links as underlined Mulish text, not buttons. Put any outcome numbers in Fragment Mono here or in the Outcome chapter.",
+  "Next Case Study teaser at the page foot: a 'Next case study' label in Mulish 24–28px, then the next brand name in black Montserrat ≈74px with a → arrow, then a full-bleed looping preview of that project. Make the whole block clickable and reveal it on viewport entry.",
+  "LANDING page: reuse the same 2-col axis and type scale for the selected-work strip. Each project card should show the client name in black Montserrat over a white or cream ground with one signature loop above it, so the landing previews the case-study title block. Keep motion to looping media plus fade/translate-up reveals (≈24px, ≈600ms), with no scroll-jacking.",
+  "Footer: a big 'Let's talk' in Montserrat ≈74px on deep green #11574A, an underlined email and phone, and a 2-col nav in the right column on the same 637/637 grid. A single Pinyon Script accent word (e.g. in 'Let's talk') in magenta #E03890 can carry the warmth Clay's footer lacks.",
+  "Mobile: 24px margins, 40px section padding, H1 40/44, H2 30/36, body 16/21.6. Stack split headers and keep media at full 342px width."
+ ],
+ "avoid": [
+  "Don't make the page entirely neutral with no agency personality. Clay's chrome is grey and black on purpose, but Aestheticks is meant to feel warm and witty. Use cream, green and magenta for labels, bands, the finale and the footer, while the brand-name title stays black on white.",
+  "Don't copy the story-free structure where chapters only describe features ('Magazine Style', 'User-Friendly Features'). Aestheticks chapters must argue: challenge → observation → idea → execution → outcome, with an outcome or metrics block, which Clay lacks.",
+  "Don't let the header disappear with no way back, as it seems to on Clay (it is missing from every scroll frame). Use a compact header that reappears when the user scrolls up, so long case studies keep navigation.",
+  "Don't use the hero's flat baby-blue 3D object pattern, the phone-bezel mockups or the clay ribbon footer graphic. These are Clay's and the client's visual language. Use Aestheticks' own photography, packaging and print assets.",
+  "Don't crop real client photos to fit cascade slots. Clay crops food photos at panel edges. Aestheticks' rule is to never crop photos, so choose a slot aspect that fits the photo (contained, letterboxed on cream if needed).",
+  "Don't rely on 10 autoplay videos on mobile without poster frames and reduced-motion fallbacks. Clay's mobile 'Next Case Study' title had not rendered when captured, so make sure reveal-on-scroll content never stays invisible.",
+  "Don't use the logo's off-axis placement (x45 against a 75px content edge). Keep the Aestheticks logo on the content axis.",
+  "Don't put uppercase in body or headings. Keep uppercase to small Fragment Mono or Mulish labels, as the brand system requires."
+ ]
+}

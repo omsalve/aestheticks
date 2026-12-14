@@ -1,0 +1,150 @@
+{
+ "group": "koto-amazon (Visual storytelling and presentation of extensive project work)",
+ "framesRead": 53,
+ "perSite": [
+  {
+   "site": "koto.com/projects/amazon (Koto, Amazon case study)",
+   "overallArtDirection": "A near-black ground (#060606 = rgb(6,6,6)) with dark charcoal media panels (≈#11141A) and very low-key text: white rgb(255,255,255) for titles and the active state, mid-grey rgb(152,152,152) for body and inactive items, and dark grey rgb(89,89,89) for tertiary breadcrumbs. The only colour on the page is the logo yellow and the client's work. The chrome stays monochrome so the project imagery (orange #FF6300, blue #0578FF, greens, Japanese and Arabic type posters) carries all the saturation. The page is long and dense: docH 39,589px, 157 images, 5 videos, 7 iframes. Imagery outweighs type by about 90/10. The largest UI text on the page is 24px, and all display-scale type lives inside the media. The mood is archival and editorial, like a confident brand-guidelines book shown in a dark viewer.",
+   "gridAndAlignment": "Desktop, vw 1440 (1425 usable): a fixed left rail at x16 to 336 (w320) and a content column at x352 to 1409 (w1057). The outer margin and the rail-to-content gutter are both 16px. The content uses a 12-col grid, 80.75px columns with 8px gaps (metrics: grid-cols at x352, w1057, gap 12px/8px). Every chapter header is a 1px dark-grey border-top row on that grid. The mono label sits at x376 (24px inset, cols 1 to 6). The headline and body start at x885, which is exactly the start of col 7, the right half, and run about 490px wide to ≈1375. So all reading text hangs on one vertical axis (x885), and the left half stays empty beside the copy. Media blocks are full-width 1057px or 2-up halves (≈525 + 8 + 524). Gaps are 8px both horizontally and vertically, the same as the grid gutter. Typical media sizes: hero 1057×595 (16:9), 2-up tiles ≈525×323, tall tiles ≈525×656 (two short tiles plus an 8px gap, so mosaics always resolve), and full-width plates 1057×595 to 1057×750. Vertical rhythm: body end to next media ≈58 to 67px, media end to next divider ≈12px, divider to label ≈24px, divider to headline ≈34px, headline to body ≈40px, paragraph gap ≈20px (≈40px in longer chapters). In the rail, the title block is at x28 and the chapter index at x28, so rail text is 12px inset from the rail card edge (x16).",
+   "typography": "One custom superfamily in three cuts: gtKotoheim (sans), gtKotoheimCondensed, and gtKotoheimMono. The H1 project name is 24px/28.8 Condensed Light 300, white, with a subtitle 'Global brand transformation' at the same size and weight in grey 152 directly underneath. That two-tone stacked title is the main hierarchy device: colour does the work, not size. Chapter headlines (e.g. 'A new logo, with a smile.') are also 24px/28.8 Condensed 300 white. Body is 16px/20 (leading 1.25) gtKotoheim weight 350, grey 152, measure ≈490px (≈70 characters). Section labels are 11px/11 mono uppercase grey 152 (e.g. 'COLOR SYSTEM', 'COHORT: PRIME'). The meta line is 'MARKETPLACES · 2025' in mono 11px. The rail chapter index is 16px/20 weight 350, 36px row pitch. Breadcrumbs are mono 11px: 'WORK' in grey 152 and 'AMAZON' in grey 89. The clock is 12px. The next-up card title is the largest UI type at 32px/36.8 Condensed 300 ('Nubank' in white plus its tagline in grey). Mobile: title and headlines 23px/27.6, body 15px/18.75, labels stay 11px mono. Nothing is scaled up for drama; all display type is inside the work.",
+   "navigation": "Desktop: a persistent fixed left rail that never hides or inverts across all 30 scroll frames. (1) Header card at 16,16, 320×48, bg ≈#151515, radius ≈4px. It holds the logo, a mono breadcrumb WORK / AMAZON, and a small dot at the right (the menu toggle). The whole card is the 'Toggle menu' button, and the menu expands inside it as stacked pairs such as 'Work / Explore case studies' and 'About / Meet the team' (16px, 18px pitch). (2) The project title block at y124 to 210. (3) A scroll-spy chapter index of 14 items (Challenge, Logo, Logotype, Color System, Typography, Iconography, Cohorts…, Outcome) at a 36px pitch. The active item turns white and gets a ≈3px bullet at x≈18, hanging in the margin. Inactive items are grey 152. In the frames, the active state advanced Challenge → Logo (scroll-02) → Logotype (06) → Color System (09) → Typography (12) → From A to Я (17) → Iconography (20) → Introducing cohorts (22) → Parent & Retail (24) → Prime (28). A fixed top-right local clock ('20:34 UTC+5:30', 12px) sits next to a 4-dot grid icon at x1252, y20. It appears to use mix-blend-difference: it turns dark over white and orange plates (scroll-07, scroll-10). Mobile: the rail is replaced by a fixed 44×44 dark square back-arrow button at 16,16 and a floating bottom pill (≈320×44 at y≈782, bg ≈#151515). The pill shows the project name in grey and the live current chapter in white, plus a '+' button with a circular progress ring to open the chapter index.",
+   "sections": [
+    {
+     "order": 1,
+     "name": "Hero sizzle + project intro",
+     "layout": "Desktop: video at x352, y16, 1057×595 (16:9), radius ≈6px, beside the fixed rail. Below it, after a 12px gap, a 1px divider, then a split row: the 'Fixing a fractured brand' headline at x376 (24px condensed) and two grey body paragraphs at x885 (16/20, about 6 lines each). The first viewport shows media, headline and copy together, and the fold lands at ≈y870.",
+     "components": "A 24px circular play/pause button inset 8px from the bottom-right corner of the video. A breadcrumb and meta line in the rail. No CTA buttons anywhere.",
+     "frames": "intro-0/1/2, scroll-00, hover-0-before/after, hover-2-before",
+     "motionOrInteraction": "intro-0 (0.6s) shows an empty #1A1A1A poster with a play icon. By 1.6s a cardboard-tape shot is playing, and by 3.2s a Times Square 'prime' sign. scroll-00 and the hover frames show further cuts (teal prime, orange cloth, orange wall, music key art). It is a hard-cut sizzle reel of roughly 1s shots, and no text animates in. The hover pairs only caught different video frames; no hover treatment was visible."
+    },
+    {
+     "order": 2,
+     "name": "Chapter module (repeated 14 times)",
+     "layout": "Each chapter = divider row (border-top 1px #2D2D2D-ish on the 12-col grid) → mono label left x376 → condensed 24px headline + 1–4 grey paragraphs right at x885 → ≈60px → media run. Metrics show 14 identical grids at y 623, 1534, 5015, 7373, 9589, 13672, 15947, 17016, 18587, 21464, 25608, 29652, 33615, 37036, so chapters run ≈1,000 to 4,100px each.",
+     "components": "The label is a quiet index ('LOGO', 'COHORT: PRIME'). The headline is a witty line ('Bold colors, delivered.', 'So fresh and so green green'). The body explains the reasoning: the problem, what they observed, and what they did.",
+     "frames": "scroll-01, 02, 06, 09, 12, 17, 20, 22, 24, 27, 28",
+     "motionOrInteraction": "The labels render in a heavier sans in some frames ('LOGO', 'LOGOTYPE', 'TYPOGRAPHY', scroll-02/06/12) and in mono in others ('ICONOGRAPHY', 'COHORT: PRIME'). The mobile pill shows the same flip ('CHALLENGE' in sans, then 'INTRODUCING COHORTS' in mono). This suggests a glyph-scramble or font-swap reveal as the label enters the viewport. Inferred from the frames, not confirmed."
+    },
+    {
+     "order": 3,
+     "name": "Context/problem evidence (before state)",
+     "layout": "A full-width 1057×595 contact-sheet collage of about 40 old Amazon ads, shown edge to edge with no internal gutters, so it reads as visual chaos on purpose.",
+     "components": "No caption. The density of the collage carries the 'fractured brand' argument.",
+     "frames": "scroll-01",
+     "motionOrInteraction": "Static image."
+    },
+    {
+     "order": 4,
+     "name": "Logo construction + in-world application mosaic",
+     "layout": "A full-width dark plate showing the redrawn letterform as orange Bézier outlines with anchor points (≈1057×830, video). Then a full-width 16:9 photo (box tape). Then a 2-up row: left column has a 525×323 photo stacked above a 525×323 app-icon grid, right column has one 525×656 tall billboard photo. Then a full-width 1057×≈830 doorstep photo, then a 2-up of video plates (kinetic type list and a blue van cutout).",
+     "components": "Pause buttons on every video tile (24px, inset 8px). All tiles have ≈6px radius and 8px gaps.",
+     "frames": "scroll-02, 03, 04, 05, 06",
+     "motionOrInteraction": "Videos autoplay muted. The Bézier plate animates the drawing. The 'Studios/Games/Music/Prime…' tile is a scrolling kinetic word list."
+    },
+    {
+     "order": 5,
+     "name": "Old/New comparisons",
+     "layout": "A full-width white plate (1057×595) with a grid of about 70 old sub-brand logos, 7 columns × 10 rows, bleeding off both edges. Then a matching dark plate set to 'New', where the logotype animates. The colour chapter has 2-up swatch tiles (#FF9900 → #FF6300, #1399FF → #0578FF) with the hex value in 12px text top-left at an 18px inset.",
+     "components": "Segmented pill toggles 'Old | New' (≈40×20 each, fully rounded). Active = white fill with black text, inactive = 1px outline with grey text. On the colour tiles the pills sit top-right, 18px from the edges.",
+     "frames": "scroll-07, 08, 09, 10",
+     "motionOrInteraction": "The toggle state differs between the white plate (Old active) and the dark plate (New active), and the new swatch tiles show collaged applications. Clicking or auto-cycling switches before and after."
+    },
+    {
+     "order": 6,
+     "name": "Colour system + digital applications",
+     "layout": "A full-width dark plate captioned 'Amazon Brand System' (top-left) and 'New Colors' (top-right), both 12px at an 18px inset, with a radial burst of colour dots (≈1057×830). Then a 2-up: a phone mockup on a gradient on one side, and a cropped grid of 5 × N social tiles bleeding off the edge on the other.",
+     "components": "Plate-caption convention: a small label pair at top-left and top-right inside the media, like a spec sheet.",
+     "frames": "scroll-10, 11, 12",
+     "motionOrInteraction": "The dot burst is a video, probably orbiting or pulsing."
+    },
+    {
+     "order": 7,
+     "name": "Typography specimen run",
+     "layout": "Full-width off-white plates (#F3F2EE-ish): a glyph-set specimen with '06 Weights' and '36 Styles' callouts in orange at the bottom corners, a 'Hit the refresh' type animation, and a full-bleed 'CcDd' crop. Then an outdoor billboard photo, a 2-up (price numerals, 'Big Sean' type video, a widths-overview 'M' diagram with an axis of 0/25/50/75/100), and a 'Text' specimen plate with orange and black pill tags ('42 Styles', '7 Weights', '366 Languages', and Standard / Condensed / Ultra Condensed / Variable). The specimen plate has a 3-column body sample at three sizes.",
+     "components": "Pill tags in two styles: filled orange with white text, and filled black with white text. Specimen plates are captioned at top-left like spec sheets ('Ember Modern' left, 'Widths Overview' right as an orange pill).",
+     "frames": "scroll-12 to 17",
+     "motionOrInteraction": "Several tiles are videos with pause buttons. The kerning comparison tile overlays orange measurement bars."
+    },
+    {
+     "order": 8,
+     "name": "Multi-script / localisation",
+     "layout": "A full-width white plate with a Cyrillic headline and product cutouts carrying UI rating cards, a full-width Japanese glyph-collage plate (navy), then a 2-up: Arabic key art stacked over an Arabic specimen card on the left, and a tall orange Japanese 'sale' tile on the right.",
+     "components": "Product 'review card' chips (white, ≈8px radius, small photo, name, stars, count) floating on the imagery.",
+     "frames": "scroll-17 to 20",
+     "motionOrInteraction": "Static or video. Nothing notable beyond autoplay."
+    },
+    {
+     "order": 9,
+     "name": "Iconography",
+     "layout": "Text row first, then a 2-up: an orange phone-UI tile stacked over a dark Bézier smile tile on the left, and a tall cream panel of icon + label cards (white rounded ≈12px, 40px line icon plus 2-line label at ≈30px bold) on the right.",
+     "components": "Icon-label cards as specimen.",
+     "frames": "scroll-20, 21, 22",
+     "motionOrInteraction": "The smile tile appears to animate its curve handles (video)."
+    },
+    {
+     "order": 10,
+     "name": "Brand architecture (cohorts) diagram",
+     "layout": "Inside a dark container (#11141A, ≈8px radius, 12px padding), stacked full-width bars: Parent brand (white), Horizontal sub-brands (blue, cyan). Then a 6-column row of cohort cards (orange ×2, green, teal, cyan, white) with 'Endorsed' and 'Independent' brand cards alongside, and a 'Core elements' table card. Next comes a 5-column matrix of cohort applications (rows: hero smile, tagline tile, photo+phone pair, billboard, collage), inside another dark container.",
+     "components": "Tiny uppercase tag chips in each card's top-left corner ('PARENT BRAND', 'COHORT · GROCERY'), ≈8px bold on a white or grey pill. A table with bold term + grey 'e.g.' examples.",
+     "frames": "scroll-22, 23, 24",
+     "motionOrInteraction": "Static diagram, with the system visualised rather than written."
+    },
+    {
+     "order": 11,
+     "name": "Per-cohort chapters (Parent & Retail, Prime, Grocery…)",
+     "layout": "The chapter module repeats, then a run of 3 to 6 tiles mixing a full-width lifestyle video (16:9, ≈1057×595), a 2-up of a stars/reviews tile and a tall 'Trending This Week' tile, a full-width editorial collage ('Modern Scholar'), and a full-width documentary photo. The Prime chapter opens with a full-width blue 'Delivered with a smile' plate, then 'ASAP' type, then 2-up photos.",
+     "components": "Same tile system throughout.",
+     "frames": "scroll-24 to 29",
+     "motionOrInteraction": "Videos autoplay. The 'Electronics / Beauty / Kitchen' tiles are horizontally scrolling word marquees with ghosted neighbour words in a lighter tint."
+    },
+    {
+     "order": 12,
+     "name": "Outcome + Next up (not reached by scroll frames)",
+     "layout": "From metrics only: a fixed bottom panel (md:fixed bottom-0, bg rgb(6,6,6), h711) that the pin-spacer reveals (padding-bottom 1057px). 'NEXT UP' mono 11px label at x396, next project 'Nubank' with tagline 'Effortless banking, everywhere' at 32px Condensed 300 (white, then grey) at x668, and a 'LATEST NEWS' column of 14px/17.5 headlines at x1421 (off-canvas carousel).",
+     "components": "Next-project teaser with the same two-tone title device. News list.",
+     "frames": "metrics.json only. The desktop scroll frames stop at ≈y22,900 of 39,589 and mobile at ≈y12,900 of 18,661. full.png is corrupted by the pinned layout (the page content repeats).",
+     "motionOrInteraction": "Pinned reveal: the case study scrolls away to uncover the fixed next-up panel underneath (inferred from pin-spacer + md:fixed)."
+    }
+   ],
+   "mobileAdaptation": "The rail disappears. Hero video is full-bleed 390×488 (≈4:5) with a 44px square back button overlaid at 16,16. The title block follows at x16, y512: 23px white, then 23px grey subtitle, then mono meta, then body 15/18.75. Text uses 16px margins, but media is inset only 8px (grids at x8, w374), so images sit slightly wider than the text column, a subtle bleed. 2-up pairs are kept on mobile (≈183px tiles with 8px gaps) rather than stacked, so the mosaic rhythm survives. Chapter module stacks: divider, mono label, 23px headline, grey body, then media. The floating bottom chapter pill replaces the rail and updates live (CHALLENGE → LOGO → LOGOTYPE → COLOR SYSTEM → TYPOGRAPHY → FROM A TO Я TO あ → INTRODUCING COHORTS → COHORT: PARENT & RETAIL → COHORT: PRIME), with a progress ring around '+'. The cookie bar overlaps at the bottom in the intro frames. Mobile doc is 18,661px against 39,589px on desktop, because tiles shrink proportionally.",
+   "standoutDetails": [
+    "Hierarchy by colour, not size: the H1, subtitle and every chapter headline are the same 24px light condensed. White means 'name' and grey means 'descriptor', so the UI never competes with the work's display type.",
+    "Exactly one reading axis: all body copy and headlines start at x885 (col 7 of 12) in every chapter, with mono labels pinned at x376. The left half next to the copy is deliberately empty.",
+    "One gap value everywhere (8px between tiles, on both axes, plus 16px outer margins), and tall tiles are exactly two short tiles plus one gap, so mosaics always close flush.",
+    "A scroll-spy chapter index in a fixed rail, with a bullet hanging in the margin, turns a 40,000px page into a navigable document. On mobile the same idea becomes a floating pill with the live chapter name and a progress ring.",
+    "Old/New segmented pill toggles on logo grids and colour swatches let the visitor see the before and after in place instead of reading about it.",
+    "Spec-sheet captions inside media plates (12px label top-left and top-right, an 18px inset, hex codes) make every image read like evidence in a brand book.",
+    "A local-time clock ('20:34 UTC+5:30') in the top-right with blend-mode inversion: a quiet studio-personality detail that stays legible over any plate.",
+    "The challenge is shown as a dense ad collage (the 'before' chaos) before any solution, so the problem is visual, not just told.",
+    "Uniform 24px circular pause/play controls inset 8px on every video tile, an accessibility-minded detail that also signals 'this is moving'.",
+    "Ghost-tinted neighbour words in marquee tiles ('on Electronics Be') hint at continuity beyond the frame."
+   ],
+   "workCardsOrProjectPresentation": "This is a single case-study page, not an index. A project is presented as: a fixed meta rail (name in white, one-line descriptor in grey, sector · year in mono), then a 16:9 hero sizzle video, then 14 named chapters. Each chapter has the same anatomy: divider, mono label, witty 24px headline, 1 to 4 explanatory paragraphs, then a media run of 3 to 12 tiles in a strict 12-col, 8px-gap mosaic (full-width 16:9, 2-up halves, tall = 2 halves + gap). Before/after is handled by toggles. It ends with a pinned 'Next up' reveal showing the next project name and tagline at 32px. The only hover activity captured was video playback. No card hover states were observed on this page."
+  }
+ ],
+ "adoptForAestheticks": [
+  "WORK case-study page: a fixed left rail (≈320px wide at a 16px outer margin, 16px gutter to the content) holding the project name in Montserrat 24px white on deep green #11574A, a one-line descriptor at the same size in cream #EADFC4 at ≈70% opacity, and meta 'FMCG · 2025' in Fragment Mono 11px uppercase. Below it, a scroll-spy index of the thinking stages (Challenge → Observation → Idea → Execution → Outcome, plus sub-chapters). Active item in lime #D2DB76 with a hanging bullet. The bullet could be a tiny magenta #E03890 dot.",
+  "Mobile WORK page: replace the rail with a floating bottom pill (≈320×44, cream on green or green on cream) showing 'PROJECT / CURRENT STAGE' live in Fragment Mono, a '+' that opens the stage list, and a progress ring drawn in magenta.",
+  "Chapter module as the core component of the case study: 1px divider → Fragment Mono 11px uppercase stage label in the left half (e.g. '02 — OBSERVATION', numbered, which Koto doesn't do) → Montserrat headline + Mulish body (16/24, measure ≈60 to 70ch) starting on one fixed axis at col 7 of 12. Leave the left half empty or use it for a Pinyon Script margin note in pink #F3B9DD as the witty aside.",
+  "Hierarchy by colour, not size, in UI chrome: keep the case-study UI headlines modest (24 to 28px) and two-tone (cream title + pink or desaturated subtitle). Let the work and one oversized landing headline carry the drama. This suits 'classy' better than shouty H1s on every section.",
+  "Media mosaic system: a 12-col grid with a single 8px gap on both axes, ≈6px radius, and three tile types only (full-width 16:9, half-width, and tall = 2 halves + 8px). Tall tiles must equal two stacked halves plus the gap so rows close flush. On mobile keep 2-up pairs (≈183px) instead of stacking everything, and inset media 8px while text sits at 16px.",
+  "Before/after toggle: a segmented 'Before | After' pill (≈40×20 each, fully rounded, active = cream fill with green text, inactive = 1px cream outline) placed top-centre or top-right inside comparison plates. Use it for logo refreshes, packaging and feed grids. It fits the challenge → outcome storytelling directly.",
+  "Spec-sheet captions inside plates: 12px Fragment Mono label top-left (e.g. 'Packaging system') and top-right (e.g. 'v2 · Final'), 16 to 18px inset, hex codes on colour swatches. This makes Aestheticks' process read as considered thinking.",
+  "Make the challenge visual: open the Challenge stage with a dense 'before' contact-sheet collage (the client's old touchpoints, edge to edge, no gutters) before showing the idea, so the outcome feels earned.",
+  "Hero of each case study: a muted autoplay sizzle (1s hard cuts) in a 16:9 rounded plate beside the rail, with the first two paragraphs of the challenge visible above the fold (≈y620 to 870 at 1440×900), plus a 24px circular pause button inset 8px on every video tile.",
+  "Pinned 'Next project' reveal at the end of each case study: the page scrolls away to uncover a fixed panel with 'NEXT UP' in mono, the next project name in Montserrat ≈32px cream and its tagline in pink, so visitors keep moving through the portfolio.",
+  "LANDING page: borrow the fixed top-right micro-detail idea as a Mumbai local clock ('MUMBAI 20:34 IST' in Fragment Mono 12px, mix-blend-difference) and the compact header card (logo + mono breadcrumb + menu dot in one 48px-tall rounded card) instead of a full-width navbar.",
+  "LANDING featured work: a preview of the case-study rhythm, i.e. 2 to 3 projects each shown as one 16:9 sizzle plate + a two-tone title (name cream, tagline pink) + mono 'SECTOR · YEAR', aligned to the same col-7 text axis used on the case-study pages so landing and work pages share one alignment system.",
+  "Marquee word tiles with ghosted neighbours (current word solid lime, adjacent words in 30% tint) as a services or capabilities strip on the landing page."
+ ],
+ "avoid": [
+  "Don't copy the all-black ground and grey-on-black body (rgb(152,152,152) on #060606). It reads cold and corporate. Aestheticks should use its deep green #11574A or cream #EADFC4 as the single shared ground, keep body contrast at least 4.5:1, and avoid long grey paragraphs.",
+  "Don't make 14 chapters and a 40,000px page. Aestheticks projects should run 5 stages (challenge → observation → idea → execution → outcome) at roughly 6,000 to 10,000px desktop, or the thinking gets lost in asset dumps.",
+  "Don't drop numbers: Koto's Outcome is buried at the very end with no visible metrics in the captured frames. Aestheticks should surface outcome stats early, in Fragment Mono, e.g. a 3-up stat row in the hero area.",
+  "Don't let the UI type be uniformly tiny and light (24px weight 300 maximum). For a 'bold, witty, young-adult' tone, Aestheticks needs at least one oversized expressive moment per page: a big Montserrat headline with a Pinyon Script accent.",
+  "Don't use scramble or font-swap label animations that make labels flicker between faces. It hurts readability, and Aestheticks' label system should stay consistently Fragment Mono uppercase.",
+  "Don't crop the client work aggressively the way Koto's edge-bleeding logo grids and collages do. Per Aestheticks' own feedback, never crop photos. Keep work uncropped inside contained plates and reserve bleed for intentional 'before' collages only.",
+  "Don't rely on autoplay video for every tile. Mix stills with video, give each video a poster frame (Koto's intro-0 shows an empty #1A1A1A box at 0.6s), and honour prefers-reduced-motion.",
+  "Don't copy any Koto or Amazon content, imagery, logo treatments, the clock-plus-dot-grid glyph pairing, or their proprietary Kotoheim type. Adopt only the structural patterns."
+ ]
+}
