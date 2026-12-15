@@ -26,7 +26,23 @@ export type Cover =
   | ({ kind: "image" } & Media)
   | { kind: "type"; big: string; small: string; alt: string };
 
-export type Beat = { label: string; title?: string; body: string[] };
+export type Beat = { label: string; title?: string; body: string[]; list?: string[] };
+
+export type Swatch = { hex: string; name?: string };
+
+/** The brand's own kit, shown only on its own page: the one place its colours are used. */
+export type Kit = {
+  /** Plate ground and the colour the logo is drawn in. */
+  bg: string;
+  ink: string;
+  palette: Swatch[];
+  fonts?: { name: string; role: string }[];
+  /** Short line under the logo, e.g. the brand attributes. */
+  note?: string;
+};
+
+/** A titled run of gallery images. */
+export type Chapter = { title: string; body?: string; items: Media[] };
 
 export type Project = {
   slug: string;
@@ -49,7 +65,15 @@ export type Project = {
   role: string[];
   stats?: { value: string; label: string }[];
   beats?: Beat[];
+  /** Key into public/logos (lib/logos.ts). */
+  logo?: string;
+  kit?: Kit;
+  /** The previous logo, for a before/after (a logo mask key or an image). */
+  before?: Media;
+  link?: { label: string; href: string };
   gallery: Media[];
+  /** Titled gallery sections; shown after `gallery`. */
+  chapters?: Chapter[];
 };
 
 export function img(path: string, alt: string): Media & { kind: "image" } {
@@ -143,7 +167,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "atlantis-pool",
     client: "Atlantis Pool Solutions",
-    project: "Social media, content and founder-led marketing",
+    project: "Rebrand, chemicals packaging, social media and founder-led content",
     oneLiner: "A pool company people actually follow.",
     services: ["social", "shoots", "branding"],
     industry: "Pools & construction",
@@ -155,14 +179,44 @@ export const PROJECTS: Project[] = [
       "Poster for Atlantis Pool: palm trees reflected in deep blue pool water with the wave mark below",
     ),
     summary:
-      "Thirty-five years of pool engineering, made visible online: real sites, real mistakes and a founder who got comfortable on camera.",
-    role: ["Content strategy", "Art direction", "Photography", "Videography", "Rebranding", "Community management"],
+      "India's No. 1 swimming pool manufacturer, with a new wave mark, a chemicals sub-brand and an audience: real sites, real mistakes and a founder who got comfortable on camera.",
+    role: [
+      "Logo redesign",
+      "Brand identity",
+      "Chemicals packaging",
+      "Product range branding",
+      "Content strategy",
+      "Art direction",
+      "Photography",
+      "Videography",
+      "Community management",
+    ],
+    logo: "atlantis-pool",
+    kit: {
+      bg: "#F7DB5F",
+      ink: "#1467B0",
+      note: "Pool blue, sky, sand and sun.",
+      palette: [
+        { hex: "#1467B0", name: "Pool blue" },
+        { hex: "#74C7DD", name: "Shallow end" },
+        { hex: "#F5E9D6", name: "Sand" },
+        { hex: "#EDEAE4", name: "Stone" },
+        { hex: "#F7DB5F", name: "Sun" },
+      ],
+    },
     stats: [
       { value: "200 → 50K+", label: "Instagram followers" },
       { value: "8.2M", label: "views on a single reel" },
       { value: "183K", label: "likes on that reel" },
     ],
     beats: [
+      {
+        label: "The company",
+        title: "India's No. 1 pool manufacturer, in India and Dubai.",
+        body: [
+          "Atlantis builds swimming pools and everything around them: FRP pools, chlorine-free pool systems under Claryx, pool liners and PVC membranes with a 10-year warranty. The range had grown faster than the brand holding it together.",
+        ],
+      },
       {
         label: "Challenge",
         title: "Would anyone follow a pool company?",
@@ -192,15 +246,52 @@ export const PROJECTS: Project[] = [
         ],
       },
       {
+        label: "Identity",
+        title: "Water you can recognise from across the street.",
+        body: [
+          "We redesigned the logo around a stack of waves that reads as water at any size, and set it in a palette of pool blue, sand and sun. The same waves, folded into a shield, became the mark for Atlantis Pool Chemicals, and carried the branding across the chemicals packaging and the wider product range.",
+        ],
+        list: ["Logo redesign", "Brand identity refinement", "Chemicals sub-brand and packaging", "Product range branding"],
+      },
+      {
         label: "Outcome",
         body: [
           "From roughly 200 to more than 50,000 followers. One reel reached 8.2 million views, 183,000 likes and 2,587 shares; others reached 182,000 and 269,000 views. Enquiries started arriving in the DMs before the first meeting.",
         ],
       },
     ],
-    gallery: [
-      g("/work/atlantis-pool/mark.jpg", "The Atlantis wave mark in blue on black"),
-      g("/work/atlantis-pool/logo-blue.jpg", "Atlantis Pool logo, white on blue"),
+    gallery: [],
+    chapters: [
+      {
+        title: "The wave mark",
+        body: "Stacked waves, one rhythm, built to hold up at the size of a sticker or a pool wall.",
+        items: [
+          g("/work/atlantis-pool/id-logo.jpg", "Atlantis Pool logo in white on pool blue"),
+          g("/work/atlantis-pool/mark.jpg", "The Atlantis wave mark in two blues on white"),
+          g("/work/atlantis-pool/id-mark.jpg", "The wave mark alone, white on blue"),
+          g("/work/atlantis-pool/id-type.jpg", "Atlantis Pool type specimen in blue on white"),
+          g("/work/atlantis-pool/id-palette.jpg", "The brand palette: pool blue, shallow blue, sand, stone and sun yellow"),
+        ],
+      },
+      {
+        title: "Out in the sun",
+        body: "The mark tried on the things a pool summer is made of.",
+        items: [
+          g("/work/atlantis-pool/id-umbrella.jpg", "The wave mark on a yellow-and-white beach umbrella against blue sky"),
+          g("/work/atlantis-pool/id-surfboard.jpg", "A striped surfboard against a wall printed with the waves"),
+          g("/work/atlantis-pool/id-shutter.jpg", "The waves painted across a blue and yellow roller shutter"),
+          g("/work/atlantis-pool/id-float.jpg", "A yellow pool float drifting over the waves in the water"),
+        ],
+      },
+      {
+        title: "Atlantis Pool Chemicals",
+        body: "The same waves, folded into a shield, for the chemicals range.",
+        items: [
+          g("/work/atlantis-pool/chem-logo.jpg", "Atlantis Pool Chemicals logo: the wave shield above the wordmark"),
+          g("/work/atlantis-pool/chem-shield.jpg", "The wave shield in white on pool blue"),
+          g("/work/atlantis-pool/chem-shield-yellow.jpg", "The wave shield in blue on sun yellow"),
+        ],
+      },
     ],
   },
   {
@@ -271,21 +362,94 @@ export const PROJECTS: Project[] = [
   {
     slug: "neelow",
     client: "Neelow",
-    project: "Brand identity and packaging",
-    oneLiner: "Three scents, three moods, one shelf.",
+    project: "Logo, packaging, labels and brand book",
+    oneLiner: "A fragrance that whispers rather than shouts.",
     services: ["branding"],
     industry: "Fragrance",
     format: "showcase",
     tint: "sand",
     cover: img("/work/neelow/cover.jpg", "Neelow Smoked Amber bottle beside its orange box with coconut artwork, in warm window light"),
     summary:
-      "Naming, identity and packaging for a fragrance line: Marine Voltage, Smoked Amber and Velvet Whisper, each with its own notes artwork.",
-    role: ["Brand identity", "Packaging", "Label design", "Collaterals"],
-    gallery: [
-      g("/work/neelow/marine-voltage.jpg", "Marine Voltage bottle and citrus-print box"),
-      g("/work/neelow/velvet-whisper.jpg", "Velvet Whisper bottle and lavender box"),
-      g("/work/neelow/notes.jpg", "Marine Voltage notes card: citrus, shells and wood"),
-      g("/work/neelow/wordmark.jpg", "The Neelow wordmark in black on white"),
+      "A fragrance house built on quiet luxury: a wordmark that flows like scent, three boxes with their own notes artwork and a brand book to keep it all hushed and consistent.",
+    role: ["Logo", "Fragrance packaging", "Product labels", "Brand book", "Fragrance, gift and thank-you cards"],
+    logo: "neelow",
+    kit: {
+      bg: "#201712",
+      ink: "#FAF0D6",
+      note: "Quiet luxury · Natural essence · Modern elegance · Original wear",
+      palette: [
+        { hex: "#53392A" },
+        { hex: "#956F4B" },
+        { hex: "#201712" },
+        { hex: "#FAF0D6" },
+      ],
+      fonts: [
+        { name: "Baskervville", role: "Headlines" },
+        { name: "Poppins", role: "Text" },
+      ],
+    },
+    beats: [
+      {
+        label: "The brand",
+        title: "Natural inspiration, modern luxury.",
+        body: [
+          "Neelow makes fragrances that reflect individuality and leave a lasting impression. It is built on quiet luxury, timeless elegance and personal expression: a refined fragrance experience that still feels accessible.",
+        ],
+      },
+      {
+        label: "The brief",
+        body: [
+          "Logo design, fragrance packaging, product labels, and a brand book defining Neelow's visual identity, typography, colour palette, personality and design language.",
+        ],
+      },
+      {
+        label: "The idea",
+        title: "Let the name unfold slowly, like a scent.",
+        body: [
+          "Like fragrance itself, the wordmark reveals its character gradually. The flowing connection between the letterforms captures the movement of scent: soft, continuous and enduring. It is elegant in its simplicity, a luxury that whispers rather than shouts.",
+          "Each of the three scents, Marine Voltage, Smoked Amber and Velvet Whisper, got its own box built from its notes: citrus and shells, coconut and amber, lavender and magnolia.",
+        ],
+      },
+      {
+        label: "What we made",
+        body: [],
+        list: ["Wordmark", "Colour palette and typography", "Packaging for three scents", "Product labels", "Fragrance note cards", "Gift card and envelope", "Thank-you card", "Brand book"],
+      },
+    ],
+    gallery: [],
+    chapters: [
+      {
+        title: "Three scents",
+        items: [
+          g("/work/neelow/marine-voltage.jpg", "Marine Voltage bottle and citrus-print box"),
+          g("/work/neelow/velvet-whisper.jpg", "Velvet Whisper bottle and lavender box"),
+          g("/work/neelow/notes.jpg", "Marine Voltage notes artwork: citrus, shells and wood"),
+          g("/work/neelow/card-velvet.jpg", "Velvet Whisper note card: lavender, magnolia and pine"),
+          g("/work/neelow/card-amber.jpg", "Smoked Amber note card: coconut, vanilla and amber"),
+          g("/work/neelow/card-marine.jpg", "Marine Voltage note card: shell, lime and orange"),
+        ],
+      },
+      {
+        title: "The brand book",
+        body: "Cream, espresso and amber, with Baskervville doing the talking.",
+        items: [
+          g("/work/neelow/book-cover.jpg", "Neelow brand guidelines cover: the wordmark over a warm, blurred bottle"),
+          g("/work/neelow/book-wordmark.jpg", "Brand overview page explaining the flowing wordmark"),
+          g("/work/neelow/book-logo.jpg", "Logo page: the wordmark in cream on espresso and in espresso on cream"),
+          g("/work/neelow/book-imagery-1.jpg", "Brand imagery: the wordmark beside a bottle on a gold plinth"),
+          g("/work/neelow/book-imagery-2.jpg", "Brand imagery: a hand holding a bottle in amber light"),
+          g("/work/neelow/book-imagery-3.jpg", "Brand imagery: the Velvet Bloom bottle on dark stone"),
+        ],
+      },
+      {
+        title: "Little things in the box",
+        items: [
+          g("/work/neelow/gift-card.jpg", "Neelow gift card envelope in a bronze gradient"),
+          g("/work/neelow/gift-card-front.jpg", "Gift card: 'A little something for you'"),
+          g("/work/neelow/thanks-front.jpg", "Thank-you card with the wordmark in cream on brown"),
+          g("/work/neelow/thanks-back.jpg", "Back of the thank-you card: 'It was refined for you. Now, it's yours to wear.'"),
+        ],
+      },
     ],
   },
   {
@@ -352,19 +516,207 @@ export const PROJECTS: Project[] = [
   {
     slug: "vakratunda",
     client: "Vakratunda Group",
-    project: "Brand identity and company profile",
-    oneLiner: "A redevelopment brand that holds up on a building site.",
+    project: "Rebrand: logo, identity, company profile and website",
+    oneLiner: "Fifty years of trust, redrawn as one mark.",
+    services: ["branding"],
+    industry: "Real estate",
+    year: "2026",
+    format: "showcase",
+    tint: "sand",
+    cover: img("/work/vakratunda/skyline.jpg", "The new Vakratunda emblem in white over the Mumbai skyline at night"),
+    summary:
+      "A complete brand transformation for a Mumbai developer founded in 1973: a new emblem drawn from Lord Ganesha and the letter V, carried from letterheads to hard hats.",
+    role: ["Logo redesign", "Visual identity", "Company profile", "Business cards", "Letterheads", "Site & social collateral", "Website"],
+    logo: "vakratunda",
+    before: g("/work/vakratunda/old-logo.jpg", "The previous Vakratunda logo: a multicoloured building icon with the tagline 'Dedicated To Build Value'"),
+    link: { label: "vakratundagroup.com", href: "https://vakratundagroup.com/" },
+    kit: {
+      bg: "#0B2142",
+      ink: "#E6A3A0",
+      note: "Premium · Trustworthy · Progressive · Human-centric · Enduring",
+      palette: [
+        { hex: "#0B2142", name: "Himalayan Midnight" },
+        { hex: "#CC6666", name: "Coral Sandstone" },
+        { hex: "#E6A3A0", name: "Coral, light" },
+        { hex: "#FFFFFF", name: "Snow White" },
+      ],
+      fonts: [
+        { name: "DM Serif", role: "Headlines" },
+        { name: "Montserrat", role: "Text" },
+      ],
+    },
+    beats: [
+      {
+        label: "The group",
+        title: "Five decades of addresses across Mumbai.",
+        body: [
+          "Established in 1973, Vakratunda Group is an MCHI-CREDAI member with residential, commercial and redevelopment projects across Mumbai City, the Western Suburbs and Thane. Built on integrity and timely delivery, it turns spaces into modern experiences and addresses into aspirations.",
+        ],
+      },
+      {
+        label: "The brief",
+        title: "Modernise it. Keep every bit of the trust.",
+        body: [
+          "We led a complete brand transformation: a redesigned logo and a cohesive identity across the touchpoints a developer lives on, from business cards, letterheads and the company profile to site boards, vehicles and the website.",
+        ],
+      },
+      {
+        label: "The idea",
+        title: "Ganesha, abstracted. A V, hidden in plain sight.",
+        body: [
+          "Vakratunda is a name for Lord Ganesha. The emblem abstracts the iconic elements of Ganesha's face into a minimal, stylised form, a quiet homage to the brand's roots rather than a literal one.",
+          "The letter V is built into that form. Turned in a spiral, it locks into one standalone symbol, versatile enough for digital, print and architectural spaces. It is more than a mark: form and function, and a bolder, forward-looking presence for the group.",
+        ],
+      },
+      {
+        label: "What we made",
+        body: [],
+        list: [
+          "Logo",
+          "Colour palette and typography",
+          "Company profile",
+          "Business cards, letterheads and envelopes",
+          "Identity cards",
+          "T-shirts, caps and tote bags",
+          "Safety vests and helmets",
+          "Truck branding",
+          "Billboards and site signage",
+          "Social media and website creatives",
+          "Website",
+        ],
+      },
+    ],
+    gallery: [],
+    chapters: [
+      {
+        title: "The emblem",
+        body: "The letter V, Ganesha's form, a spiral, one emblem.",
+        items: [
+          g("/work/vakratunda/meaning.jpg", "Logo construction: the letter V, the Ganesha-inspired form, the spiral and the final emblem"),
+          g("/work/vakratunda/construction.jpg", "The emblem in white line on navy over its construction grid"),
+          g("/work/vakratunda/emblem-coral.jpg", "The emblem and wordmark in coral on dark stone"),
+          g("/work/vakratunda/emblem-navy.jpg", "The emblem and wordmark in coral on navy with the brand pattern"),
+          g("/work/vakratunda/lockup.jpg", "Horizontal lockup with the line 'Opening New Doors to Your Future'"),
+          g("/work/vakratunda/scale.jpg", "The logo at decreasing sizes and as app icons in white, coral and navy"),
+        ],
+      },
+      {
+        title: "On site",
+        body: "A developer's brand spends most of its life outdoors.",
+        items: [
+          g("/work/vakratunda/billboard.jpg", "A Vakratunda billboard against a sunset sky"),
+          g("/work/vakratunda/site-sign.jpg", "A 'Site under development' sign beside construction barriers"),
+          g("/work/vakratunda/safety.jpg", "An orange safety vest and a white helmet carrying the emblem"),
+          g("/work/vakratunda/truck.jpg", "A navy truck with the emblem and wordmark on its side"),
+        ],
+      },
+      {
+        title: "At the office",
+        items: [
+          g("/work/vakratunda/letterhead.jpg", "Vakratunda letterhead on a desk with a pen and notebook"),
+          g("/work/vakratunda/envelope.jpg", "A dark envelope with the emblem on navy and grey paper"),
+          g("/work/vakratunda/id-card.jpg", "An identity card and lanyard with the emblem pattern"),
+          g("/work/vakratunda/tote.jpg", "A navy tote bag with the coral emblem on a cane chair"),
+          g("/work/vakratunda/polo.jpg", "Navy polo shirts with the emblem on the chest and back"),
+          g("/work/vakratunda/cap.jpg", "A navy cap with the emblem in white"),
+        ],
+      },
+      {
+        title: "On screens",
+        items: [
+          g("/work/vakratunda/phones.jpg", "Instagram stories: 'Better lives' and 'Spaces that belong to you'"),
+          g("/work/vakratunda/social.jpg", "Three Instagram posts of residential towers with the coral wordmark"),
+        ],
+      },
+    ],
+  },
+  {
+    slug: "pioneer-realty",
+    client: "Pioneer Realty",
+    project: "Brand identity, logo and brand book",
+    oneLiner: "Nature homes, with a century behind them.",
     services: ["branding"],
     industry: "Real estate",
     format: "showcase",
-    tint: "sand",
-    cover: img("/work/vakratunda/cover.jpg", "Vakratunda navy stationery with gold pattern on a grey desk"),
-    summary: "A mark, a navy-and-gold system and patterns that work on letterheads, hoardings and safety helmets.",
-    role: ["Logo", "Patterns", "Stationery", "Company profile", "Site branding"],
-    gallery: [
-      g("/work/vakratunda/site.jpg", "Vakratunda banner on a building under construction"),
-      g("/work/vakratunda/helmet.jpg", "Black safety helmet with the gold mark"),
-      g("/work/vakratunda/pattern.jpg", "Pattern construction in gold on navy"),
+    tint: "blush",
+    cover: img("/work/pioneer-realty/cover.jpg", "Pioneer Realty brand book cover: the gold monogram and wordmark on deep nightshade purple"),
+    summary:
+      "An identity for a villa developer making contemporary nature homes: a gold monogram, a nightshade palette, a brand pattern and a coffee table book to carry them.",
+    role: ["Primary and secondary logo", "Brand pattern", "Colour and typography", "Brand book", "Corporate deck template", "Coffee table book"],
+    logo: "pioneer-realty",
+    kit: {
+      bg: "#2D2152",
+      ink: "#F4D99E",
+      note: "Second homes in the sweet embrace of nature.",
+      palette: [
+        { hex: "#2D2152", name: "Nightshade" },
+        { hex: "#F4D99E", name: "Gold" },
+        { hex: "#A48948", name: "Gold, deep" },
+        { hex: "#E8E5FB", name: "Lilac" },
+        { hex: "#EDE5DA", name: "Ivory" },
+        { hex: "#000005", name: "Ebony" },
+      ],
+      fonts: [
+        { name: "Inlander", role: "Display" },
+        { name: "Gill Sans", role: "Text" },
+      ],
+    },
+    beats: [
+      {
+        label: "The brand",
+        title: "A century of legacy, applied to second homes.",
+        body: [
+          "Pioneer Realty develops villas that specialise in contemporary nature homes. Backed by more than a hundred years of family legacy, it brings together modern architecture, scenic locations, sustainable living and hospitality to create premium second-home experiences.",
+        ],
+      },
+      {
+        label: "The brief",
+        body: [
+          "Brand identity and logo design, with a brand book that defines the brand's vision, positioning, visual language and identity.",
+        ],
+      },
+      {
+        label: "The idea",
+        title: "Quiet gold on deep nightshade.",
+        body: [
+          "A monogram of interlocking forms turning around a single point, set in gold against a deep nightshade purple, with lilac and ivory to soften it. Repeated, the monogram becomes the brand pattern: lattice-like on ebony, tonal on nightshade.",
+          "The coffee table book puts it all to work, from the founder's story in Amba Ghat to the villas themselves.",
+        ],
+      },
+      {
+        label: "What we made",
+        body: [],
+        list: ["Primary logo", "Secondary logo", "Brand pattern", "Brand colours", "Typography", "Corporate deck and company profile template", "Coffee table book"],
+      },
+    ],
+    gallery: [],
+    chapters: [
+      {
+        title: "The marks",
+        items: [
+          g("/work/pioneer-realty/primary.jpg", "Primary logo: the gold monogram above the wordmark on nightshade"),
+          g("/work/pioneer-realty/secondary.jpg", "Secondary logo: monogram and wordmark side by side in gold on nightshade"),
+          g("/work/pioneer-realty/logo-colours.jpg", "The logo across the six brand colours"),
+          g("/work/pioneer-realty/palette.jpg", "Brand colours: lilac, gold, nightshade, seashell, ivory and ebony"),
+          g("/work/pioneer-realty/typography.jpg", "Typography: Inlander for display and Gill Sans for text"),
+          g("/work/pioneer-realty/pattern-ebony.jpg", "Brand pattern in ivory on ebony"),
+          g("/work/pioneer-realty/pattern-nightshade.jpg", "Brand pattern, tonal on nightshade"),
+        ],
+      },
+      {
+        title: "The coffee table book",
+        body: "Square, pattern-lined and told in the brand's own voice.",
+        items: [
+          g("/work/pioneer-realty/booklet-pattern.jpg", "Endpaper printed with the gold brand pattern on cream"),
+          g("/work/pioneer-realty/booklet-journey.jpg", "'The Journey' spread: the founder's story beside a villa bedroom"),
+          g("/work/pioneer-realty/booklet-vision.jpg", "Vision and mission cards above a glass-walled villa living room"),
+          g("/work/pioneer-realty/booklet-about.jpg", "'About Us' page: 'Nature is not a place to visit. It is home.'"),
+          g("/work/pioneer-realty/booklet-homes.jpg", "'Our Homes' page with the luxury and premium villas"),
+          g("/work/pioneer-realty/booklet-pool.jpg", "A villa pool at dusk with a pull quote on sustainability"),
+          g("/work/pioneer-realty/booklet-legacy.jpg", "'Our Legacy' page beside a villa lounge"),
+          g("/work/pioneer-realty/booklet-back.jpg", "Back cover with the monogram pattern on nightshade"),
+        ],
+      },
     ],
   },
   {
@@ -406,35 +758,219 @@ export const PROJECTS: Project[] = [
   {
     slug: "mostly-run-club",
     client: "Mostly Run Club",
-    project: "Brand identity and community events",
+    project: "Logo, brand identity, stationery and social",
     oneLiner: "Stop running. Start running.",
-    services: ["branding", "campaigns"],
+    services: ["branding", "social", "campaigns"],
     industry: "Community",
     format: "showcase",
     tint: "paper",
     cover: img("/work/mostly-run-club/cover.jpg", "Round Mostly Run Club coaster: red script logo on pale blue"),
-    summary: "A loud script identity for a run club that's as much about the coffee after as the kilometres before.",
-    role: ["Logo", "Coasters", "Menus", "Event communication"],
+    summary:
+      "A Gen Z running community that's as much about the coffee after as the kilometres before, with an identity that's bold, bright and a little unruly.",
+    role: ["Logo", "Brand identity", "Branding stationery", "Coasters and menus", "Social media creatives"],
+    logo: "mostly-run-club",
+    kit: {
+      bg: "#BFE3E3",
+      ink: "#C8232A",
+      note: "Bold · Bright · Energetic · Unconventional",
+      palette: [
+        { hex: "#C8232A" },
+        { hex: "#BFE3E3" },
+        { hex: "#FFFFFF" },
+      ],
+    },
+    beats: [
+      {
+        label: "The club",
+        title: "Movement, energy and self-expression.",
+        body: [
+          "Mostly Run Club is a running community with a fresh, Gen Z personality. It brings a fun, vibrant and inclusive approach to running, and it wanted to look like it: loud, bright and never too serious.",
+        ],
+      },
+      {
+        label: "The brief",
+        body: ["Logo design, branding stationery, social media creatives and a complete brand identity for a new-generation running community."],
+      },
+      {
+        label: "The idea",
+        title: "Mostly running. Partly hydrating.",
+        body: [
+          "A fast, hand-written 'Mostly' over a chunky RUN CLUB, with the tagline crossed out and corrected on the fly: stop running, start hydrating. Track red and a cool-down blue keep it energetic, on a coaster or a phone screen.",
+        ],
+      },
+    ],
     gallery: [
-      g("/work/mostly-run-club/coaster.jpg", "Red coaster with the Mostly Run Club logo"),
-      g("/work/mostly-run-club/menu.jpg", "Post-run menu: hydration and nibbles"),
+      g("/work/mostly-run-club/wordmark.jpg", "The Mostly Run Club logo in red: 'stop running start running.'"),
+      g("/work/mostly-run-club/coaster.jpg", "Red coaster with 'Mostly' and 'hydrating' in pale blue"),
+      g("/work/mostly-run-club/coaster-hydrating.jpg", "Pale blue coaster with 'Mostly' and 'hydrating' in red"),
+      g("/work/mostly-run-club/coaster-red.jpg", "Red coaster with the full logo in pale blue"),
+      g("/work/mostly-run-club/menu.jpg", "Post-run menu cover: 'Mostly' on an arched red card"),
+      g("/work/mostly-run-club/menu-inside.jpg", "Post-run menu: hydration and nibbles, any one of each"),
     ],
   },
   {
     slug: "tasmmay",
     client: "Tasmmay",
-    project: "Brand identity and print",
-    oneLiner: "Bright, kind and clear, for parents who need it to be.",
+    project: "Logo, mascot and branding stationery",
+    oneLiner: "A turtle called Tara, for children who grow at their own pace.",
     services: ["branding"],
     industry: "Education & care",
     format: "showcase",
     tint: "sand",
-    cover: img("/work/tasmmay/cover.jpg", "Tasmmay branding board: turtle wordmark, colourful circles and a child development school sign"),
-    summary: "A friendly turtle mark and a soft palette for a child development school, carried through brochures and invitations.",
-    role: ["Logo", "Brochure", "Invitations", "Visiting cards"],
+    cover: img("/work/tasmmay/cover.jpg", "Tasmmay flyer: turtle wordmark, services list and children playing with blocks"),
+    summary:
+      "A warm, playful identity for a child development and therapy centre: a turtle wordmark, a mascot with her own story, and print that parents actually read.",
+    role: ["Logo", "Mascot and mascot story", "Brand story, colours and type", "Business cards", "Brochure", "Launch invite", "Outdoor boards and signage"],
+    logo: "tasmmay",
+    kit: {
+      bg: "#FFF8EC",
+      ink: "#F2853A",
+      note: "Warm · Playful · Nurturing",
+      palette: [
+        { hex: "#F2853A" },
+        { hex: "#5FD3E0" },
+        { hex: "#8EE08A" },
+        { hex: "#F7D56A" },
+        { hex: "#5BB6EA" },
+      ],
+    },
+    beats: [
+      {
+        label: "The centre",
+        title: "Early intervention, with parents in the room.",
+        body: [
+          "Tasmmay supports children through early intervention, developmental assessments and personalised care: speech and language therapy, occupational therapy, behavioural support and parent guidance. Every child grows at their own pace, and parents get counselling, training and family support along the way.",
+        ],
+      },
+      {
+        label: "The brief",
+        body: [
+          "Logo design, mascot development and branding stationery, with an identity that feels warm, playful and nurturing: friendly enough for children, reassuring enough for parents.",
+        ],
+      },
+      {
+        label: "The idea",
+        title: "Slow and steady is the point.",
+        body: [
+          "A turtle swims through the middle of the wordmark, bubbles rising off the end. She became Tara, the mascot with her own story, who turns up on the invite, the brochure and the boards outside, so a child recognises the place before they walk in.",
+        ],
+      },
+      {
+        label: "What we made",
+        body: [],
+        list: ["Logo", "Brand story, colours and typography", "Mascot and mascot story (Tara)", "Business cards", "Brochure", "Launch invite", "Outdoor branding boards", "School signage"],
+      },
+    ],
     gallery: [
-      g("/work/tasmmay/invite.jpg", "Illustrated inauguration invite with the turtle mascot"),
-      g("/work/tasmmay/brochure.jpg", "Tasmmay tri-fold brochure"),
+      g("/work/tasmmay/logo.jpg", "The Tasmmay wordmark in pastel colours with the turtle swimming through it"),
+      g("/work/tasmmay/board.jpg", "Outdoor board: the wordmark with 'Child development school & day care'"),
+      g("/work/tasmmay/invite.jpg", "Illustrated inauguration invite with Tara the turtle walking a garden path"),
+      g("/work/tasmmay/brochure.jpg", "Tasmmay tri-fold brochure, outside, with Tara at the front"),
+      g("/work/tasmmay/brochure-inside.jpg", "Inside the brochure: the developmental pathway, infrastructure and promise"),
+      g("/work/tasmmay/card-front.jpg", "Business card front: the wordmark with pastel rings"),
+      g("/work/tasmmay/card-back.jpg", "Business card back in orange with contact details"),
+    ],
+  },
+  {
+    slug: "wowel-tours",
+    client: "Wowel Tours",
+    project: "Logo redesign and brand stationery",
+    oneLiner: "A W that takes off.",
+    services: ["branding"],
+    industry: "Travel",
+    format: "showcase",
+    tint: "lime",
+    cover: img("/work/wowel-tours/cover.jpg", "The Wowel Tours logo in orange on pale sky blue, a flight path drawn off the W"),
+    summary:
+      "A refreshed identity for a travel company that plans trips people remember: a hand-drawn W with a flight path, and stationery that keeps every touchpoint on the same itinerary.",
+    role: ["Logo redesign", "Brand stationery", "Business cards"],
+    logo: "wowel-tours",
+    kit: {
+      bg: "#086868",
+      ink: "#DCE020",
+      note: "Fresh · Modern · Made for exploring",
+      palette: [
+        { hex: "#F07020" },
+        { hex: "#CDE8F2" },
+        { hex: "#086868" },
+        { hex: "#DCE020" },
+      ],
+    },
+    beats: [
+      {
+        label: "The company",
+        body: [
+          "Wowel Tours creates memorable travel experiences, helping people explore destinations through thoughtfully planned trips. The aim: travel that's more accessible, more enjoyable and hassle-free.",
+        ],
+      },
+      {
+        label: "The brief",
+        body: [
+          "Redesign the logo into a refreshed, distinctive identity, and design the stationery so the brand stays consistent across its communication and official materials.",
+        ],
+      },
+      {
+        label: "The idea",
+        title: "The excitement of the trip, in one stroke.",
+        body: [
+          "A loose, brush-written W whose last stroke lifts off into a flight path and an arrow, paired with a sturdy WOWEL TOURS. Orange on sky blue or lime on deep teal, so it stays recognisable on a card, a bag tag or a screen.",
+        ],
+      },
+    ],
+    gallery: [
+      g("/work/wowel-tours/logo-teal.jpg", "The logo in lime on deep teal"),
+      g("/work/wowel-tours/card-front.jpg", "Business card front: the logo in orange on pale blue"),
+      g("/work/wowel-tours/card-back.jpg", "Business card back with the W mark and the founder's details"),
+      g("/work/wowel-tours/mark-light.jpg", "The W mark alone in orange on pale blue"),
+      g("/work/wowel-tours/mark-teal.jpg", "The W mark alone in lime on teal"),
+    ],
+  },
+  {
+    slug: "rishumi",
+    client: "Rishumi",
+    project: "Logo redesign and brand guideline",
+    oneLiner: "Sushi, smoothies and salads, in one bowl.",
+    services: ["branding"],
+    industry: "Food & drink",
+    format: "showcase",
+    tint: "paper",
+    cover: img("/work/rishumi/cover.jpg", "Rishumi takeaway bowls with olive-green bowl icons on cream sleeves"),
+    summary:
+      "A redesigned logo, a bowl-shaped icon and a short brand guideline for a sushi, smoothie and salad brand, tried out on bowls, chopsticks and bottles.",
+    role: ["Logo redesign", "Icon mark", "Colours and typography", "Brand guideline", "Packaging mockups"],
+    logo: "rishumi",
+    kit: {
+      bg: "#F7DFBE",
+      ink: "#5D672D",
+      palette: [
+        { hex: "#5D672D" },
+        { hex: "#E75E25" },
+        { hex: "#F7DFBE" },
+      ],
+      fonts: [
+        { name: "Surgena", role: "Logo & headlines" },
+        { name: "Acumin", role: "Text" },
+      ],
+    },
+    beats: [
+      {
+        label: "The work",
+        title: "A bowl hidden in the name.",
+        body: [
+          "The 'u' in Rishumi became a bowl, with a small spiral of salmon sitting in it. It works as the full wordmark, as an icon on its own and reversed out of matcha green, and it fits on a chopstick sleeve as easily as a bottle label.",
+        ],
+        list: ["Logo redesign", "Icon mark", "Colours and typography", "Brand guideline", "Packaging mockups"],
+      },
+    ],
+    gallery: [
+      g("/work/rishumi/guide-cover.jpg", "Rishumi brand guideline cover in olive green on cream"),
+      g("/work/rishumi/guide-logo.jpg", "Logo page: the bowl-shaped u and the spiral mark annotated"),
+      g("/work/rishumi/guide-system.jpg", "Logo, icon mark and reversed versions"),
+      g("/work/rishumi/guide-colours.jpg", "Colours used: matcha green, salmon orange and rice paper"),
+      g("/work/rishumi/guide-fonts.jpg", "Fonts: Surgena SemiBold and Acumin Variable Concept"),
+      g("/work/rishumi/bowl.jpg", "A ceramic bowl, spoon and chopsticks with the wordmark on an olive tray"),
+      g("/work/rishumi/chopsticks.jpg", "Two chopstick sleeves printed with the logo"),
+      g("/work/rishumi/bottle.jpg", "A smoothie bottle with a cream Rishumi label"),
     ],
   },
   {
@@ -456,25 +992,29 @@ export const PROJECTS: Project[] = [
 
 export const getProject = (slug: string) => PROJECTS.find((p) => p.slug === slug);
 
-/** Brands named in the copy doc's work list (some have no website assets yet). */
-export const CLIENTS: { name: string; sector: string; slug?: string }[] = [
-  { name: "Atlantis Pool", sector: "Pools", slug: "atlantis-pool" },
+/** Brands named in the copy doc's work list and the Portfolio Building Document. `logo` is a key into
+    public/logos (lib/logos.ts); brands without a logo file yet fall back to their name in type. */
+export const CLIENTS: { name: string; sector: string; slug?: string; logo?: string }[] = [
+  { name: "Atlantis Pool", sector: "Pools", slug: "atlantis-pool", logo: "atlantis-pool" },
+  { name: "Vakratunda Group", sector: "Real estate", slug: "vakratunda", logo: "vakratunda" },
+  { name: "Pioneer Realty", sector: "Real estate", slug: "pioneer-realty", logo: "pioneer-realty" },
+  { name: "Neelow", sector: "Fragrance", slug: "neelow", logo: "neelow" },
+  { name: "Tasmmay", sector: "Education", slug: "tasmmay", logo: "tasmmay" },
+  { name: "Mostly Run Club", sector: "Community", slug: "mostly-run-club", logo: "mostly-run-club" },
+  { name: "Wowel Tours", sector: "Travel", slug: "wowel-tours", logo: "wowel-tours" },
+  { name: "Etherreal", sector: "Fashion", slug: "etherreal", logo: "etherreal" },
+  { name: "Acadzo", sector: "Education", slug: "acadzo", logo: "acadzo" },
+  { name: "With Love, Lila", sector: "Beauty", slug: "with-love-lila", logo: "with-love-lila" },
+  { name: "Niche Tea", sector: "Food & drink", slug: "niche-tea", logo: "niche-tea" },
+  { name: "Rishumi", sector: "Food & drink", slug: "rishumi", logo: "rishumi" },
+  // TBC: logo files still needed for the brands below (they show as type until then).
   { name: "Atharva Realty", sector: "Real estate", slug: "atharva-realty" },
   { name: "Coco Marina", sector: "Real estate", slug: "coco-marina" },
   { name: "August Villas", sector: "Real estate", slug: "august-villas" },
   { name: "Duke & D'or", sector: "Fragrance", slug: "duke-and-dor" },
   { name: "Energise", sector: "Hospitality", slug: "energise" },
-  { name: "Neelow", sector: "Fragrance", slug: "neelow" },
-  { name: "Etherreal", sector: "Fashion", slug: "etherreal" },
-  { name: "Acadzo", sector: "Education", slug: "acadzo" },
-  { name: "Vakratunda", sector: "Real estate", slug: "vakratunda" },
-  { name: "With Love, Lila", sector: "Beauty", slug: "with-love-lila" },
-  { name: "Niche Tea", sector: "Food & drink", slug: "niche-tea" },
-  { name: "Mostly Run Club", sector: "Community", slug: "mostly-run-club" },
-  { name: "Tasmmay", sector: "Education", slug: "tasmmay" },
   { name: "Waywell", sector: "Events" },
   { name: "Raju ki Chai", sector: "Food & drink" },
-  { name: "Wowel Tours", sector: "Travel" },
   { name: "Nirali NG", sector: "Social" },
   { name: "Zanuff", sector: "Social" },
 ];

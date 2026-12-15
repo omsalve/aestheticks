@@ -1430,9 +1430,9 @@ mark {
   border-block: 1px solid var(--rule);
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: center;
-  gap: 10px 28px;
+  gap: 14px 36px;
   text-align: center;
 }
 .o-trust__lead {
@@ -1442,12 +1442,26 @@ mark {
 .o-trust__list {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: 8px 28px;
-  font-family: var(--f-display);
-  font-weight: 700;
-  font-size: clamp(15px, 1.15vw, 18px);
-  letter-spacing: -0.01em;
+  gap: 16px clamp(24px, 3vw, 44px);
+  color: var(--ink-muted);
+}
+.o-trust__list .logo-mark {
+  max-height: 46px;
+  transition: color 200ms var(--ease-out);
+}
+.o-trust__list li:hover .logo-mark {
+  color: var(--ink);
+}
+@media (max-width: 599px) {
+  .o-trust__list {
+    gap: 14px 22px;
+  }
+  .o-trust__list .logo-mark {
+    width: calc(var(--w) * 0.78);
+    max-height: 32px;
+  }
 }
 .o-trust + .o-sec {
   border-top: 0;

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PROJECTS, SERVICES, getProject, type Media } from "@/lib/projects";
 import { Cover } from "@/components/Cover";
+import { Kit, BeforeAfter } from "@/components/work/Kit";
 import { coverRatio } from "@/lib/rows";
 
 export function generateStaticParams() {
@@ -24,25 +25,70 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/* Gallery as justified rows: landscapes (≥1.25) take a row alone, others pair up and share a
-   height at their true ratio. Nothing is cropped. */
+/* Gallery as justified rows: images fill a row until their ratios add up to about 2.4 (two
+   landscapes, or three squares or portraits); very wide frames take a row alone. Every image keeps
+   its true ratio; a row's cells share one height. Nothing is cropped. */
 function galleryRows(items: Media[]) {
   const rows: Media[][] = [];
   let buf: Media[] = [];
+  let sum = 0;
   for (const m of items) {
     const r = m.width / m.height;
-    if (r >= 1.25 && buf.length === 0) {
+    if (r >= 2.2) {
+      if (buf.length) rows.push(buf);
       rows.push([m]);
+      buf = [];
+      sum = 0;
       continue;
     }
     buf.push(m);
-    if (buf.length === 2) {
+    sum += r;
+    if (sum >= 2.4 || buf.length === 3) {
       rows.push(buf);
       buf = [];
+      sum = 0;
     }
   }
   if (buf.length) rows.push(buf);
   return rows;
+}
+
+function Gallery({ items, tint, label }: { items: Media[]; tint: string; label: string }) {
+  return (
+    <div className="gallery" aria-label={label}>
+      {galleryRows(items).map((row, k) => {
+        const total = row.reduce((s, m) => s + m.width / m.height, 0);
+        return (
+          <div
+            key={k}
+            className={`gallery__row${row.length === 1 ? " gallery__row--solo" : ""}`}
+            style={{ "--sum": total } as React.CSSProperties}
+            data-reveal
+          >
+            {row.map((m) => {
+              const r = m.width / m.height;
+              return (
+                <figure
+                  key={m.src}
+                  className={`gallery__cell frame tint-${tint}`}
+                  style={{ "--r": r, aspectRatio: String(r) } as React.CSSProperties}
+                >
+                  <Image
+                    className="frame__media"
+                    src={m.src}
+                    width={m.width}
+                    height={m.height}
+                    alt={m.alt}
+                    sizes={`(max-width: 767px) 100vw, ${Math.round((r / total) * 100)}vw`}
+                  />
+                </figure>
+              );
+            })}
+          </div>
+        );
+      })}
+    </div>
+  );
 }
 
 /* The slug is URL data: it's read inside <Suspense> so every case page shares one App Shell
@@ -85,8 +131,12 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
   const isCase = p.format === "case";
   // Portrait covers share the hero row with the first gallery image, so the hero never runs ~1700px tall.
   const heroRatio = coverRatio(p, true);
-  const heroMate = heroRatio < 1.2 && p.gallery.length > 0 ? p.gallery[0] : null;
-  const gallery = heroMate ? p.gallery.slice(1) : p.gallery;
+  const firstPool = p.gallery.length > 0 ? p.gallery : (p.chapters?.[0]?.items ?? []);
+  const heroMate = heroRatio < 1.2 && firstPool.length > 0 ? firstPool[0] : null;
+  const gallery = heroMate && p.gallery.length > 0 ? p.gallery.slice(1) : p.gallery;
+  const chapters = (p.chapters ?? []).map((c, k) =>
+    k === 0 && heroMate && p.gallery.length === 0 ? { ...c, items: c.items.slice(1) } : c,
+  );
 
   return (
     <article className="case">
@@ -119,6 +169,16 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
             <dt>Our role</dt>
             <dd>{p.role.join(", ")}</dd>
           </div>
+          {p.link && (
+            <div>
+              <dt>Live</dt>
+              <dd>
+                <a className="text-link" href={p.link.href} target="_blank" rel="noopener noreferrer">
+                  {p.link.label} ↗
+                </a>
+              </dd>
+            </div>
+          )}
         </dl>
       </header>
 
@@ -153,7 +213,10 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
         </ul>
       )}
 
-      {isCase && p.beats ? (
+      {p.kit && <Kit project={p} />}
+      {p.before && <BeforeAfter project={p} />}
+
+      {p.beats ? (
         <section className="wrap case-beats" aria-label="The story">
           {p.beats.map((b, k) => (
             <div key={b.label} className="beat grid12" data-reveal>
@@ -167,6 +230,13 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
                     {para}
                   </p>
                 ))}
+                {b.list && (
+                  <ul className="beat__list">
+                    {b.list.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                )}
               </div>
             </div>
           ))}
@@ -221,37 +291,25 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
       )}
 
       {gallery.length > 0 && (
-        <section className="wrap gallery" aria-label="Gallery">
-          {galleryRows(gallery).map((row, k) => {
-            const total = row.reduce((s, m) => s + m.width / m.height, 0);
-            return (
-              <div key={k} className={`gallery__row${row.length === 1 ? " gallery__row--solo" : ""}`} data-reveal>
-                {row.map((m) => {
-                  const r = m.width / m.height;
-                  return (
-                    <figure
-                      key={m.src}
-                      className={`gallery__cell frame tint-${p.tint}`}
-                      style={{ "--r": r, aspectRatio: String(r) } as React.CSSProperties}
-                    >
-                      <Image
-                        className="frame__media"
-                        src={m.src}
-                        width={m.width}
-                        height={m.height}
-                        alt={m.alt}
-                        sizes={`(max-width: 767px) 100vw, ${Math.round((r / total) * 100)}vw`}
-                      />
-                    </figure>
-                  );
-                })}
-              </div>
-            );
-          })}
+        <section className="wrap case-gallery" aria-label="Gallery">
+          <Gallery items={gallery} tint={p.tint} label="Gallery" />
         </section>
       )}
 
-      {!isCase && p.gallery.length === 0 && (
+      {chapters.map((c, k) => (
+        <section key={c.title} className="wrap chapter" aria-labelledby={`ch-${k}`}>
+          <header className="chapter__head grid12" data-reveal>
+            <p className="mono eyebrow chapter__n">{pad(k + 1)}</p>
+            <h2 id={`ch-${k}`} className="d3 chapter__title">
+              {c.title}
+            </h2>
+            {c.body && <p className="body muted chapter__body">{c.body}</p>}
+          </header>
+          <Gallery items={c.items} tint={p.tint} label={c.title} />
+        </section>
+      ))}
+
+      {!isCase && p.gallery.length === 0 && chapters.length === 0 && (
         <p className="wrap mono muted case-pending">More from this project is on its way.</p>
       )}
 

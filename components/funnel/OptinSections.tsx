@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LogoMark } from "@/components/LogoMark";
 import { Badge } from "@/components/Logo";
 import {
   FAQS_OPTIN,
@@ -11,7 +12,7 @@ import {
   PAINS,
   REFRAME,
   RESULTS,
-  TRUST_NAMES,
+  TRUST_LOGOS,
 } from "@/lib/funnel";
 
 /* Opt-in page sections (v4). One centred column, one heading size, no eyebrow labels,
@@ -67,8 +68,10 @@ export function TrustLine() {
     <div className="wrap o-trust" data-reveal>
       <p className="o-trust__lead">Trusted by founders at</p>
       <ul className="o-trust__list">
-        {TRUST_NAMES.map((n) => (
-          <li key={n}>{n}</li>
+        {TRUST_LOGOS.map((c) => (
+          <li key={c.logo}>
+            <LogoMark logoKey={c.logo} name={c.name} base={104} />
+          </li>
         ))}
       </ul>
     </div>

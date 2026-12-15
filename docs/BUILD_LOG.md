@@ -190,3 +190,17 @@
   - `npm run build` wasn't run, because the dev server was live.
 - **Not changed:** `/audit/watch` still uses the older proof, cases, audit and FAQ stack. It could get the same calm pass.
 - **New TBC:** the "Repeat client" card (Coco Marina) has no number. Swap one in if the client has one.
+
+### v5: Portfolio rebuilt from the Portfolio Building Document, client logos (2026-12-15)
+- **Asked for:** rewrite the work portfolio from `Portfolio Building Document.pdf` (parent folder) and its linked assets, creatively; use logos wherever brand names are listed together, tinted to our palette; brand colours only on that brand's own page.
+- **Sources:** the doc text; public Drive folders it links (Pioneer, Tasmmay, Neelow, Wowel, Mostly Run Club, Atlantis + chemicals); local `logos/` (Vakratunda 2026 brand board PDF, old Vakratunda logo, `pioneer.ai`). The Vakratunda Drive folders are private, so the local board was used. PDFs/AI rendered with PyMuPDF (scratchpad only, not a project dependency).
+- **New projects:** Pioneer Realty, Wowel Tours, Rishumi (17 total). Rishumi's folder is linked under Atlantis in the doc; added as a showcase from its brand guideline. TBC with the client.
+- **Rewritten:** Vakratunda (new 2026 identity: 19 board panels, before/after, live-site link; old gold-V images removed), Neelow, Tasmmay, Mostly Run Club, Atlantis (rebrand + chemicals sub-brand added to the social case).
+- **Template (`app/(site)/work/[slug]/page.tsx`):**
+  - `Kit` plate (`components/work/Kit.tsx`): logo in the brand's own colours, palette swatches (hex from the brand files; names only where the brand named them), typefaces. The only place client colours appear.
+  - `BeforeAfter` for projects with a `before` logo.
+  - Beats render for showcases too; `Beat.list` for deliverables. `chapters` = titled gallery sections.
+  - Gallery rows fill to a ratio sum of ~2.4 (2 landscapes / 3 portraits) and are capped at ~60svh tall, centred. No cropping.
+- **Logos:** `public/logos/*.png` are alpha masks (12 brands), `lib/logo-dims.json`, `lib/logos.ts`, `components/LogoMark.tsx` (mask over `currentColor`, optical width balancing). Used in the home Clients lattice (ink, pink on hover; "your brand" tile fills the last row via CSS `mod()`) and the /audit trust line (`TRUST_LOGOS`).
+- **Verified:** tsc, eslint clean; `npm run build` OK (29 pages); Playwright/Edge at 1440 and 390 on home, /work, /audit and 9 case pages: 0 overflow, 0 console errors; visual review of every changed page.
+- **TBC:** logo files for Atharva Realty, Coco Marina, August Villas, Duke & D'or, Energise, Waywell, Raju ki Chai, Nirali NG, Zanuff (show as type); Pioneer corporate deck (pptx, not shown); Tasmmay school signage (Canva link, not fetched); Mostly Run Club social creatives (none in folder); Tasmmay/Wowel/MRC hexes sampled from artwork, not from a guideline.

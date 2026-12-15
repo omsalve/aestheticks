@@ -410,6 +410,27 @@ a:hover .underline-draw,
   background-size: 100% 1px;
 }
 
+/* ───────────────────────── Client logos (components/LogoMark.tsx) ─────────────────────────
+   Each logo is an alpha mask filled with currentColor, so it takes the palette of wherever it sits. */
+.logo-mark {
+  display: block;
+  width: var(--w);
+  max-width: 100%;
+  background-color: currentColor;
+  -webkit-mask: var(--logo) center / contain no-repeat;
+  mask: var(--logo) center / contain no-repeat;
+}
+.logo-mark--type {
+  width: auto;
+  background: none;
+  -webkit-mask: none;
+  mask: none;
+  font: 700 clamp(16px, 1.45vw, 21px) / 1.15 var(--f-display);
+  letter-spacing: -0.015em;
+  text-align: center;
+  text-wrap: balance;
+}
+
 /* ───────────────────────── Media plates ───────────────────────── */
 .tint-green {
   --tint: var(--ink);

@@ -19,9 +19,53 @@
 1347,
 1349
 ],
+"/work/atlantis-pool/chem-logo.jpg": [
+2000,
+1415
+],
+"/work/atlantis-pool/chem-shield-yellow.jpg": [
+2000,
+1415
+],
+"/work/atlantis-pool/chem-shield.jpg": [
+2000,
+1415
+],
 "/work/atlantis-pool/cover.jpg": [
 1024,
 1223
+],
+"/work/atlantis-pool/id-float.jpg": [
+2000,
+1415
+],
+"/work/atlantis-pool/id-logo.jpg": [
+2000,
+1415
+],
+"/work/atlantis-pool/id-mark.jpg": [
+2000,
+1415
+],
+"/work/atlantis-pool/id-palette.jpg": [
+2000,
+1415
+],
+"/work/atlantis-pool/id-shutter.jpg": [
+2000,
+1415
+],
+"/work/atlantis-pool/id-surfboard.jpg": [
+2000,
+1415
+],
+"/work/atlantis-pool/id-type.jpg": [
+2000,
+1415
+],
+"/work/atlantis-pool/id-umbrella.jpg": [
+2000,
+1415
 ],
 "/work/atlantis-pool/logo-blue.jpg": [
 2400,
@@ -143,6 +187,14 @@
 1080,
 1350
 ],
+"/work/mostly-run-club/coaster-hydrating.jpg": [
+1400,
+1400
+],
+"/work/mostly-run-club/coaster-red.jpg": [
+1400,
+1400
+],
 "/work/mostly-run-club/coaster.jpg": [
 1024,
 1024
@@ -150,6 +202,10 @@
 "/work/mostly-run-club/cover.jpg": [
 1024,
 1024
+],
+"/work/mostly-run-club/menu-inside.jpg": [
+1200,
+1800
 ],
 "/work/mostly-run-club/menu.jpg": [
 1024,
@@ -159,9 +215,65 @@
 666,
 304
 ],
+"/work/neelow/book-colours.jpg": [
+2000,
+1125
+],
+"/work/neelow/book-cover.jpg": [
+2000,
+1125
+],
+"/work/neelow/book-fonts.jpg": [
+2000,
+1125
+],
+"/work/neelow/book-imagery-1.jpg": [
+2000,
+1125
+],
+"/work/neelow/book-imagery-2.jpg": [
+2000,
+1125
+],
+"/work/neelow/book-imagery-3.jpg": [
+2000,
+1125
+],
+"/work/neelow/book-logo.jpg": [
+2000,
+1125
+],
+"/work/neelow/book-wordmark.jpg": [
+2000,
+1125
+],
+"/work/neelow/card-amber.jpg": [
+1100,
+1541
+],
+"/work/neelow/card-marine-notes.jpg": [
+1100,
+1541
+],
+"/work/neelow/card-marine.jpg": [
+1100,
+1541
+],
+"/work/neelow/card-velvet.jpg": [
+1100,
+1541
+],
 "/work/neelow/cover.jpg": [
 1122,
 1402
+],
+"/work/neelow/gift-card-front.jpg": [
+1100,
+1746
+],
+"/work/neelow/gift-card.jpg": [
+1800,
+1182
 ],
 "/work/neelow/marine-voltage.jpg": [
 1122,
@@ -170,6 +282,14 @@
 "/work/neelow/notes.jpg": [
 1254,
 1254
+],
+"/work/neelow/thanks-back.jpg": [
+1100,
+1321
+],
+"/work/neelow/thanks-front.jpg": [
+1100,
+1321
 ],
 "/work/neelow/velvet-whisper.jpg": [
 1254,
@@ -195,9 +315,125 @@
 1024,
 768
 ],
+"/work/pioneer-realty/booklet-about.jpg": [
+2001,
+2001
+],
+"/work/pioneer-realty/booklet-back.jpg": [
+2001,
+2001
+],
+"/work/pioneer-realty/booklet-homes.jpg": [
+2001,
+2001
+],
+"/work/pioneer-realty/booklet-journey.jpg": [
+2001,
+2001
+],
+"/work/pioneer-realty/booklet-legacy.jpg": [
+2001,
+2001
+],
+"/work/pioneer-realty/booklet-pattern.jpg": [
+2001,
+2001
+],
+"/work/pioneer-realty/booklet-pool.jpg": [
+2001,
+2001
+],
+"/work/pioneer-realty/booklet-vision.jpg": [
+2001,
+2001
+],
+"/work/pioneer-realty/cover.jpg": [
+2001,
+2001
+],
+"/work/pioneer-realty/logo-colours.jpg": [
+1080,
+1080
+],
+"/work/pioneer-realty/palette.jpg": [
+1080,
+1080
+],
+"/work/pioneer-realty/pattern-ebony.jpg": [
+1080,
+1080
+],
+"/work/pioneer-realty/pattern-nightshade.jpg": [
+1080,
+1080
+],
+"/work/pioneer-realty/primary.jpg": [
+1080,
+1080
+],
+"/work/pioneer-realty/secondary.jpg": [
+1080,
+1080
+],
+"/work/pioneer-realty/typography.jpg": [
+1080,
+1080
+],
+"/work/rishumi/bottle.jpg": [
+2200,
+1650
+],
+"/work/rishumi/bowl.jpg": [
+2200,
+1650
+],
+"/work/rishumi/chopsticks.jpg": [
+2200,
+1238
+],
+"/work/rishumi/cover.jpg": [
+2200,
+1650
+],
+"/work/rishumi/guide-colours.jpg": [
+2000,
+1125
+],
+"/work/rishumi/guide-cover.jpg": [
+2000,
+1125
+],
+"/work/rishumi/guide-fonts.jpg": [
+2000,
+1125
+],
+"/work/rishumi/guide-logo.jpg": [
+2000,
+1125
+],
+"/work/rishumi/guide-system.jpg": [
+2000,
+1125
+],
+"/work/tasmmay/board.jpg": [
+2200,
+880
+],
+"/work/tasmmay/brochure-inside.jpg": [
+2200,
+1556
+],
 "/work/tasmmay/brochure.jpg": [
 1024,
 724
+],
+"/work/tasmmay/card-back.jpg": [
+1400,
+800
+],
+"/work/tasmmay/card-front.jpg": [
+1400,
+800
 ],
 "/work/tasmmay/cover.jpg": [
 1024,
@@ -207,25 +443,89 @@
 1692,
 2400
 ],
-"/work/vakratunda/cover.jpg": [
-2400,
-1800
+"/work/tasmmay/logo.jpg": [
+1081,
+524
 ],
-"/work/vakratunda/gold.jpg": [
-715,
-425
+"/work/vakratunda/billboard.jpg": [
+2100,
+1095
 ],
-"/work/vakratunda/helmet.jpg": [
-2400,
-1600
+"/work/vakratunda/cap.jpg": [
+2100,
+1349
 ],
-"/work/vakratunda/pattern.jpg": [
-1920,
-1080
+"/work/vakratunda/construction.jpg": [
+2100,
+2141
 ],
-"/work/vakratunda/site.jpg": [
-2000,
-1333
+"/work/vakratunda/emblem-coral.jpg": [
+2100,
+1309
+],
+"/work/vakratunda/emblem-navy.jpg": [
+2100,
+1165
+],
+"/work/vakratunda/envelope.jpg": [
+2100,
+1393
+],
+"/work/vakratunda/id-card.jpg": [
+2100,
+1412
+],
+"/work/vakratunda/letterhead.jpg": [
+2100,
+1192
+],
+"/work/vakratunda/lockup.jpg": [
+2100,
+817
+],
+"/work/vakratunda/meaning.jpg": [
+2100,
+1196
+],
+"/work/vakratunda/old-logo.jpg": [
+230,
+90
+],
+"/work/vakratunda/phones.jpg": [
+2100,
+1036
+],
+"/work/vakratunda/polo.jpg": [
+2100,
+1241
+],
+"/work/vakratunda/safety.jpg": [
+2100,
+1110
+],
+"/work/vakratunda/scale.jpg": [
+2100,
+2038
+],
+"/work/vakratunda/site-sign.jpg": [
+2100,
+1355
+],
+"/work/vakratunda/skyline.jpg": [
+2100,
+1184
+],
+"/work/vakratunda/social.jpg": [
+2100,
+1421
+],
+"/work/vakratunda/tote.jpg": [
+2100,
+1402
+],
+"/work/vakratunda/truck.jpg": [
+2100,
+1189
 ],
 "/work/with-love-lila/cards.jpg": [
 1024,
@@ -242,5 +542,29 @@
 "/work/with-love-lila/logo.jpg": [
 1024,
 724
+],
+"/work/wowel-tours/card-back.jpg": [
+1400,
+800
+],
+"/work/wowel-tours/card-front.jpg": [
+1400,
+800
+],
+"/work/wowel-tours/cover.jpg": [
+2000,
+1125
+],
+"/work/wowel-tours/logo-teal.jpg": [
+2000,
+1125
+],
+"/work/wowel-tours/mark-light.jpg": [
+2000,
+1125
+],
+"/work/wowel-tours/mark-teal.jpg": [
+2000,
+1125
 ]
 }

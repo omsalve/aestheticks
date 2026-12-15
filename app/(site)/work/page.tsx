@@ -6,7 +6,7 @@ import { ClosingCTA } from "@/components/ClosingCTA";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Launches, feeds and brands by Aestheticks: Coco Marina, Atlantis Pool, August Villas, Duke & D'or and more.",
+    "Launches, feeds and brands by Aestheticks: Coco Marina, Atlantis Pool, Vakratunda, Pioneer Realty, Neelow and more.",
 };
 
 const WORD = "Work";

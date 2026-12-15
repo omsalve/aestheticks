@@ -5,6 +5,7 @@ import { HeroReel } from "@/components/home/HeroReel";
 import { Clock } from "@/components/Clock";
 import { ClosingCTA } from "@/components/ClosingCTA";
 import { Marquee } from "@/components/home/Marquee";
+import { LogoMark } from "@/components/LogoMark";
 
 /* Landing page. Order follows the brief: hero → intro → selected work → services → how we work →
    clients → principles → numbers → closing CTA. Copy comes from the brief and the homepage copy doc.
@@ -284,11 +285,13 @@ export default function Home() {
             <p className="mono eyebrow">{CLIENTS.length} brands and counting</p>
           </div>
         </div>
-        <ul className="lattice">
+        <ul className="lattice" style={{ "--n": CLIENTS.length } as React.CSSProperties}>
           {CLIENTS.map((c, i) => {
             const inner = (
               <>
-                <span className="lattice__name">{c.name}</span>
+                <span className="lattice__logo">
+                  <LogoMark logoKey={c.logo} name={c.name} base={150} className="lattice__name" />
+                </span>
                 <span className="lattice__sector mono">
                   {c.sector}
                   {c.slug ? " →" : ""}

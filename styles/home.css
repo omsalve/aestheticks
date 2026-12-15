@@ -553,6 +553,28 @@
 .lattice__sector {
   transition: transform 600ms var(--ease-bounce), color 200ms linear;
 }
+/* logos sit centred in the cell, in ink; pink on hover (never the brand's own colours here) */
+.lattice__logo {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding-block: 4px 12px;
+  color: var(--ink);
+  transition: color 200ms var(--ease-out);
+}
+.lattice__logo .logo-mark:not(.logo-mark--type) {
+  max-height: clamp(48px, 5.6vw, 92px);
+  width: min(var(--w), 92%);
+}
+a.lattice__link:hover .lattice__logo {
+  color: var(--accent-text);
+}
+/* the "your brand" tile fills whatever is left of the last row */
+.lattice__cell--you {
+  grid-column: span calc(5 - mod(var(--n), 5));
+}
+
 @media (prefers-reduced-motion: no-preference) {
   a.lattice__link:hover .lattice__name {
     transform: translateY(-5px) rotate(-2deg);
@@ -580,10 +602,16 @@ a.lattice__link:hover .lattice__sector {
   .lattice {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  .lattice__cell--you {
+    grid-column: span calc(3 - mod(var(--n), 3));
+  }
 }
 @media (max-width: 599px) {
   .lattice {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lattice__cell--you {
+    grid-column: span calc(2 - mod(var(--n), 2));
   }
 }
 

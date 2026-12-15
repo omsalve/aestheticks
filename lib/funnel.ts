@@ -171,8 +171,16 @@ export const AUDIT_STEPS = [
 export const OPTIN_CTA = "Click here to get access";
 export const OPTIN_MICRO = "Free · Takes 20 seconds · No spam";
 
-/** Hero trust line: a few recognisable names, not the full list. */
-export const TRUST_NAMES = ["Atharva Realty", "Atlantis Pool", "Coco Marina", "August Villas", "Duke & D'or", "Niche Tea", "With Love, Lila"];
+/** Hero trust line: a few recognisable logos, not the full list (keys into public/logos). */
+export const TRUST_LOGOS = [
+  { name: "Atlantis Pool", logo: "atlantis-pool" },
+  { name: "Vakratunda Group", logo: "vakratunda" },
+  { name: "Pioneer Realty", logo: "pioneer-realty" },
+  { name: "Neelow", logo: "neelow" },
+  { name: "Niche Tea Blends", logo: "niche-tea" },
+  { name: "With Love, Lila", logo: "with-love-lila" },
+  { name: "Mostly Run Club", logo: "mostly-run-club" },
+];
 
 /** The reframe that follows the pains: the cause is direction, not the product or the spend. */
 export const REFRAME = {
