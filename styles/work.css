@@ -1139,27 +1139,99 @@
   outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
-/* entrance: the track glides in and the cards fade up one after another. Only the track moves
-   sideways: moving the cards themselves would shift their snap points and leave the row scrolled. */
+/* entrance: the track glides in and the cards fade up one after another (again on each tab switch).
+   Cards only ever move vertically: moving snap children sideways leaves the row scrolled. */
 @media (prefers-reduced-motion: no-preference) {
   .rail[data-reveal] .rail__track {
     translate: 64px 0;
     transition: translate 1100ms var(--ease-spring);
   }
-  .rail[data-reveal] .reel {
-    opacity: 0;
-    transition:
-      opacity 600ms linear var(--d, 0ms),
-      transform 600ms var(--ease-spring),
-      box-shadow 400ms var(--ease-out);
-  }
   .rail.is-in .rail__track {
     translate: 0 0;
   }
+  .rail[data-reveal] .reel {
+    opacity: 0;
+  }
   .rail.is-in .reel {
-    opacity: 1;
+    animation: reel-in 700ms var(--ease-out) var(--d, 0ms) both;
   }
 }
+@keyframes reel-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* films near the top of a case page, right after the numbers */
+.case-films {
+  margin-top: clamp(48px, 6vw, 96px);
+}
+.case-films .rail {
+  padding-block: 0;
+  align-items: start;
+}
+/* tabs stay put when the caption under them changes length */
+.case-films .rail__cap {
+  align-self: start;
+  padding: clamp(24px, 4vw, 64px) 0 0;
+}
+.rail__tabs {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.rail__tab {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  text-align: left;
+  color: var(--ink);
+  opacity: 0.38;
+  transition:
+    opacity 200ms linear,
+    transform 500ms var(--ease-spring);
+}
+.rail__tab:hover {
+  opacity: 0.7;
+}
+.rail__tab.is-on {
+  opacity: 1;
+}
+.rail__tab-n {
+  font: 700 13px / 1 var(--f-body);
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--rule);
+  color: var(--ink);
+  translate: 0 -3px;
+}
+.rail__tab.is-on .rail__tab-n {
+  background: var(--accent);
+  color: #fff;
+}
+.rail__tab:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+@media (max-width: 1023px) {
+  .rail__tabs {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+  }
+  .rail__tab {
+    font-size: 22px;
+  }
+}
+
 @media (max-width: 1023px) {
   .rail__cap,
   .rail__track {

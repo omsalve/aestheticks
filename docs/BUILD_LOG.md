@@ -271,3 +271,10 @@
   - Viewer: native `<dialog>`, film with sound, progress bar, play/pause, mute, ←/→/Esc, thumbnail strip, auto-advance; mobile = full-bleed with tap zones and caption overlay.
 - **Verified:** tsc, eslint, `npm run build` OK; Playwright 1440 + 390: rails, dock and viewer screenshots, viewer steps/closes, 0 console errors, 0 overflow on 4 case pages; repeat audit (stills + posters) clean.
 - **Weight:** public/work coco-marina 96 MB, atharva-realty 59 MB; films are `preload="none"` (dock loads metadata for one film).
+
+### v6.7: films near the top + a different film on each pop-up (2026-12-17)
+- **Asked for:** show the film rows earlier in the case study, not after two or three sections; the pop-up kept showing the same film.
+- **Films section moved up:** new `Project.films?: Rail[]` renders right after the stats (`.case-films`), before the story. Coco Marina: one section with tabs, "The talking series" (4) / "From the feed" (8). Atharva Realty: "Monthly reels" (back to no beats; the v6.6 beat was a repeat of the summary). `Beat.rail` still supported but unused.
+- **Tabs:** `role="tablist"`, count badge per tab; the caption column is top-aligned so tabs don't jump when the caption length changes; switching tabs replays the card fade-up (cards animate vertically only, so scroll-snap stays at 0).
+- **Pop-up rotation:** each appearance picks, at random, a film not previewed yet this visit (stored per page in `sessionStorage`), never one on or within 300px of the screen; when a preview ends the next pick follows the same rule; resets after all are seen, never straight back to the last. The dock now watches `.rail` (stable) instead of the track, which remounts per tab.
+- **Verified:** tsc, eslint, `npm run build` OK; Playwright: 5 successive pop-ups on Coco showed 5 different films, a reload started on another; dock stays hidden over the films after a tab switch; 0 overflow at 1440/390 on 4 case pages; repeat audit clean; 0 console errors.

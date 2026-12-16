@@ -74,9 +74,10 @@ function buildStory(p: Project, beats: Beat[]): Row[] {
 }
 
 /* Every film on the page, in reading order: the viewer and the docked player walk through these. */
-function filmsOf(rows: Row[]): Video[] {
+function filmsOf(p: Project, rows: Row[]): Video[] {
   const out: Video[] = [];
   const add = (v: Video) => out.some((f) => f.src === v.src) || out.push(v);
+  for (const r of p.films ?? []) r.items.forEach(add);
   for (const r of rows) {
     if (r.kind === "rail") r.rail.items.forEach(add);
     else if (r.shot?.kind === "video") add(r.shot);
@@ -204,8 +205,8 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
   const heroRatio = coverRatio(p, true);
   const beats: Beat[] = p.beats ?? [{ label: "The work", body: [p.summary] }];
   const rows = buildStory(p, beats);
-  const hasMedia = rows.some((r) => r.kind === "rail" || r.shot);
-  const films = filmsOf(rows);
+  const hasMedia = !!p.films?.length || rows.some((r) => r.kind === "rail" || r.shot);
+  const films = filmsOf(p, rows);
   let side = 0;
 
   return (
@@ -278,6 +279,12 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
         </ul>
       )}
 
+      {p.films?.length ? (
+        <div className="wrap case-films">
+          <ReelRail rails={p.films} />
+        </div>
+      ) : null}
+
       {p.kit && <Kit project={p} />}
       {p.before && <BeforeAfter project={p} />}
 
@@ -292,7 +299,7 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
             );
           }
           const flip = side++ % 2 === 1;
-          if (row.kind === "rail") return <ReelRail key={k} rail={row.rail} flip={flip} />;
+          if (row.kind === "rail") return <ReelRail key={k} rails={[row.rail]} />;
           if (row.kind === "beat") {
             return (
               <div key={k} className={`beat beat--media grid12${flip ? " beat--flip" : ""}`} data-reveal>

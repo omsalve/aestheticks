@@ -23,9 +23,11 @@ const clock = (s?: number) => (s ? `${Math.floor(s / 60)}:${String(Math.round(s 
 
 /* ── Rail ─────────────────────────────────────────────────────────────────────────────────────── */
 
-export function ReelRail({ rail, flip }: { rail: Rail; flip: boolean }) {
+export function ReelRail({ rails }: { rails: Rail[] }) {
   const track = useRef<HTMLDivElement>(null);
+  const [tab, setTab] = useState(0);
   const [edge, setEdge] = useState({ start: true, end: false });
+  const rail = rails[tab];
 
   const measure = useCallback(() => {
     const t = track.current;
@@ -36,21 +38,42 @@ export function ReelRail({ rail, flip }: { rail: Rail; flip: boolean }) {
     measure();
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
-  }, [measure]);
+  }, [measure, tab]);
 
   const page = (dir: 1 | -1) => {
     const t = track.current;
     if (!t) return;
     t.scrollBy({ left: dir * t.clientWidth * 0.8, behavior: "smooth" });
   };
+  const runtime = (r: Rail) => clock(r.items.reduce((n, v) => n + (v.duration ?? 0), 0));
 
   return (
-    <section className={`rail grid12${flip ? " rail--flip" : ""}`} aria-label={rail.title} data-reveal>
+    <section className="rail grid12" aria-label="Films" data-reveal>
       <div className="rail__cap">
-        <h3 className="h3 rail__title">{rail.title}</h3>
-        {rail.body && <p className="body muted">{rail.body}</p>}
+        {rails.length > 1 ? (
+          <div className="rail__tabs" role="tablist" aria-label="Films">
+            {rails.map((r, k) => (
+              <button
+                key={r.title}
+                type="button"
+                role="tab"
+                id={`rail-tab-${k}`}
+                aria-selected={k === tab}
+                aria-controls="rail-panel"
+                className={`rail__tab h3${k === tab ? " is-on" : ""}`}
+                onClick={() => setTab(k)}
+              >
+                {r.title}
+                <span className="rail__tab-n">{r.items.length}</span>
+              </button>
+            ))}
+          </div>
+        ) : (
+          <h2 className="h3 rail__title">{rail.title}</h2>
+        )}
+        {rail.body && <p className="body muted rail__body">{rail.body}</p>}
         <p className="rail__count body">
-          {rail.items.length} films · {clock(rail.items.reduce((n, v) => n + (v.duration ?? 0), 0))}
+          {rail.items.length} films · {runtime(rail)}
         </p>
         <div className="rail__nav">
           <button type="button" className="round-btn" onClick={() => page(-1)} disabled={edge.start} aria-label="Previous films">
@@ -61,7 +84,15 @@ export function ReelRail({ rail, flip }: { rail: Rail; flip: boolean }) {
           </button>
         </div>
       </div>
-      <div className="rail__track" ref={track} onScroll={measure}>
+      <div
+        key={tab}
+        className="rail__track"
+        ref={track}
+        onScroll={measure}
+        id="rail-panel"
+        role={rails.length > 1 ? "tabpanel" : undefined}
+        aria-labelledby={rails.length > 1 ? `rail-tab-${tab}` : undefined}
+      >
         {rail.items.map((v, k) => (
           <ReelCard key={v.src} video={v} index={k} />
         ))}
@@ -128,6 +159,7 @@ export function FilmDock({ films, client }: { films: Video[]; client: string }) 
   // the docked preview
   const mini = useRef<HTMLVideoElement>(null);
   const [preview, setPreview] = useState(0);
+  const pickNext = useRef<() => number>(() => 0);
   const [show, setShow] = useState(false);
   const [dismissed, setDismissed] = useState(false);
 
@@ -188,16 +220,34 @@ export function FilmDock({ films, client }: { films: Video[]; client: string }) 
     let showing = false;
     // on each appearance, preview the next film further down the page (a teaser of what's coming),
     // never one that is on screen or just scrolled past
-    const ahead = () => {
-      const k = films.findIndex((f) => {
-        const el = document.querySelector(`.case-beats video[src="${f.src}"], .reel video[src="${f.src}"]`);
-        return !!el && el.getBoundingClientRect().top > window.innerHeight;
-      });
-      return k < 0 ? 0 : k;
+    // every appearance previews a different film: one not previewed yet this visit (remembered per
+    // page), picked at random, never one that is on or near the screen; the list resets once all are seen
+    const key = `film-dock:${location.pathname}`;
+    let seen: string[] = JSON.parse(sessionStorage.getItem(key) ?? "[]");
+    const near = (src: string) => {
+      const el = document.querySelector(`.case-beats video[src="${src}"], .reel video[src="${src}"]`);
+      if (!el) return false;
+      const r = el.getBoundingClientRect();
+      return r.bottom > -300 && r.top < window.innerHeight + 300;
     };
+    const pick = () => {
+      const all = films.map((_, k) => k);
+      let pool = all.filter((k) => !seen.includes(films[k].src) && !near(films[k].src));
+      if (!pool.length) {
+        // start over, but never straight back to the film just shown
+        seen = seen.slice(-1);
+        pool = all.filter((k) => !seen.includes(films[k].src) && !near(films[k].src));
+      }
+      if (!pool.length) pool = all;
+      const k = pool[Math.floor(Math.random() * pool.length)];
+      seen.push(films[k].src);
+      sessionStorage.setItem(key, JSON.stringify(seen));
+      return k;
+    };
+    pickNext.current = pick;
     const update = () => {
       const next = past && !atEnd && onScreen.size === 0;
-      if (next && !showing) setPreview(ahead());
+      if (next && !showing) setPreview(pick());
       showing = next;
       setShow(next);
     };
@@ -221,7 +271,7 @@ export function FilmDock({ films, client }: { films: Video[]; client: string }) 
     );
     if (hero) heroIO.observe(hero);
     if (end) endIO.observe(end);
-    document.querySelectorAll(".case-beats video[data-inview-video], .rail__track").forEach((el) => filmIO.observe(el));
+    document.querySelectorAll(".case-beats video[data-inview-video], .rail").forEach((el) => filmIO.observe(el));
     return () => {
       heroIO.disconnect();
       endIO.disconnect();
@@ -259,7 +309,7 @@ export function FilmDock({ films, client }: { films: Video[]; client: string }) 
               muted
               playsInline
               preload="metadata"
-              onEnded={() => setPreview((k) => (k + 1) % films.length)}
+              onEnded={() => setPreview(pickNext.current())}
             />
             <span className="dock__shade" aria-hidden="true" />
             <span className="dock__label" aria-hidden="true">

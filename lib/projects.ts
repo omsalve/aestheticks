@@ -116,6 +116,8 @@ export type Project = {
   audience?: string;
   /** The last line of a case study. */
   closing?: string;
+  /** Film rows shown near the top of the page, right after the stats (tabs when there are several). */
+  films?: Rail[];
   gallery: Media[];
   /** Titled gallery sections; shown after `gallery`. */
   chapters?: Chapter[];
@@ -211,16 +213,6 @@ export const PROJECTS: Project[] = [
           "Alibag Growth Story: a campaign film on Atal Setu, Mandwa Jetty and why Alibag is next",
           50,
         ),
-        rail: {
-          title: "The talking series",
-          body: "Four more films from Campaign 2: one host, straight to camera, on why Alibag and why now.",
-          items: [
-            film("/work/coco-marina/talk-boom", "Alibag's Boom", "Why Alibag's coastal real estate is moving, and who is buying", 65),
-            film("/work/coco-marina/talk-celebrities", "Celebrities & Industrialists", "Why Alibag has always drawn India's celebrities and decision makers", 40),
-            film("/work/coco-marina/talk-opportunity", "The Opportunity in Alibag", "The opportunity most people don't think about yet, filmed on the ferry and at the site", 52),
-            film("/work/coco-marina/talk-escape", "A Home You Don't Want to Escape From", "The residential wings, the amenities and a ten-minute commute, from the host's point of view", 56),
-          ],
-        },
       },
       {
         label: "The work · 01",
@@ -271,20 +263,6 @@ export const PROJECTS: Project[] = [
           "The campaign set the tone, and everything after it carried that tone forward: a social media strategy built on coastal living, up to 8 reels and 8 posts a month, daily stories, post designs and hoardings.",
         ],
         shot: img("/work/coco-marina/post-horizons.jpg", "A Coco Marina post: “Beyond New Horizons” over a golden sunset at sea"),
-        rail: {
-          title: "From the feed",
-          body: "Reels from the months after the launch, each one built around the same idea: life by the sea.",
-          items: [
-            film("/work/coco-marina/sound-of-coco-marina", "The Sound of Coco Marina", "Slow mornings, birdsong and the pool, set against the sound of the city", 34),
-            film("/work/coco-marina/nine-am", "9 AM Mumbai vs 9 AM Alibag", "The same hour, two very different mornings", 16),
-            film("/work/coco-marina/monday-blues", "Monday Blues", "They say Monday blues are tough. We say they're beautiful.", 30),
-            film("/work/coco-marina/roro", "Within Reach", "The Alibag life, finally within reach: across the water on the RORO", 26),
-            film("/work/coco-marina/key", "Your Key to Slowing Down", "One key, five moments: the sea, the pool, the courts and the garden", 9),
-            film("/work/coco-marina/yacht", "Your Private Horizon", "Your private horizon awaits: a morning on the yacht", 15),
-            film("/work/coco-marina/slow-down-here", "Slow Down Here", "Waves, gulls, palms and the pickleball court, in nine seconds", 9),
-            film("/work/coco-marina/dropping-anchor", "Dropping Our Anchor", "The world's most beautiful commute leads straight to your door", 15),
-          ],
-        },
       },
       {
         label: "The impact",
@@ -305,6 +283,32 @@ export const PROJECTS: Project[] = [
       },
     ],
     closing: "We didn't need a building to build desire for it.",
+    films: [
+      {
+        title: "The talking series",
+        body: "Campaign 2: one host, straight to camera, on why Alibag and why now.",
+        items: [
+          film("/work/coco-marina/talk-boom", "Alibag's Boom", "Why Alibag's coastal real estate is moving, and who is buying", 65),
+          film("/work/coco-marina/talk-celebrities", "Celebrities & Industrialists", "Why Alibag has always drawn India's celebrities and decision makers", 40),
+          film("/work/coco-marina/talk-opportunity", "The Opportunity in Alibag", "The opportunity most people don't think about yet, filmed on the ferry and at the site", 52),
+          film("/work/coco-marina/talk-escape", "A Home You Don't Want to Escape From", "The residential wings, the amenities and a ten-minute commute, from the host's point of view", 56),
+        ],
+      },
+      {
+        title: "From the feed",
+        body: "Reels from the months after the launch, each one built around the same idea: life by the sea.",
+        items: [
+          film("/work/coco-marina/sound-of-coco-marina", "The Sound of Coco Marina", "Slow mornings, birdsong and the pool, set against the sound of the city", 34),
+          film("/work/coco-marina/nine-am", "9 AM Mumbai vs 9 AM Alibag", "The same hour, two very different mornings", 16),
+          film("/work/coco-marina/monday-blues", "Monday Blues", "They say Monday blues are tough. We say they're beautiful.", 30),
+          film("/work/coco-marina/roro", "Within Reach", "The Alibag life, finally within reach: across the water on the RORO", 26),
+          film("/work/coco-marina/key", "Your Key to Slowing Down", "One key, five moments: the sea, the pool, the courts and the garden", 9),
+          film("/work/coco-marina/yacht", "Your Private Horizon", "Your private horizon awaits: a morning on the yacht", 15),
+          film("/work/coco-marina/slow-down-here", "Slow Down Here", "Waves, gulls, palms and the pickleball court, in nine seconds", 9),
+          film("/work/coco-marina/dropping-anchor", "Dropping Our Anchor", "The world's most beautiful commute leads straight to your door", 15),
+        ],
+      },
+    ],
     gallery: [],
   },
   {
@@ -1428,26 +1432,20 @@ export const PROJECTS: Project[] = [
     summary:
       "A Mumbai developer, founded in 2014, known for premium homes and second homes in Karjat and Alibag. Since 2023 we have run its social media, launches and lead generation: August Villas in Karjat, then Coco Marina in Alibag.",
     role: ["Social media strategy", "Content strategy", "Creative direction", "Photography", "Videography", "Launch & lead campaigns"],
-    beats: [
+    films: [
       {
-        label: "The work",
-        body: [
-          "Since 2023 we have run Atharva Realty's social media, launches and lead generation: August Villas in Karjat, then Coco Marina in Alibag.",
+        title: "Monthly reels",
+        body: "Ads, sample-flat tours, site walks, creators and slow mornings: a month of the feed.",
+        items: [
+          film("/work/atharva-realty/reside-in-paradise", "#ResideInParadise", "Alibag is no longer a weekend away: an ad for Coco Marina", 61),
+          film("/work/atharva-realty/sample-flat", "Seedhi Baat Aapke Saath", "A walk through the sample flat, room by room", 76),
+          film("/work/atharva-realty/breathe", "Breathe In", "Yoga on the beach: breathe out the chaos", 18),
+          film("/work/atharva-realty/creator-journey", "The Creator's Trip", "A creator documents the trip from Mumbai to Coco Marina, by sea", 61),
+          film("/work/atharva-realty/resort-you-check-into", "Not a Resort You Check Into", "Residences with the soul of a luxury resort: an ad for Coco Marina", 61),
+          film("/work/atharva-realty/progress", "I Thought Progress Meant…", "From the Mumbai rush to a slower morning by the sea", 47),
+          film("/work/atharva-realty/site-walk", "The Site Walk", "From the main road to the finished flat: the site, then the rooms", 77),
+          film("/work/atharva-realty/pause", "Pause.", "A quiet reel for the feed: leaves, a sunset and nothing else", 22),
         ],
-        rail: {
-          title: "Monthly reels",
-          body: "Ads, sample-flat tours, site walks, creators and slow mornings: a month of the feed.",
-          items: [
-            film("/work/atharva-realty/reside-in-paradise", "#ResideInParadise", "Alibag is no longer a weekend away: an ad for Coco Marina", 61),
-            film("/work/atharva-realty/sample-flat", "Seedhi Baat Aapke Saath", "A walk through the sample flat, room by room", 76),
-            film("/work/atharva-realty/breathe", "Breathe In", "Yoga on the beach: breathe out the chaos", 18),
-            film("/work/atharva-realty/creator-journey", "The Creator's Trip", "A creator documents the trip from Mumbai to Coco Marina, by sea", 61),
-            film("/work/atharva-realty/resort-you-check-into", "Not a Resort You Check Into", "Residences with the soul of a luxury resort: an ad for Coco Marina", 61),
-            film("/work/atharva-realty/progress", "I Thought Progress Meant…", "From the Mumbai rush to a slower morning by the sea", 47),
-            film("/work/atharva-realty/site-walk", "The Site Walk", "From the main road to the finished flat: the site, then the rooms", 77),
-            film("/work/atharva-realty/pause", "Pause.", "A quiet reel for the feed: leaves, a sunset and nothing else", 22),
-          ],
-        },
       },
     ],
     gallery: [
