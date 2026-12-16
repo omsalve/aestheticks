@@ -17,7 +17,7 @@ export function ClosingCTA({ eyebrow = "08 — Start" }: { eyebrow?: string }) {
         Not just another campaign. Not just another identity. A brand people choose before they compare.
       </p>
       <div className="closing__cards">
-        <a href={`mailto:${SITE.email}?subject=New%20project`} className="cta-card cta-card--green" data-theme="green" data-reveal>
+        <Link href="/connect" className="cta-card cta-card--green" data-theme="green" data-reveal>
           <span className="mono cta-card__eyebrow">Start a project</span>
           <span className="d3 cta-card__head">
             Tell us what you&apos;re building, where you&apos;re stuck, or where you want to go.
@@ -29,7 +29,7 @@ export function ClosingCTA({ eyebrow = "08 — Start" }: { eyebrow?: string }) {
             </span>
             <span className="lede cta-card__email">{SITE.email}</span>
           </span>
-        </a>
+        </Link>
         <Link href="/work" className="cta-card cta-card--paper" data-reveal style={{ "--d": "120ms" } as React.CSSProperties}>
           <span className="mono eyebrow cta-card__eyebrow">The work</span>
           <span className="d3 cta-card__head">

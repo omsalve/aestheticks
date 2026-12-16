@@ -69,8 +69,8 @@ export const isQualified = (budget: string, timeline: string) => budget !== "non
 export const PROOF = [
   { value: "₹1,750 → ₹150", label: "cost per lead after the lifestyle films", client: "August Villas" },
   { value: "80 / 80", label: "villas sold, ahead of schedule", client: "August Villas" },
-  { value: "200 → 50K+", label: "Instagram followers, for a pool company", client: "Atlantis Pool" },
-  { value: "8.2M", label: "views on a single reel", client: "Atlantis Pool" },
+  { value: "200 → 55K+", label: "Instagram followers, for a pool company", client: "Atlantis Pool" },
+  { value: "6.2M", label: "views on a single reel", client: "Atlantis Pool" },
 ];
 
 export const PAINS = [
@@ -108,8 +108,8 @@ export const CASES: CaseStory[] = [
     title: "Would anyone follow a pool company?",
     brief: "Build a credible social presence for a company with 35 years of work and almost none of it visible online.",
     saw: "The category was either flashy renders or price lists. Nobody showed the work itself. So we did, with the founder explaining it in his own words.",
-    result: "From about 200 to over 50,000 followers. One reel reached 8.2 million views, and enquiries started arriving in the DMs before the first meeting.",
-    stat: "200 → 50K+",
+    result: "From about 200 to over 55,000 followers. One reel reached 6.2 million views and brought in at least 100 enquiry calls a day.",
+    stat: "200 → 55K+",
   },
   {
     slug: "coco-marina",
@@ -213,10 +213,10 @@ export const RESULTS = [
     story: "80 luxury villas to sell. We made lifestyle films nobody had asked for. Leads became more than 10× cheaper and all 80 villas sold ahead of schedule.",
   },
   {
-    stat: "200 → 50K+",
+    stat: "200 → 55K+",
     what: "Instagram followers",
     client: "Atlantis Pool Solutions",
-    story: "35 years of work, almost none of it visible. We showed the work itself, in the founder's words. One reel reached 8.2 million views.",
+    story: "35 years of work, almost none of it visible. We showed the work itself, in the founder's words. One reel reached 6.2 million views and brought in 100+ enquiry calls a day.",
   },
   {
     stat: "Repeat client",

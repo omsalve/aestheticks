@@ -202,7 +202,7 @@ export function Header() {
           </ul>
         </nav>
 
-        <Link href="/#start" className="btn btn--sm site-header__cta">
+        <Link href="/connect" className="btn btn--sm site-header__cta">
           <span className="roll" aria-hidden="true">
             <span>Let&apos;s talk</span>
             <span>Let&apos;s talk</span>
@@ -248,7 +248,7 @@ export function Header() {
             </li>
           ))}
         </ul>
-        <Link href="/#start" className="btn btn--lime menu-sheet__cta" onClick={close}>
+        <Link href="/connect" className="btn btn--lime menu-sheet__cta" onClick={close}>
           Start a project <span className="arrow">→</span>
         </Link>
         <div className="menu-sheet__meta mono">

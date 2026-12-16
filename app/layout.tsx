@@ -11,6 +11,7 @@ import "../styles/chrome.css";
 import "../styles/home.css";
 import "../styles/work.css";
 import "../styles/funnel.css";
+import "../styles/connect.css";
 
 /* Brand fonts: Nexa → Montserrat, Europa → Mulish, Bethany Elingston → Pinyon Script.
    Swap to next/font/local once the licensed files are supplied. */

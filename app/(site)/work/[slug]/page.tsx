@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PROJECTS, SERVICES, getProject, type Media } from "@/lib/projects";
+import { PROJECTS, SERVICES, getProject, type Beat, type Project, type Shot } from "@/lib/projects";
 import { Cover } from "@/components/Cover";
 import { Kit, BeforeAfter } from "@/components/work/Kit";
 import { coverRatio } from "@/lib/rows";
@@ -23,70 +23,126 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   };
 }
 
-const pad = (n: number) => String(n).padStart(2, "0");
+/* ── The story: one picture, one block of text ──────────────────────────────────────────────────
+   A case page is a run of rows. A beat (a block of text) sits beside at most one picture; pictures
+   that have no beat to sit beside get a row of their own with a short caption. Rows alternate sides,
+   so the page never stacks images together and never runs long stretches of text alone.
 
-/* Gallery as justified rows: images fill a row until their ratios add up to about 2.4 (two
-   landscapes, or three squares or portraits); very wide frames take a row alone. Every image keeps
-   its true ratio; a row's cells share one height. Nothing is cropped. */
-function galleryRows(items: Media[]) {
-  const rows: Media[][] = [];
-  let buf: Media[] = [];
-  let sum = 0;
-  for (const m of items) {
-    const r = m.width / m.height;
-    if (r >= 2.2) {
-      if (buf.length) rows.push(buf);
-      rows.push([m]);
-      buf = [];
-      sum = 0;
-      continue;
-    }
-    buf.push(m);
-    sum += r;
-    if (sum >= 2.4 || buf.length === 3) {
-      rows.push(buf);
-      buf = [];
-      sum = 0;
-    }
-  }
-  if (buf.length) rows.push(buf);
+   Beats can name their own picture (`shot`) and follow-ups (`extra`). Everything else (the gallery
+   and the chapters) is spread evenly, in order, over the beats that don't have a picture yet. */
+
+type Caption = { title?: string; body?: string };
+type Row = { kind: "beat"; beat: Beat; shot?: Shot } | { kind: "solo"; shot: Shot; caption: Caption };
+type PoolItem = { shot: Shot; head?: Caption };
+
+const asShot = (m: { src: string; width: number; height: number; alt: string }): Shot => ({ kind: "image", ...m });
+
+function buildStory(p: Project, beats: Beat[]): Row[] {
+  const pool: PoolItem[] = [
+    ...p.gallery.map((m) => ({ shot: asShot(m) })),
+    ...(p.chapters ?? []).flatMap((c) =>
+      c.items.map((m, i) => ({ shot: asShot(m), head: i === 0 ? { title: c.title, body: c.body } : undefined })),
+    ),
+  ];
+
+  const open = beats.map((_, k) => k).filter((k) => !beats[k].shot && (beats[k].list?.length ?? 0) <= 6);
+  const targets = pool.length <= open.length && open.length > 0 ? open : beats.map((_, k) => k);
+  const T = targets.length;
+  const at: PoolItem[][] = beats.map(() => []);
+  pool.forEach((item, j) => {
+    const t = pool.length === 1 ? Math.floor((T - 1) / 2) : Math.round((j * (T - 1)) / (pool.length - 1));
+    at[targets[t]].push(item);
+  });
+
+  const rows: Row[] = [];
+  beats.forEach((beat, k) => {
+    const mine = [...at[k]];
+    let shot = beat.shot;
+    // the first spread picture sits beside the beat when the beat has room and no picture of its own;
+    // a chapter's opening picture keeps its own row, so its title stays with it
+    if (!shot && mine[0] && !mine[0].head && (beat.list?.length ?? 0) <= 6) shot = mine.shift()!.shot;
+    rows.push({ kind: "beat", beat, shot });
+    for (const s of beat.extra ?? []) rows.push({ kind: "solo", shot: s, caption: {} });
+    for (const m of mine) rows.push({ kind: "solo", shot: m.shot, caption: m.head ?? {} });
+  });
   return rows;
 }
 
-function Gallery({ items, tint, label }: { items: Media[]; tint: string; label: string }) {
+const ratio = (s: Shot) => s.width / s.height;
+
+function ShotMedia({ shot, tint, sizes }: { shot: Shot; tint: string; sizes: string }) {
+  const r = ratio(shot);
+  if (shot.kind === "video") {
+    return (
+      <video
+        className="shot shot--video"
+        style={{ "--r": r } as React.CSSProperties}
+        src={shot.src}
+        poster={shot.poster}
+        width={shot.width}
+        height={shot.height}
+        controls
+        muted
+        loop
+        playsInline
+        preload="none"
+        data-inview-video
+        aria-label={shot.label}
+      />
+    );
+  }
   return (
-    <div className="gallery" aria-label={label}>
-      {galleryRows(items).map((row, k) => {
-        const total = row.reduce((s, m) => s + m.width / m.height, 0);
+    <div className={`shot frame tint-${tint}`} style={{ "--r": r, aspectRatio: String(r) } as React.CSSProperties}>
+      <Image className="frame__media" src={shot.src} width={shot.width} height={shot.height} alt={shot.alt} sizes={sizes} />
+    </div>
+  );
+}
+
+/* "Why it mattered:", "What it did:" and similar lead-ins are set in bold. */
+const LEAD =
+  /^(Why it mattered|Why it worked|What it did|What they thought they needed|What they actually needed|Content pillars|Always on):\s*/;
+
+function Para({ text, className }: { text: string; className: string }) {
+  const m = text.match(LEAD);
+  if (!m) return <p className={className}>{text}</p>;
+  return (
+    <p className={className}>
+      <strong className="lead-in">{m[1]}:</strong> {text.slice(m[0].length)}
+    </p>
+  );
+}
+
+function BeatList({ items }: { items: string[] }) {
+  const long = items.some((t) => t.length > 60);
+  return (
+    <ul className={`beat__list${long ? " beat__list--long" : ""}`}>
+      {items.map((item) => {
+        const cut = long ? item.indexOf(". ") : -1;
         return (
-          <div
-            key={k}
-            className={`gallery__row${row.length === 1 ? " gallery__row--solo" : ""}`}
-            style={{ "--sum": total } as React.CSSProperties}
-            data-reveal
-          >
-            {row.map((m) => {
-              const r = m.width / m.height;
-              return (
-                <figure
-                  key={m.src}
-                  className={`gallery__cell frame tint-${tint}`}
-                  style={{ "--r": r, aspectRatio: String(r) } as React.CSSProperties}
-                >
-                  <Image
-                    className="frame__media"
-                    src={m.src}
-                    width={m.width}
-                    height={m.height}
-                    alt={m.alt}
-                    sizes={`(max-width: 767px) 100vw, ${Math.round((r / total) * 100)}vw`}
-                  />
-                </figure>
-              );
-            })}
-          </div>
+          <li key={item}>
+            {cut > 0 ? (
+              <span>
+                <strong>{item.slice(0, cut + 1)}</strong> {item.slice(cut + 2)}
+              </span>
+            ) : (
+              item
+            )}
+          </li>
         );
       })}
+    </ul>
+  );
+}
+
+function BeatText({ beat, lede, kicker }: { beat: Beat; lede: boolean; kicker: boolean }) {
+  return (
+    <div className="beat__text">
+      {kicker && <p className="mono eyebrow beat__kicker">{beat.label}</p>}
+      {beat.title && <h2 className="d3 beat__title">{beat.title}</h2>}
+      {beat.body.map((para, j) => (
+        <Para key={j} text={para} className={`${lede ? "lede" : "body"} beat__body`} />
+      ))}
+      {beat.list && <BeatList items={beat.list} />}
     </div>
   );
 }
@@ -129,14 +185,11 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
   const next = PROJECTS[(i + 1) % PROJECTS.length];
   const services = p.services.map((s) => SERVICES.find((x) => x.id === s)!.label);
   const isCase = p.format === "case";
-  // Portrait covers share the hero row with the first gallery image, so the hero never runs ~1700px tall.
   const heroRatio = coverRatio(p, true);
-  const firstPool = p.gallery.length > 0 ? p.gallery : (p.chapters?.[0]?.items ?? []);
-  const heroMate = heroRatio < 1.2 && firstPool.length > 0 ? firstPool[0] : null;
-  const gallery = heroMate && p.gallery.length > 0 ? p.gallery.slice(1) : p.gallery;
-  const chapters = (p.chapters ?? []).map((c, k) =>
-    k === 0 && heroMate && p.gallery.length === 0 ? { ...c, items: c.items.slice(1) } : c,
-  );
+  const beats: Beat[] = p.beats ?? [{ label: "The work", body: [p.summary] }];
+  const rows = buildStory(p, beats);
+  const hasMedia = rows.some((r) => r.shot);
+  let side = 0;
 
   return (
     <article className="case">
@@ -169,6 +222,12 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
             <dt>Our role</dt>
             <dd>{p.role.join(", ")}</dd>
           </div>
+          {p.audience && (
+            <div>
+              <dt>Audience</dt>
+              <dd>{p.audience}</dd>
+            </div>
+          )}
           {p.link && (
             <div>
               <dt>Live</dt>
@@ -182,28 +241,17 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
         </dl>
       </header>
 
-      {heroMate ? (
-        <div className="wrap case-hero gallery__row" data-reveal style={{ "--d": "300ms" } as React.CSSProperties}>
-          <div className="gallery__cell" style={{ "--r": heroRatio } as React.CSSProperties}>
-            <Cover project={p} ratio={heroRatio} sizes="(max-width: 767px) 100vw, 50vw" preload />
-          </div>
-          <figure
-            className={`gallery__cell frame tint-${p.tint}`}
-            style={{ "--r": heroMate.width / heroMate.height, aspectRatio: String(heroMate.width / heroMate.height) } as React.CSSProperties}
-          >
-            <Image className="frame__media" src={heroMate.src} width={heroMate.width} height={heroMate.height} alt={heroMate.alt} sizes="(max-width: 767px) 100vw, 50vw" />
-          </figure>
+      <div className="wrap case-hero" data-reveal style={{ "--d": "300ms" } as React.CSSProperties}>
+        <div
+          className={`case-hero__solo${heroRatio < 1.2 ? " case-hero__solo--tall" : ""}`}
+          style={{ "--r": heroRatio } as React.CSSProperties}
+        >
+          <Cover project={p} ratio={heroRatio} sizes="(max-width: 767px) 100vw, min(1600px, 100vw - 80px)" preload />
         </div>
-      ) : (
-        <div className="wrap case-hero" data-reveal style={{ "--d": "300ms" } as React.CSSProperties}>
-          <div className="case-hero__solo" style={{ "--r": heroRatio } as React.CSSProperties}>
-            <Cover project={p} ratio={heroRatio} sizes="(max-width: 767px) 100vw, min(1600px, 100vw - 80px)" preload />
-          </div>
-        </div>
-      )}
+      </div>
 
       {p.stats && (
-        <ul className="wrap case-stats">
+        <ul className={`wrap case-stats${p.stats.length > 3 ? " case-stats--many" : ""}`}>
           {p.stats.map((s, k) => (
             <li key={s.value} data-reveal style={{ "--d": `${k * 100}ms` } as React.CSSProperties}>
               <span className="stat case-stats__v">{s.value}</span>
@@ -216,102 +264,53 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
       {p.kit && <Kit project={p} />}
       {p.before && <BeforeAfter project={p} />}
 
-      {p.beats ? (
-        <section className="wrap case-beats" aria-label="The story">
-          {p.beats.map((b, k) => (
-            <div key={b.label} className="beat grid12" data-reveal>
-              <p className="mono eyebrow beat__label">
-                {pad(k + 1)} — {b.label}
-              </p>
-              <div className="beat__text">
-                {b.title && <h2 className="d3 beat__title">{b.title}</h2>}
-                {b.body.map((para, j) => (
-                  <p key={j} className="body beat__body">
-                    {para}
-                  </p>
-                ))}
-                {b.list && (
-                  <ul className="beat__list">
-                    {b.list.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                )}
+      <section className="wrap case-beats" aria-label={p.beats ? "The story" : "About the project"}>
+        {rows.map((row, k) => {
+          if (row.kind === "beat" && !row.shot) {
+            return (
+              <div key={k} className="beat grid12" data-reveal>
+                <p className="mono eyebrow beat__label">{row.beat.label}</p>
+                <BeatText beat={row.beat} lede={!p.beats} kicker={false} />
               </div>
-            </div>
-          ))}
-        </section>
-      ) : (
-        <section className="wrap case-beats" aria-label="About the project">
-          <div className="beat grid12" data-reveal>
-            <p className="mono eyebrow beat__label">01 — The work</p>
-            <div className="beat__text">
-              <p className="lede beat__body">{p.summary}</p>
-            </div>
-          </div>
-        </section>
+            );
+          }
+          const flip = side++ % 2 === 1;
+          if (row.kind === "beat") {
+            return (
+              <div key={k} className={`beat beat--media grid12${flip ? " beat--flip" : ""}`} data-reveal>
+                <BeatText beat={row.beat} lede={!p.beats} kicker />
+                <div className="beat__shot">
+                  <ShotMedia shot={row.shot!} tint={p.tint} sizes="(max-width: 1023px) 100vw, 50vw" />
+                </div>
+              </div>
+            );
+          }
+          const { shot, caption } = row;
+          return (
+            <figure key={k} className={`solo grid12${flip ? " solo--flip" : ""}`} data-reveal>
+              <div className="solo__media">
+                <ShotMedia shot={shot} tint={p.tint} sizes="(max-width: 1023px) 100vw, 60vw" />
+              </div>
+              <figcaption className="solo__cap">
+                {caption.title && <h3 className="h3 solo__title">{caption.title}</h3>}
+                {caption.body ? (
+                  <p className="body muted">{caption.body}</p>
+                ) : (
+                  !caption.title && <p className="body muted">{shot.kind === "video" ? shot.label : shot.alt}</p>
+                )}
+              </figcaption>
+            </figure>
+          );
+        })}
+      </section>
+
+      {p.closing && (
+        <p className="wrap case-closing d2" data-reveal>
+          {p.closing}
+        </p>
       )}
 
-      {p.video && (
-        <section className="wrap case-films" aria-label="Films">
-          <p className="mono eyebrow">Films</p>
-          <div className="case-films__row">
-            <video
-              className="case-films__v"
-              src={p.video.src}
-              poster={p.video.poster}
-              width={p.video.width}
-              height={p.video.height}
-              controls
-              muted
-              loop
-              playsInline
-              preload="none"
-              data-inview-video
-              aria-label={`${p.client} teaser film`}
-            />
-            {p.slug === "coco-marina" && (
-              <video
-                className="case-films__v"
-                src="/work/coco-marina/lifestyle.mp4"
-                poster="/work/coco-marina/lifestyle-poster.jpg"
-                width={720}
-                height={1280}
-                controls
-                muted
-                loop
-                playsInline
-                preload="none"
-                data-inview-video
-                aria-label="Coco Marina lifestyle film"
-              />
-            )}
-          </div>
-        </section>
-      )}
-
-      {gallery.length > 0 && (
-        <section className="wrap case-gallery" aria-label="Gallery">
-          <Gallery items={gallery} tint={p.tint} label="Gallery" />
-        </section>
-      )}
-
-      {chapters.map((c, k) => (
-        <section key={c.title} className="wrap chapter" aria-labelledby={`ch-${k}`}>
-          <header className="chapter__head grid12" data-reveal>
-            <p className="mono eyebrow chapter__n">{pad(k + 1)}</p>
-            <h2 id={`ch-${k}`} className="d3 chapter__title">
-              {c.title}
-            </h2>
-            {c.body && <p className="body muted chapter__body">{c.body}</p>}
-          </header>
-          <Gallery items={c.items} tint={p.tint} label={c.title} />
-        </section>
-      ))}
-
-      {!isCase && p.gallery.length === 0 && chapters.length === 0 && (
-        <p className="wrap mono muted case-pending">More from this project is on its way.</p>
-      )}
+      {!isCase && !hasMedia && <p className="wrap mono muted case-pending">More from this project is on its way.</p>}
 
       <nav className="wrap next-up" aria-label="Next project">
         <Link href={`/work/${next.slug}`} prefetch={true} className="next-up__link" data-cursor="view">

@@ -26,7 +26,21 @@ export type Cover =
   | ({ kind: "image" } & Media)
   | { kind: "type"; big: string; small: string; alt: string };
 
-export type Beat = { label: string; title?: string; body: string[]; list?: string[] };
+export type Video = { src: string; poster: string; width: number; height: number; label: string };
+
+/** One picture (or film) shown beside a beat or on its own between beats. */
+export type Shot = ({ kind: "image" } & Media) | ({ kind: "video" } & Video);
+
+export type Beat = {
+  label: string;
+  title?: string;
+  body: string[];
+  list?: string[];
+  /** The picture that sits beside this beat's text. */
+  shot?: Shot;
+  /** Further pictures shown one at a time, captioned, right after this beat. */
+  extra?: Shot[];
+};
 
 export type Swatch = { hex: string; name?: string };
 
@@ -71,6 +85,10 @@ export type Project = {
   /** The previous logo, for a before/after (a logo mask key or an image). */
   before?: Media;
   link?: { label: string; href: string };
+  /** Who the work speaks to (case studies). */
+  audience?: string;
+  /** The last line of a case study. */
+  closing?: string;
   gallery: Media[];
   /** Titled gallery sections; shown after `gallery`. */
   chapters?: Chapter[];
@@ -90,14 +108,14 @@ export const PROJECTS: Project[] = [
   {
     slug: "coco-marina",
     client: "Coco Marina, Alibag",
-    project: "Launch campaign for Atharva Realty",
-    oneLiner: "We took the walls down.",
+    project: "Launch campaign, social media strategy, content production, design and hoardings for Atharva Realty",
+    oneLiner: "How do you launch a home that doesn't exist yet?",
     services: ["campaigns", "shoots", "social"],
     industry: "Real estate",
     year: "2026",
     format: "case",
     tint: "green",
-    metric: "New category",
+    metric: "888K views",
     feature: true,
     cover: img(
       "/work/coco-marina/cover.jpg",
@@ -109,86 +127,161 @@ export const PROJECTS: Project[] = [
       width: 720,
       height: 1280,
     },
-    summary:
-      "A launch for sea-facing residences in Alibag, positioned between a city apartment and a private villa: Lock-and-Leave Luxury.",
-    role: ["Campaign strategy", "Concept", "Art direction", "Photography", "Film & reels", "Copy"],
+    summary: "888K views across seven campaign videos, before construction had even begun.",
+    audience:
+      "Affluent couples and families from Mumbai and Navi Mumbai, business owners, second-home buyers, investors and NRIs who want a home by the sea.",
+    role: ["Launch campaign", "Social media strategy", "Concept", "Art direction", "Photography", "Film & reels", "Design", "Hoardings"],
     stats: [
-      { value: "₹1–1.5 Cr", label: "the empty middle of the Alibag market we aimed at" },
-      { value: "1 armchair", label: "on Kihim beach at low tide" },
-      { value: "0 walls", label: "between the living room and the sea" },
+      { value: "888K", label: "views across seven campaign videos, before construction began" },
+      { value: "339K", label: "views on the best performer, Don't Just Buy Land, Buy the Horizon" },
+      { value: "314K", label: "views on the launch film, We Took the Walls Down" },
     ],
     beats: [
       {
-        label: "Challenge",
-        title: "Alibag only had two ways to buy.",
+        label: "About the brand",
+        title: "An ocean-view high-rise in Kihim.",
         body: [
-          "The market was split between budget homes and private villas priced above ₹5 crore. Atharva Realty wanted Coco Marina to be more than another second home, and the campaign had to explain a sea-facing, resort-style address at a price the villa crowd would call sensible.",
+          "Coco Marina is Atharva Realty's ocean-view high-rise in Kihim, Alibag: two- and three-bedroom apartments with resort-style amenities, sea views and Kihim Beach and Mandwa Jetty close by.",
+          "Atharva had already seen what we did with August Villas. For their next launch, they came back.",
+        ],
+        shot: img("/work/coco-marina/reading.jpg", "A woman reads on a picnic blanket on the sand"),
+      },
+      {
+        label: "The opportunity",
+        title: "Everyone else was selling buildings.",
+        body: [
+          "Alibag was getting crowded. Big developers with bigger budgets and better-known names had already moved in, and most were marketing the same way: renders, floor plans and amenity lists. Most of them were also selling villas and plots on the ground.",
+          "Coco Marina had none of their advantages. Construction hadn't started. There was no sample flat and no experience centre. Nothing to film.",
+          "We saw the opening. We could sell the one thing people in Mumbai actually dream about: waking up to the sea.",
+        ],
+        shot: img("/work/coco-marina/shoreline.jpg", "A woman in a blue dress walks along the waterline"),
+      },
+      {
+        label: "The brief",
+        body: [
+          "What they thought they needed: Social media management and regular posting.",
+          "What they actually needed: A launch. Before a content calendar, Coco Marina needed a reason to care, a clear position in a crowded market and an identity people would remember.",
         ],
       },
       {
-        label: "Observation",
-        title: "The middle was empty.",
+        label: "The challenge",
+        title: "Make people want a home they couldn't see, in a market full of homes they could.",
         body: [
-          "With new connectivity to Mumbai, Alibag was starting to behave like a coastal extension of the city. Buyers wanted the views and the lifestyle without the upkeep of a villa. Nobody was speaking to them.",
+          "The client was understandably nervous. A big campaign with nothing to show felt like a risk, and our ideas raised fair questions, including the obvious one: couldn't AI just fake it?",
+          "We believed people would feel the difference between a real moment and a generated one. The client trusted us enough to find out.",
+        ],
+        shot: img("/work/coco-marina/armchair-detail.jpg", "Close-up of the leather armchair leg in the surf"),
+      },
+      {
+        label: "Our approach",
+        title: "If we couldn't show people their future home, we'd show them their future life.",
+        body: [
+          "We studied how international developers sell before construction, and how coastal resorts build desire without a floor plan in sight. Then we built the campaign on three moves: ride the growing belief that Alibag is the next South Mumbai, make the sea the hero of every frame, and let luxury be felt through art direction and styling rather than announced in copy.",
+        ],
+        shot: img("/work/coco-marina/sunset-portrait.jpg", "The armchair set on the beach at sunset, shot vertically"),
+      },
+      {
+        label: "The work · 01",
+        title: "We Took the Walls Down: the launch film",
+        body: [
+          "What if your living room opened straight onto the ocean? We put a real sofa, a floor lamp and the comforts of home on the sand, with the sea as the only wall, and dressed it to feel lived-in, as if this had always been home.",
+          "With no production base in Alibag, our car became the studio. We scouted beach after beach, and a crew of eight and two models built a full living room on the sand, racing the sunset. We had minutes to get the shot.",
+          "Why it mattered: it turned the lack of a building into the whole idea. No walls, no limits, just the life Coco Marina promised.",
+          "What it did: 314K views, and a visual identity so strong the client still uses these images on its hoardings today.",
+        ],
+        shot: {
+          kind: "video",
+          src: "/work/coco-marina/lifestyle.mp4",
+          poster: "/work/coco-marina/lifestyle-poster.jpg",
+          width: 720,
+          height: 1280,
+          label: "We Took the Walls Down, the Coco Marina launch film",
+        },
+        extra: [
+          img("/work/coco-marina/bts-night.jpg", "Behind the scenes: lighting the living-room set on the beach at night"),
+          img("/work/coco-marina/bts-dusk.jpg", "Behind the scenes: crew and lights on the beach at dusk"),
         ],
       },
       {
-        label: "Idea",
-        title: "Lock-and-Leave Luxury.",
+        label: "The work · 02",
+        title: "Don't Just Buy Land, Buy the Horizon: the reframe",
         body: [
-          "We put a Chesterfield armchair and a floor lamp on Kihim beach at low tide. A man reads the paper, a woman pours wine, and the waves move around the chair legs. It looks like a living room. The walls are the ocean.",
-          "Campaign line: “We took the walls down.” Tagline: “Coco Marina. Nature is your new interior.”",
+          "In a market selling plots and ground-level villas, a high-rise could look like the compromise. We flipped it.",
+          "The teaser opens at ground level with “Don't just buy land.” Then the drone rockets 160 feet up, as if you'd taken the lift to the 16th floor, the sound drops to wind and the ocean fills the frame: “Buy the Horizon.”",
+          "Why it mattered: it turned Coco Marina's biggest difference from its competitors into its strongest argument. The best views in Alibag are vertical.",
+          "What it did: 339K views, the best-performing video of the launch, from an idea the client wasn't sure about.",
+        ],
+        shot: {
+          kind: "video",
+          src: "/work/coco-marina/teaser.mp4",
+          poster: "/work/coco-marina/teaser-poster.jpg",
+          width: 720,
+          height: 1280,
+          label: "Coco Marina teaser film",
+        },
+      },
+      {
+        label: "The work · 03",
+        title: "Closer Than You Think: the journey",
+        body: [
+          "The biggest doubt about a home in Alibag is the distance. So we filmed the trip itself: from Mumbai to the jetty, then a private yacht across the water. The commute became part of the lifestyle.",
+          "Why it mattered: it answered the objection before buyers could raise it, and made the escape feel easy.",
+        ],
+        shot: img("/work/coco-marina/ferry.jpg", "A couple on the ferry deck with the Mumbai skyline behind"),
+        extra: [img("/work/coco-marina/yacht.jpg", "A speedboat cutting across the bay")],
+      },
+      {
+        label: "The work · 04",
+        title: "After the launch: keeping the promise",
+        body: [
+          "The campaign set the tone, and everything after it carried that tone forward: a social media strategy built on coastal living, up to 8 reels and 8 posts a month, daily stories, post designs and hoardings.",
         ],
       },
       {
-        label: "Execution",
+        label: "The impact",
         body: [
-          "A teaser film with nothing but the sound of waves, a lifestyle shoot across ferry, yacht and beach, and a run of reels on coastal living, connectivity and the resort-style amenities.",
+          "Coco Marina entered a market dominated by bigger names and gave people a reason to remember it. The campaign set an identity the brand still uses today, on social media and on its hoardings. And the two ideas the client was most unsure about became the two best-performing videos of the launch.",
         ],
       },
       {
-        label: "Outcome",
-        body: [
-          "The campaign gave Coco Marina a position beyond conventional second-home marketing and a category name buyers could repeat. The client had doubts about the idea and its cost; the launch response settled them.",
+        label: "How we work",
+        body: [],
+        list: [
+          "We see possibilities. No building became the creative brief, not the obstacle.",
+          "We give marketing a clear direction. One idea, coastal living, ran from the launch film to the monthly feed to the hoardings.",
+          "We take initiative and ownership. They asked for posts. We proposed a launch, then produced it on a beach with no base and a sunset deadline.",
+          "We build close relationships. Atharva came back after August Villas and trusted ideas that felt risky at first.",
         ],
       },
     ],
-    gallery: [
-      g("/work/coco-marina/sunset-portrait.jpg", "The armchair set on the beach at sunset, shot vertically"),
-      g("/work/coco-marina/armchair-detail.jpg", "Close-up of the leather armchair leg in the surf"),
-      g("/work/coco-marina/reading.jpg", "A woman reads on a picnic blanket on the sand"),
-      g("/work/coco-marina/shoreline.jpg", "A woman in a blue dress walks along the waterline"),
-      g("/work/coco-marina/ferry.jpg", "A couple on the ferry deck with the Mumbai skyline behind"),
-      g("/work/coco-marina/yacht.jpg", "A speedboat cutting across the bay"),
-      g("/work/coco-marina/bts-night.jpg", "Behind the scenes: lighting the living-room set on the beach at night"),
-      g("/work/coco-marina/bts-dusk.jpg", "Behind the scenes: crew and lights on the beach at dusk"),
-    ],
+    closing: "We didn't need a building to build desire for it.",
+    gallery: [],
   },
   {
     slug: "atlantis-pool",
     client: "Atlantis Pool Solutions",
-    project: "Rebrand, chemicals packaging, social media and founder-led content",
-    oneLiner: "A pool company people actually follow.",
+    project:
+      "Content strategy, art direction, content production, founder-led marketing, rebranding and community management",
+    oneLiner: "Who follows a pool company on Instagram? 55,000 people, it turns out.",
     services: ["social", "shoots", "branding"],
     industry: "Pools & construction",
     format: "case",
     tint: "sand",
-    metric: "8.2M views",
+    metric: "6.2M views",
     cover: img(
       "/work/atlantis-pool/cover.jpg",
       "Poster for Atlantis Pool: palm trees reflected in deep blue pool water with the wave mark below",
     ),
     summary:
-      "India's No. 1 swimming pool manufacturer, with a new wave mark, a chemicals sub-brand and an audience: real sites, real mistakes and a founder who got comfortable on camera.",
+      "From 200 to 55,000+ Instagram followers, a 6.2M-view reel that brought in 100+ enquiry calls a day, and a new identity for a 35-year-old brand.",
+    audience:
+      "Homeowners, villa and farmhouse owners, architects, designers, developers, hotels, resorts and commercial property owners.",
     role: [
-      "Logo redesign",
-      "Brand identity",
-      "Chemicals packaging",
-      "Product range branding",
       "Content strategy",
       "Art direction",
-      "Photography",
-      "Videography",
+      "Content production",
+      "Founder-led marketing",
+      "Rebranding",
       "Community management",
     ],
     logo: "atlantis-pool",
@@ -205,134 +298,397 @@ export const PROJECTS: Project[] = [
       ],
     },
     stats: [
-      { value: "200 → 50K+", label: "Instagram followers" },
-      { value: "8.2M", label: "views on a single reel" },
-      { value: "183K", label: "likes on that reel" },
+      { value: "200 → 55K+", label: "Instagram followers" },
+      { value: "100+", label: "enquiry calls a day after a single reel" },
+      { value: "6.6M+", label: "video views, led by a single video with 6.2M" },
     ],
     beats: [
       {
-        label: "The company",
-        title: "India's No. 1 pool manufacturer, in India and Dubai.",
+        label: "About the brand",
+        title: "Custom pools across India since 1988.",
         body: [
-          "Atlantis builds swimming pools and everything around them: FRP pools, chlorine-free pool systems under Claryx, pool liners and PVC membranes with a 10-year warranty. The range had grown faster than the brand holding it together.",
+          "Atlantis Pool Solutions has been designing, engineering, building and maintaining custom swimming pools across India since 1988, and is now expanding to Dubai.",
+          "In more than 35 years, it has built for homes, hotels and commercial projects, working with names like Taj Hotels, Oberoi Hotels, The Westin, Marriott, Sobha Realty, DAMAC, L&T, Lodha, Godrej, Mahindra Lifespaces, Kalpataru and Dosti Group.",
         ],
       },
       {
-        label: "Challenge",
-        title: "Would anyone follow a pool company?",
+        label: "The opportunity",
+        title: "A legacy most brands would kill for, and almost none of it was online.",
         body: [
-          "Atlantis asked for a credible social presence. Their doubt was fair: a swimming pool is a big, considered purchase, and nobody in the category had built an audience online.",
-          "Three decades of work for names like Taj Hotels, Marriott, Lodha and Godrej were barely visible. The job was to make a technical industry interesting without losing the credibility behind it.",
+          "The question in the room was a fair one: would anyone follow a pool company on Instagram? Would anyone make a decision this big through social media?",
+          "We thought the answer was yes. Pools are beautiful to look at, fascinating to watch being built and a serious investment. The industry had everything it needed for a great digital presence, and nobody was using it.",
         ],
       },
       {
-        label: "Observation",
-        title: "The category was either flashy or transactional.",
+        label: "The brief",
         body: [
-          "Grand renders on one side, pricing on the other. What Atlantis had, and nobody showed, was the work itself: active sites, engineering decisions and a founder with strong opinions.",
+          "What they thought they needed: Social media management.",
+          "What they actually needed: A brand people could learn from, engage with and trust. That meant content strategy, art direction, production, a refreshed identity and a community to look after.",
         ],
       },
       {
-        label: "Idea",
-        title: "Show the work behind the work.",
+        label: "The challenge",
+        title: "Make a technical industry interesting without losing the credibility behind it.",
         body: [
-          "Capture the sites as they are. Let the founder explain it in his own words. Answer the questions customers actually ask, including the mistakes most companies won't admit to.",
+          "Atlantis had more than three decades of expertise, but the engineering, the decisions on site, the scale of its projects and the people behind them were invisible to anyone outside the business.",
+          "And the brand's biggest untapped asset was its people. A founder with decades of stories and a personality made for the camera. A team that turned every site visit into a good time. None of it was online yet. Our job was to give them the platform, and the confidence, to share it.",
         ],
       },
       {
-        label: "Execution",
+        label: "Our approach",
+        title: "Show the work behind the water.",
         body: [
-          "A monthly content system across founder-led insights, brand legacy, project showcases, work in progress, behind the scenes, team-led content, pool ownership and FAQs, carried by a refreshed visual identity.",
+          "A pool is a high-value purchase with a long decision cycle. Nobody buys one from an ad. They buy from the company they already trust. So we built a content-first strategy designed to earn that trust long before the first sales call.",
+        ],
+        list: [
+          "Familiarity before the sale. Consistent organic content keeps Atlantis in front of buyers for the months they spend deciding.",
+          "Two audiences, one feed. Homeowners get the aspiration. Architects, developers and hotels get the expertise. Every pillar serves at least one of them.",
+          "People as the proof. Founder-led content gives a technical brand a face, a voice and a reason to believe it.",
+          "Reach beyond followers. Short-form video built for discovery puts Atlantis in front of people who aren't searching for a pool yet.",
         ],
       },
       {
-        label: "Identity",
-        title: "Water you can recognise from across the street.",
+        label: "The work · 01",
+        title: "Behind the Build",
         body: [
-          "We redesigned the logo around a stack of waves that reads as water at any size, and set it in a palette of pool blue, sand and sun. The same waves, folded into a shield, became the mark for Atlantis Pool Chemicals, and carried the branding across the chemicals packaging and the wider product range.",
+          "Active sites, engineering details, progress updates and the problems solved along the way. The finished pool is only the last chapter. We showed everything that comes before it.",
+          "Why it mattered: it turned expertise into something people could see, and gave buyers a reason to trust Atlantis before the first meeting.",
         ],
-        list: ["Logo redesign", "Brand identity refinement", "Chemicals sub-brand and packaging", "Product range branding"],
       },
       {
-        label: "Outcome",
+        label: "The work · 02",
+        title: "The Founder Speaks",
         body: [
-          "From roughly 200 to more than 50,000 followers. One reel reached 8.2 million views, 183,000 likes and 2,587 shares; others reached 182,000 and 269,000 views. Enquiries started arriving in the DMs before the first meeting.",
+          "We put the founders in front of the camera to share their knowledge, opinions and experience in their own words. Episode by episode, the founder's creativity and sense of humour came through, and the camera became one of his favourite tools.",
+          "Why it mattered: nobody explains a pool better than someone who has built them for 35 years. A real face made a technical brand feel human.",
+        ],
+      },
+      {
+        label: "The work · 03",
+        title: "Suit Up, Dive In",
+        body: [
+          "We were convinced from day one that the founder's personality was the brand's biggest marketing asset. When his talking videos started gaining traction, we pushed further and told him, “The day you walk into a pool in your suit, you'll go viral.” So he did, formal shoes and all. We took a trending format, gave it Atlantis' personality and made the product the centre of the joke.",
+          "Why it worked: it was unexpected, it was entirely him, and the pool was the hero of every second.",
+          "What it did: 6.2 million views, a flood of Instagram DMs and at least 100 enquiry calls a day after the reel went live. The right personality with a strong idea turns attention into business.",
+        ],
+      },
+      {
+        label: "The work · 04",
+        title: "Legacy, Reimagined",
+        body: [
+          "Online, Atlantis was becoming known as approachable, fun and unconventional. Its visual identity didn't show that yet. The rebrand had to balance a 35-year legacy with this new character.",
+          "We kept blue for recognition and its natural link to water, and refined it for a more contemporary look. Then we brought in yellow, a deliberate contrast in an industry that is almost entirely blue. Yellow carries sunshine, leisure and outdoor living, and moved the story from building pools to the experience of owning one. Together, the two colours give Atlantis one system that works across digital, photography and printed collaterals.",
+          "Why it mattered: a pool is a big investment, and people judge the work by how a brand presents itself. The new identity finally matched the brand Atlantis was becoming, without losing the recognition it had built over 35 years.",
+        ],
+        shot: img("/work/atlantis-pool/id-palette.jpg", "The brand palette: pool blue, shallow blue, sand, stone and sun yellow"),
+      },
+      {
+        label: "The work · 05",
+        title: "Three Days, Three Months",
+        body: [
+          "With the founder often travelling and sites spread across India, regular shoots were getting harder to plan. So we changed how we produce. In three days at a single location, we shot 24 videos covering the brand relaunch, the Dubai expansion, founder-led stories, team content and industry insights. We also edited on set, so the client watched the content come together in real time.",
+          "Why it mattered: one shoot gave Atlantis three months of consistent, varied content. It saved production time and the founder's calendar, with no compromise on quality.",
+          "Content pillars: Founder-led insights · Brand legacy · Project showcases · Work in progress · Behind the scenes · Team-led content · Pool ownership and lifestyle · Education and FAQs",
+        ],
+      },
+      {
+        label: "The impact",
+        body: [
+          "Atlantis went from a page with a few hundred followers to a community of more than 55,000. One reel brought in at least 100 enquiry calls a day, and enquiries now arrive organically through Instagram DMs. People know the brand before the first conversation, and its videos regularly reach well beyond its own followers.",
+        ],
+      },
+      {
+        label: "How we work",
+        body: [],
+        list: [
+          "We see possibilities. Where others saw a niche B2B category, we saw a brand people would want to follow.",
+          "Our ideas have a business purpose. One reel brought in at least 100 enquiry calls a day. Attention turned into business.",
+          "We take initiative and ownership. A social media brief grew into strategy, production, a rebrand and a new way of shooting: 24 videos in three days.",
+          "We build close relationships. We helped a founder become the face, and the voice, of his brand. He trusted us enough to walk into a pool in a suit.",
         ],
       },
     ],
-    gallery: [],
-    chapters: [
-      {
-        title: "The wave mark",
-        body: "Stacked waves, one rhythm, built to hold up at the size of a sticker or a pool wall.",
-        items: [
-          g("/work/atlantis-pool/id-logo.jpg", "Atlantis Pool logo in white on pool blue"),
-          g("/work/atlantis-pool/mark.jpg", "The Atlantis wave mark in two blues on white"),
-          g("/work/atlantis-pool/id-mark.jpg", "The wave mark alone, white on blue"),
-          g("/work/atlantis-pool/id-type.jpg", "Atlantis Pool type specimen in blue on white"),
-          g("/work/atlantis-pool/id-palette.jpg", "The brand palette: pool blue, shallow blue, sand, stone and sun yellow"),
-        ],
-      },
-      {
-        title: "Out in the sun",
-        body: "The mark tried on the things a pool summer is made of.",
-        items: [
-          g("/work/atlantis-pool/id-umbrella.jpg", "The wave mark on a yellow-and-white beach umbrella against blue sky"),
-          g("/work/atlantis-pool/id-surfboard.jpg", "A striped surfboard against a wall printed with the waves"),
-          g("/work/atlantis-pool/id-shutter.jpg", "The waves painted across a blue and yellow roller shutter"),
-          g("/work/atlantis-pool/id-float.jpg", "A yellow pool float drifting over the waves in the water"),
-        ],
-      },
-      {
-        title: "Atlantis Pool Chemicals",
-        body: "The same waves, folded into a shield, for the chemicals range.",
-        items: [
-          g("/work/atlantis-pool/chem-logo.jpg", "Atlantis Pool Chemicals logo: the wave shield above the wordmark"),
-          g("/work/atlantis-pool/chem-shield.jpg", "The wave shield in white on pool blue"),
-          g("/work/atlantis-pool/chem-shield-yellow.jpg", "The wave shield in blue on sun yellow"),
-        ],
-      },
+    closing: "They asked if anyone would follow a pool company. Now they have to answer the DMs.",
+    // Identity work, spread through the story. TBC: stock pool photography (client's visual direction).
+    gallery: [
+      g("/work/atlantis-pool/id-logo.jpg", "Atlantis Pool logo in white on pool blue"),
+      g("/work/atlantis-pool/id-float.jpg", "A yellow pool float drifting over the waves in the water"),
+      g("/work/atlantis-pool/mark.jpg", "The Atlantis wave mark in two blues on white"),
+      g("/work/atlantis-pool/id-umbrella.jpg", "The wave mark on a yellow-and-white beach umbrella against blue sky"),
+      g("/work/atlantis-pool/id-mark.jpg", "The wave mark alone, white on blue"),
+      g("/work/atlantis-pool/id-surfboard.jpg", "A striped surfboard against a wall printed with the waves"),
+      g("/work/atlantis-pool/id-type.jpg", "Atlantis Pool type specimen in blue on white"),
+      g("/work/atlantis-pool/id-shutter.jpg", "The waves painted across a blue and yellow roller shutter"),
+      g("/work/atlantis-pool/chem-logo.jpg", "Atlantis Pool Chemicals logo: the wave shield above the wordmark"),
+      g("/work/atlantis-pool/chem-shield-yellow.jpg", "The wave shield in blue on sun yellow"),
     ],
   },
   {
     slug: "august-villas",
     client: "August Villas, Karjat",
-    project: "Sales campaign for Atharva Realty",
-    oneLiner: "80 villas. Sold out ahead of schedule.",
+    project: "Social media strategy, content direction, production and lead-generation creative for Atharva Realty",
+    oneLiner: "Everyone was selling square feet. We sold Saturdays.",
     services: ["campaigns", "shoots", "social"],
     industry: "Real estate",
+    year: "2023",
     format: "case",
     tint: "green",
     metric: "CPL −91%",
     cover: { kind: "type", big: "₹1,750 → ₹150", small: "Cost per lead", alt: "Cost per lead fell from ₹1,750 to ₹150" },
-    summary:
-      "A 16-acre development of 80 luxury villas. We made lifestyle videos nobody had asked for, and they changed the numbers.",
-    role: ["Campaign strategy", "Lifestyle films", "Reels", "Social media"],
+    summary: "Cost per lead down 91%, from ₹1,750 to ₹150. All 80 villas sold out ahead of schedule.",
+    audience: "Mumbai couples and families looking for a weekend escape, second-home buyers and investors.",
+    role: ["Social media strategy", "Content direction", "Scripts", "Production", "Lead-generation creative"],
     stats: [
-      { value: "₹1,750 → ₹150", label: "cost per lead" },
-      { value: "80 / 80", label: "villas sold, ahead of schedule" },
-      { value: "Phase 2", label: "opened on the back of it" },
+      { value: "91%", label: "drop in cost per lead, from ₹1,750 to ₹150" },
+      { value: "11x", label: "more leads for the same ad spend" },
+      { value: "80 of 80", label: "villas sold out ahead of schedule, within two years, opening the way for Phase 2" },
     ],
     beats: [
       {
-        label: "Challenge",
-        title: "Leads were expensive.",
-        body: ["When we came in, the cost per lead was around ₹1,750 for a 16-acre development with 80 luxury villas."],
-      },
-      {
-        label: "Idea",
-        title: "Show what living there feels like.",
+        label: "About the brand",
+        title: "80 luxury villas with the mountains for neighbours.",
         body: [
-          "The brief didn't include video. We made lifestyle-led films anyway, built around experiences buyers could picture themselves having.",
+          "Atharva Realty is a Mumbai developer, founded in 2014, known for premium homes and second homes in Karjat and Alibag. August Villas is its 16-acre township in Karjat: 80 luxury villas with the mountains for neighbours, a short drive from the city.",
         ],
       },
       {
-        label: "Outcome",
+        label: "The opportunity",
+        title: "Nobody buys a second home for its square footage.",
         body: [
-          "Cost per lead dropped to around ₹150, lead volumes rose significantly and all 80 villas sold out ahead of schedule, opening the way for Phase 2. When Atharva launched Coco Marina, they came back.",
+          "In 2023, real estate marketing in India had one setting: sell hard. Renders, drone sweeps, “luxury living” in gold lettering and a Book Now button. Buyers had learned to scroll straight past.",
+          "We visited the site and saw the gap. People buy a second home for who they get to be on a Saturday morning. If we could make people feel that weekend, the villa would sell itself.",
+        ],
+      },
+      {
+        label: "The brief",
+        body: [
+          "What they thought they needed: Good content for their Instagram feed.",
+          "What they actually needed: A marketing direction that sold the life before the property, carried through organic content, ads and every shoot, and looked nothing like the rest of the market.",
+        ],
+      },
+      {
+        label: "The challenge",
+        title: "Make people want a place they'd never visited.",
+        body: [
+          "August Villas had low visibility, sales-heavy ads, a feed nobody watched and high lead costs. The founder was as done with conventional real estate marketing as we were, and gave us room to try something different. The test was simple: make people want a place they'd never visited, and make the numbers move.",
+        ],
+      },
+      {
+        label: "Our approach",
+        title: "Sell the life, not the villa.",
+        body: [
+          "Organic and paid worked as one system. Ads pulled people to Instagram, and the feed had to deliver on the ad's promise. A specialist partner ran the ad accounts; we owned the strategy, ideas, scripts, shoots and content behind them.",
+          "And we never let one winning format turn into a habit. The creative moved in three deliberate stages: first make the brand relatable, then make people feel something, then show them the scale of what they'd be buying into.",
+        ],
+      },
+      {
+        label: "The work · 01",
+        title: "The Unscripted Pitch",
+        body: [
+          "Nobody asked for this one. Real estate ads back then meant a suited presenter reading out amenities, so we did the opposite. A young host in resort wear, an iPhone, and a script that sounded like a friend telling you about their weekend getaway. The host covered the essentials, area included, but the real pitch was how it feels to wake up there.",
+          "Why it worked: in a feed full of polished real estate ads, the one that felt real was the one people stopped for.",
+          "What it did: dropped cost per lead by 91%, from ₹1,750 to ₹150. Same budget, more than ten times the leads.",
+        ],
+      },
+      {
+        label: "The work · 02",
+        title: "Slow Sundays",
+        body: [
+          "A couple on the villa lawn, painting, sharing a long lunch and drifting indoors as the afternoon goes on. The shoot never told anyone how big the lawn was. It showed them how they'd spend a day on it.",
+          "Why it worked: it turned amenities into memories, and gave the talking videos an emotional layer to build on.",
+        ],
+      },
+      {
+        label: "The work · 03",
+        title: "Room for Everyone",
+        body: [
+          "Real pet parents, their own dog, and a villa lawn with room to run. A second home isn't just a getaway for two. It's somewhere the whole family gets to breathe.",
+          "Why it worked: it widened the audience from couples to families, and made a pet-friendly property a reason to buy, not a line in a brochure.",
+        ],
+      },
+      {
+        label: "The work · 04",
+        title: "The Bigger Picture",
+        body: [
+          "Once buyers were emotionally in, we widened the frame. Cinematic drone films and high-end editing showed the whole township: the architecture, the scale and the mountains behind it.",
+          "Why it worked: emotion got people interested. Scale gave them confidence they were buying into something substantial.",
+          "Always on: monthly social shoots and separate ad shoots, up to 8 reels and 8 posts a month, daily stories and real-time construction updates that kept buyers confident as the project grew.",
+        ],
+      },
+      {
+        label: "The impact",
+        body: [
+          "One video we weren't asked to make changed the economics of the whole campaign. It changed the relationship too. Atharva went from seeing us as the team that made their feed look good to bringing us into lead generation and campaigns. When they launched their next project, Coco Marina, they came straight back.",
+          "The market noticed. Developers across Karjat started copying our video strategy. We took it as a compliment, mostly.",
+        ],
+      },
+      {
+        label: "How we work",
+        body: [],
+        list: [
+          "We see possibilities. A social media brief became a new way to market second homes.",
+          "Our ideas have a business purpose. The most creative video we made was also the one that cut lead costs by 91%.",
+          "We take initiative. The format that changed everything was one nobody asked for.",
+          "We build relationships that last. Atharva trusted us with more after August Villas, and came back for its next launch.",
         ],
       },
     ],
+    closing:
+      "You can't optimise your way out of a boring ad. We weren't selling a villa in Karjat. We were selling the life you could live there.",
+    // TBC: August Villas imagery and films (Drive folder is private).
+    gallery: [],
+  },
+  {
+    slug: "student-housing",
+    client: "Student Housing, Mumbai",
+    project:
+      "Social media, content, community building, a Student Ambassador Programme, events, brand partnerships and founder branding",
+    oneLiner: "They hired us to post. We built them a community.",
+    services: ["social", "campaigns", "shoots"],
+    industry: "Student living",
+    year: "2025–26",
+    format: "case",
+    tint: "blush",
+    metric: "42.97M views",
+    cover: { kind: "type", big: "42.97M", small: "Views across seven reels", alt: "42.97 million views across seven standout reels" },
+    summary:
+      "42.97M views across seven standout reels, 68.1% follower growth, four events with about 750 student attendees in total, and seven brand partners, in just over a year.",
+    audience: "Students moving to Mumbai for college, and the parents who want them safe and looked after.",
+    role: [
+      "Brand and marketing strategy",
+      "Social media",
+      "Content production",
+      "Community building",
+      "Student Ambassador Programme",
+      "Events",
+      "Brand partnerships",
+      "Founder branding",
+    ],
+    stats: [
+      { value: "42.97M", label: "views across seven standout reels" },
+      { value: "17.2M", label: "views on the top-performing reel" },
+      { value: "68.1%", label: "follower growth, from 6.9K to 11.6K, October 2025 to December 2026" },
+      { value: "~750", label: "student attendees across four events" },
+      { value: "7", label: "brand partners brought in" },
+    ],
+    beats: [
+      {
+        label: "About the brand",
+        title: "Home Away From Home.",
+        body: [
+          "Student Housing was founded in 2015 by Kamlesh Bhathena with a single 30-bed hostel in Vile Parle West. Today it runs 20+ premium hostels for 4,000+ students near colleges like NMIMS, Mithibai and Atlas, with infinity pools, pickleball courts, gyms and in-house dining.",
+          "Its promise sits in its tagline: Home Away From Home.",
+        ],
+      },
+      {
+        label: "The opportunity",
+        title: "Every brand says safe and comfortable. Very few make students feel anything.",
+        body: [
+          "Hostel marketing usually sounds the same: rooms, amenities, distance from campus.",
+          "Student Housing had thousands of students under one name and nothing bringing them together. And the business question that mattered most wasn't being answered by marketing at all: will this year's students choose Student Housing again next year?",
+          "We saw a brand that could own something competitors can't copy quickly: a community.",
+        ],
+      },
+      {
+        label: "The brief",
+        body: [
+          "What they thought they needed: An active Instagram and consistent posting.",
+          "What they actually needed: A reason for students to feel they belonged, and to come back.",
+        ],
+      },
+      {
+        label: "The challenge",
+        title: "Sell something infrastructure can't: belonging.",
+        body: [
+          "Rooms and amenities were already strong. What we had to sell was belonging. And once the client said yes to its first-ever event, we had three days to deliver it.",
+        ],
+      },
+      {
+        label: "Our approach",
+        title: "Don't just say Home Away From Home. Let students feel it.",
+        body: [
+          "We turned a social media brief into a full student experience strategy. Content that students share. A Student Ambassador Programme that gives them a role, not just a room. Events that become part of their college memories, and feed the content engine. Brand partners that make every experience bigger.",
+          "And the founder and director's voices on LinkedIn, so parents and the industry can see the people behind the promise.",
+        ],
+      },
+      {
+        label: "The work · 01",
+        title: "The White Affair: the first-ever event, built in three days",
+        body: [
+          "November 2025. An all-white evening with an illusionist, dinner and a poolside DJ, with beverages from Valencia Drinks. It also launched the Student Ambassador Programme, with the first ambassadors recognised on stage.",
+          "Why it mattered: Student Housing had wanted an event at this scale for a long time. We proved it could happen, and that students would show up.",
+          "What it did: 350+ students, and the start of a community that kept growing with every event.",
+        ],
+      },
+      {
+        label: "The work · 02",
+        title: "The Sunday Banger: wellness, the fun way",
+        body: [
+          "November 2025. A Sunday morning that started with a 3K community run with Mostly Run Club, moved to an ice plunge with Raw Recovery Ice Bath and ended in a morning pool party inspired by coffee raves, with Aquatein Protein Water keeping everyone hydrated.",
+          "Why it mattered: it showed a side of student life parents love and students actually enjoy. Healthy, social and nothing like a hostel notice board.",
+          "What it did: up to 100 students, and three wellness brands introduced to a young, engaged audience.",
+        ],
+      },
+      {
+        label: "The work · 03",
+        title: "Sleigh the Night: a send-off before going home",
+        body: [
+          "December 2025. A Christmas rooftop evening with live music, games and a hot chocolate counter, timed just before students left for the New Year break.",
+          "Why it mattered: a home-away-from-home brand should feel like home right before students head back to theirs.",
+          "What it did: about 100 students, and a festive moment that made the brand promise personal.",
+        ],
+      },
+      {
+        label: "The work · 04",
+        title: "Noor & Noir: Diwali, casino-style",
+        body: [
+          "November 2026. A casino-inspired Diwali night with gaming zones, installations and a student DJ. We designed the event branding, interactive photo booths and a cash-free Baazi Card system that students played with instead of money.",
+          "Why it mattered: a year in, the events had become something students looked forward to. This one had to raise the bar, and it did.",
+          "What it did: about 200 students, and a wall of handwritten notes. One read: “Best party ever.”",
+        ],
+      },
+      {
+        label: "One team, every touchpoint",
+        body: [],
+        list: [
+          "Brand and marketing strategy",
+          "Social media strategy and management",
+          "Monthly content strategy and production",
+          "Photography and videography",
+          "Creative direction and graphic design",
+          "Campaign ideas and execution",
+          "Community-building strategy",
+          "Student Ambassador Programme",
+          "Event concepts, management and branding",
+          "Brand partnerships and sponsorships",
+          "Founder and director personal branding on LinkedIn",
+          "Influencer marketing and user-generated content",
+          "Public relations",
+          "Brand communication strategy",
+          "Marketing and promotional collaterals",
+          "In-centre branding and signage",
+        ],
+      },
+      {
+        label: "The impact",
+        body: [
+          "Student Housing now has something most hostel brands don't: a community. Students look forward to the next event, ambassadors run parts of them alongside our team, and the brand promise is something residents live, not just read on a poster.",
+          "The partnership grew the same way. What started as a social media retainer is now an ongoing role across marketing, branding and communication, and most of that growth came from ideas we brought to the table.",
+        ],
+      },
+      {
+        label: "How we work",
+        body: [],
+        list: [
+          "We see possibilities. We looked at a hostel brand and saw a community waiting to happen.",
+          "Our ideas have a business purpose. Every event was built to make students want to stay, the question that matters most to the business.",
+          "We take initiative and ownership. The events, the ambassadors and the partnerships were all ideas we brought, then delivered, starting with one built in three days.",
+          "We give marketing a clear direction. Online and offline worked as one: every event fed the feed, and every reel gave students a reason to show up to the next one.",
+        ],
+      },
+    ],
+    closing: "They hired us to post. We helped them build a place students want to come back to.",
+    // TBC: event photography and reels (no Drive folder shared for this project yet).
     gallery: [],
   },
   {
@@ -984,7 +1340,7 @@ export const PROJECTS: Project[] = [
     tint: "lime",
     cover: { kind: "type", big: "Monthly reels", small: "Real places, real people", alt: "Monthly short-form video for Atharva Realty" },
     summary:
-      "A monthly short-form strategy for a Maharashtra developer: real locations, lifestyle stories and clear project communication instead of offer-led ads.",
+      "A Mumbai developer, founded in 2014, known for premium homes and second homes in Karjat and Alibag. Since 2023 we have run its social media, launches and lead generation: August Villas in Karjat, then Coco Marina in Alibag.",
     role: ["Social media strategy", "Content strategy", "Creative direction", "Photography", "Videography", "Launch & lead campaigns"],
     gallery: [],
   },
@@ -1011,6 +1367,7 @@ export const CLIENTS: { name: string; sector: string; slug?: string; logo?: stri
   { name: "Atharva Realty", sector: "Real estate", slug: "atharva-realty" },
   { name: "Coco Marina", sector: "Real estate", slug: "coco-marina" },
   { name: "August Villas", sector: "Real estate", slug: "august-villas" },
+  { name: "Student Housing", sector: "Student living", slug: "student-housing" },
   { name: "Duke & D'or", sector: "Fragrance", slug: "duke-and-dor" },
   { name: "Energise", sector: "Hospitality", slug: "energise" },
   { name: "Waywell", sector: "Events" },

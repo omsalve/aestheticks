@@ -272,8 +272,9 @@
   overflow-x: auto;
   scrollbar-width: none;
   scroll-snap-type: x proximity;
-  padding: 2px;
-  margin: -2px;
+  /* overflow-x:auto also clips vertically: leave room for the chip hover lift/tilt and pop */
+  padding: 10px 6px;
+  margin: -10px -6px;
 }
 .filters__row::-webkit-scrollbar {
   display: none;
@@ -517,6 +518,12 @@
 .case-hero__solo {
   width: min(100%, calc(88svh * var(--r)));
 }
+.case-hero__solo--tall {
+  margin-inline: auto;
+}
+.case-stats--many {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
 .case-stats {
   margin-top: clamp(40px, 4vw, 56px);
   display: grid;
@@ -569,58 +576,6 @@
   }
   .beat__label {
     position: static;
-  }
-}
-.case-films {
-  margin-top: calc(var(--section-y) / 2);
-}
-.case-films__row {
-  display: flex;
-  gap: var(--gutter);
-}
-.case-films__v {
-  width: min(360px, calc(50% - var(--gutter) / 2));
-  height: auto;
-  aspect-ratio: 9 / 16;
-  border-radius: 12px;
-  background: var(--ink);
-}
-.case-gallery {
-  margin-top: calc(var(--section-y) / 2);
-}
-.gallery {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gutter);
-}
-/* rows never run taller than ~60% of the viewport: short rows (a leftover pair of portraits)
-   shrink and centre instead of blowing up to full width */
-.gallery__row {
-  display: flex;
-  gap: var(--gutter);
-}
-.gallery .gallery__row {
-  width: min(100%, calc(var(--sum, 3) * 60svh));
-  margin-inline: auto;
-}
-.gallery__cell {
-  flex: var(--r) 1 0;
-  min-width: 0;
-}
-/* a lone frame never runs taller than the viewport */
-.gallery__row--solo .gallery__cell {
-  max-width: 100%;
-}
-@media (max-width: 767px) {
-  .gallery__row {
-    flex-direction: column;
-  }
-  .gallery .gallery__row {
-    width: 100%;
-  }
-  .gallery__cell {
-    flex: none;
-    width: 100%;
   }
 }
 .case-pending {
@@ -686,40 +641,112 @@
   }
 }
 
-/* ── Gallery chapters ── */
-.chapter {
-  margin-top: var(--section-y);
+/* ── The story: one picture beside one block of text, alternating sides ── */
+.beat--media {
+  align-items: start;
 }
-.case-beats + .chapter,
-.case-gallery + .chapter {
-  margin-top: calc(var(--section-y) * 0.75);
-}
-.chapter__head {
-  align-items: end;
-  row-gap: 12px;
-  padding-top: 24px;
-  margin-bottom: clamp(24px, 2.6vw, 40px);
-  border-top: 2px solid var(--ink);
-}
-.chapter__n {
-  grid-column: 1 / span 1;
-  margin: 0;
+.beat--media .beat__text {
+  grid-column: 1 / span 5;
+  grid-row: 1;
   align-self: start;
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
 }
-.chapter__title {
-  grid-column: 2 / span 6;
+.beat--media .beat__shot {
+  grid-column: 7 / -1;
+  grid-row: 1;
+  display: flex;
+  justify-content: flex-end;
 }
-.chapter__body {
-  grid-column: 9 / -1;
-  max-width: 42ch;
+.beat--flip .beat__text {
+  grid-column: 8 / -1;
 }
+.beat--flip .beat__shot {
+  grid-column: 1 / span 6;
+  justify-content: flex-start;
+}
+.beat__kicker {
+  margin: 0 0 16px;
+}
+.beat--media .beat__title {
+  font-size: clamp(28px, 3vw, 46px);
+}
+/* a picture never runs taller than ~80% of the viewport; it narrows instead */
+.shot {
+  width: min(100%, calc(80svh * var(--r)));
+  height: auto;
+  border-radius: 12px;
+}
+.shot--video {
+  display: block;
+  aspect-ratio: var(--r);
+  background: var(--ink);
+}
+
+.solo {
+  margin: 0;
+  padding-block: clamp(32px, 4vw, 64px) clamp(56px, 6vw, 104px);
+  align-items: end;
+}
+.solo__media {
+  grid-column: 1 / span 8;
+  grid-row: 1;
+  display: flex;
+}
+.solo__cap {
+  grid-column: 10 / -1;
+  grid-row: 1;
+  max-width: 34ch;
+}
+.solo--flip .solo__media {
+  grid-column: 5 / -1;
+  justify-content: flex-end;
+}
+.solo--flip .solo__cap {
+  grid-column: 1 / span 3;
+}
+.solo__title {
+  margin-bottom: 8px;
+}
+
+.lead-in {
+  font-weight: 700;
+  color: var(--ink);
+}
+.beat__list--long {
+  grid-template-columns: 1fr;
+}
+.beat__list--long li strong {
+  font-weight: 700;
+}
+.beat__list--long li {
+  font-weight: 400;
+}
+
+.case-closing {
+  margin-top: var(--section-y);
+  max-width: 22ch;
+}
+
 @media (max-width: 1023px) {
-  .chapter__n {
+  .beat--media .beat__text,
+  .beat--flip .beat__text,
+  .beat--media .beat__shot,
+  .beat--flip .beat__shot,
+  .solo__media,
+  .solo--flip .solo__media,
+  .solo__cap,
+  .solo--flip .solo__cap {
     grid-column: 1 / -1;
+    grid-row: auto;
+    position: static;
+    justify-content: flex-start;
   }
-  .chapter__title,
-  .chapter__body {
-    grid-column: 1 / -1;
+  .beat--media .beat__shot {
+    margin-top: 16px;
+  }
+  .solo {
+    row-gap: 12px;
   }
 }
 

@@ -44,7 +44,7 @@ export function Footer() {
                 </li>
               ))}
               <li>
-                <Link href="/#start">Contact</Link>
+                <Link href="/connect">Connect</Link>
               </li>
             </ul>
           </nav>
@@ -65,7 +65,9 @@ export function Footer() {
         <Wordmark className="footer__wordmark" />
 
         <div className="footer__bar mono">
-          <span>© 2026 Aestheticks</span>
+          <span>
+            © 2026 Aestheticks · <Link href="/privacy">Privacy</Link>
+          </span>
           <span>
             Mumbai · <Clock />
           </span>

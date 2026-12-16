@@ -76,8 +76,8 @@ const PRINCIPLES = [
 ] as const;
 
 const NUMBERS = [
-  { value: "8.2M", label: "views on a single reel", client: "Atlantis Pool", slug: "atlantis-pool" },
-  { value: "200 → 50K+", label: "Instagram followers, from a pool company", client: "Atlantis Pool", slug: "atlantis-pool" },
+  { value: "6.2M", label: "views on a single reel", client: "Atlantis Pool", slug: "atlantis-pool" },
+  { value: "200 → 55K+", label: "Instagram followers, from a pool company", client: "Atlantis Pool", slug: "atlantis-pool" },
   { value: "₹1,750 → ₹150", label: "cost per lead after the lifestyle films", client: "August Villas", slug: "august-villas" },
   { value: "80 / 80", label: "villas sold, ahead of schedule", client: "August Villas", slug: "august-villas" },
 ];
