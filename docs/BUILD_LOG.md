@@ -237,3 +237,37 @@
 
 ## 2026-12-16 — /work plain white ground
 - `/work` index: beige ground + grain replaced with plain `#fff` on `.page` and the sticky `.filters` bar (`styles/work.css`, scoped via `.page:has(.work-head)`). Case pages and the rest of the site unchanged. Verified in Edge at 1440px.
+
+### v6.3: real case-study imagery from the Drive links (2026-12-16)
+- **Asked for:** go through the Drive links now in `Website FINAL.pdf` (Atlantis, August Villas, Coco Marina) and put the best pictures into the case studies.
+- **Reachable:** Coco Marina's three folders are public (Photoshoot 23 graded stills; Campaign films with Photos/Edited 23, Aditya's Selection 24, Selected 110, Campaign Photos 414 raw, plus reels). August Villas: 2 of 6 file links are public (4K interior reel `1G12Q7…`, villa film `1Xrl7q…`). **Not reachable:** August photoshoot folder `18zOsEw…`, August files `1vHvWl…`, `1qoS_C…`, `1ggAZ9…`, `1nJJ3F…`, Atlantis folder `10nm3e9…` (sign-in wall; the Drive connector is on a different Google account than realomsalve@gmail.com).
+- **Review:** contact sheets of Edited, Aditya's and Selected (Selected/Aditya's are ungraded alternates of the Edited finals, so picks come from Edited). Video frames for August sampled every 2s; burned-in subtitles avoided.
+- **Coco Marina (new):** blanket-wide (About), into-the-sea (Opportunity), horizon (Approach), gangway + yacht-deck (Closer Than You Think), post-horizons, the "Beyond New Horizons" post (After the launch). Re-placed: reading → Brief, shoreline → Impact, sunset-portrait + bts-night after the launch film. Dropped from the page: yacht.jpg, bts-dusk.jpg (files kept).
+- **August Villas (new):** cover = aerial-mountains (frame from the villa film); villa-exterior (About), sofa-reading (Opportunity), poolside (Approach), living-room (Slow Sundays), kitchen (Room for Everyone), stills from the interior reel; `bigger-picture.mp4` (720p, 7.3 MB) + poster with The Bigger Picture.
+- **Atharva Realty:** one picture from each project.
+- Images: 2400px long edge, JPEG q82 progressive; dims added to `lib/image-dims.json`.
+- **Verified:** tsc, eslint, `npm run build` (33 pages); Playwright 1440 + 390: 0 overflow.
+- **TBC:** share the private August folder/files and the Atlantis folder as "anyone with the link" (or download them locally); Student Housing links.
+
+### v6.5: campaign films + no repeated-looking images (2026-12-17)
+- **Asked for:** re-check four Drive links (Coco extra folder `1qYBOob8…`, Atlantis folder `10nm3e9…`, August `1G12Q7…`, `1ggAZ9…`), analyse all videos for use in the case studies, and make sure no displayed image looks repeated. Videos themselves stay as they are.
+- **Access:** `1qYBOob8…` and `1G12Q7…` public. `10nm3e9…` (Atlantis) and `1ggAZ9…` (August) still redirect to Google sign-in for anonymous fetches; the Drive connector is a different account.
+- **Video analysis:** 60 files downloaded, ~36 distinct cuts (the extra folder repeats the Campaign 1/2/3 finals in 720p). Mislabel fixed: the old "Buy the Horizon" clip was Teaser 1; real film = Campaign 1 "Lift Video". "We Took the Walls Down" = "Living Room Setup Video".
+- **Coco Marina films (720×1280 H.264 crf28, +faststart, own posters):** launch-film (01), buy-the-horizon (02), the-journey (03), alibag-growth-story (Approach), sound-of-coco-marina + nine-am (04 extras). Launch-film poster = its "We took the walls down" title frame (sunset frame was too close to post-horizons).
+- **August Villas films:** township (About, extra folder drone reel), villa-reel (04 extra, cinematic reel ending on the logo); bigger-picture poster switched to a host frame (old poster = cover).
+- **Dedupe of stills/posters (dHash + visual audit of each page's rendered media):** Coco dropped reading, shoreline, sunset-portrait, horizon, gangway (near-twins of other shots); Atlantis dropped id-logo, id-mark, id-palette, mark, chem-shield-yellow (same mark repeated), legacy beat = id-shutter; Atharva uses villa-garden + ferry-seats (not used on their own pages). Unused files left on disk.
+- **Verified:** per-page audit = 0 repeated sources, 0 cross-page repeats; tsc, eslint, `npm run build` OK; Playwright 1440 + 390 on coco-marina, august-villas, atharva-realty, atlantis-pool: 0 overflow.
+- **TBC:** Atlantis folder + August `1ggAZ9…` (and `18zOsEw…`, `1vHvWl…`, `1qoS_C…`, `1nJJ3F…`) need "Anyone with the link" or a local download; Student Housing links.
+
+### v6.6: more films, reel rails, docked player + film viewer (2026-12-17)
+- **Asked for:** add the talking-head videos, RORO reels etc. for variety; a pop-up video on the side of case pages that can be played; make it appealing.
+- **New films (19, 720×1280 crf28, posters picked to not echo any still on the same page):**
+  - Coco Marina: talking series (`talk-boom`, `talk-celebrities`, `talk-opportunity`, `talk-escape`), `connectivity` (Atal Setu / Revas–Karanja / RORO / speedboats), feed reels `monday-blues`, `roro`, `key`, `yacht`, `slow-down-here`, `dropping-anchor`.
+  - Atharva Realty (`public/work/atharva-realty/`): `reside-in-paradise`, `resort-you-check-into`, `sample-flat`, `site-walk`, `breathe`, `progress`, `creator-journey`, `pause`.
+- **Data (`lib/projects.ts`):** `film(path, title, label, seconds)` helper; `Video.title/duration`; `Beat.rail` (sideways row of films). Coco: "The talking series" rail after Our approach, connectivity reel in The work · 03, "From the feed" rail (8 reels) in The work · 04 (replaces the two solo reels). Atharva Realty: one beat + "Monthly reels" rail (8).
+- **UI (`components/work/Films.tsx`, `styles/work.css`):**
+  - `ReelRail`: caption + count/runtime + arrows on the left, 9:16 cards bleeding off the right edge, scroll-snap, hover plays a muted preview, click opens the viewer. Entrance slides the track (not the cards: moving snap children left the row scrolled 40px).
+  - `FilmDock`: docked player bottom-right on any case page with 2+ films. Shows after the hero, hides at Next up and whenever a film is on screen; previews the next film further down the page, muted, then moves on; ✕ hides it for the visit.
+  - Viewer: native `<dialog>`, film with sound, progress bar, play/pause, mute, ←/→/Esc, thumbnail strip, auto-advance; mobile = full-bleed with tap zones and caption overlay.
+- **Verified:** tsc, eslint, `npm run build` OK; Playwright 1440 + 390: rails, dock and viewer screenshots, viewer steps/closes, 0 console errors, 0 overflow on 4 case pages; repeat audit (stills + posters) clean.
+- **Weight:** public/work coco-marina 96 MB, atharva-realty 59 MB; films are `preload="none"` (dock loads metadata for one film).

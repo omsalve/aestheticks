@@ -964,3 +964,588 @@
     rotate: 90deg;
   }
 }
+
+/* ── Films: reel rails, the docked player and the film viewer (components/work/Films.tsx) ── */
+.case {
+  overflow-x: clip; /* rails bleed to the window edge */
+}
+.round-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  color: var(--ink);
+  background: transparent;
+  transition:
+    background-color 200ms var(--ease-out),
+    color 200ms var(--ease-out),
+    opacity 200ms linear,
+    transform 500ms var(--ease-spring);
+}
+.round-btn:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.round-btn:active:not(:disabled) {
+  transform: scale(0.9);
+}
+.round-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.round-btn--light {
+  border-color: rgb(234 223 196 / 0.28);
+  color: var(--on-ink);
+}
+.round-btn--light:hover:not(:disabled) {
+  background: var(--highlight);
+  color: var(--ink);
+}
+.round-btn--glass {
+  border: 0;
+  color: #fff;
+  background: rgb(20 20 20 / 0.35);
+  backdrop-filter: blur(10px);
+}
+.round-btn--glass:hover:not(:disabled) {
+  background: var(--highlight);
+  color: var(--ink);
+}
+
+/* rail: caption on the left, a sideways row of 9:16 films running off the right edge */
+.rail {
+  --bleed: max(var(--margin), (100vw - var(--maxw)) / 2);
+  padding-block: clamp(40px, 4.6vw, 72px) clamp(56px, 6vw, 104px);
+  align-items: end;
+}
+.rail__cap {
+  grid-column: 1 / span 3;
+  grid-row: 1;
+  align-self: end;
+  padding-bottom: 8px;
+}
+.rail__title {
+  margin-bottom: 10px;
+}
+.rail__count {
+  margin-top: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.rail__nav {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+.rail__track {
+  grid-column: 4 / -1;
+  grid-row: 1;
+  display: flex;
+  gap: clamp(12px, 1.2vw, 18px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0;
+  scrollbar-width: none;
+  margin-right: calc(-1 * var(--bleed));
+  padding: 12px var(--bleed) 12px 0;
+}
+.rail__track::-webkit-scrollbar {
+  display: none;
+}
+.reel {
+  position: relative;
+  flex: none;
+  width: clamp(176px, 15.5vw, 248px);
+  aspect-ratio: 9 / 16;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--ink);
+  scroll-snap-align: start;
+  text-align: left;
+  transition:
+    transform 600ms var(--ease-spring),
+    box-shadow 400ms var(--ease-out);
+}
+.reel__poster,
+.reel__preview {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.reel__preview {
+  opacity: 0;
+  transition: opacity 300ms linear;
+}
+.reel.is-live .reel__preview {
+  opacity: 1;
+}
+.reel__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(11 30 26 / 0.82) 0%, rgb(11 30 26 / 0.2) 38%, transparent 60%);
+}
+.reel__play {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: #fff;
+  background: rgb(20 20 20 / 0.32);
+  backdrop-filter: blur(8px);
+  transition:
+    background-color 200ms var(--ease-out),
+    color 200ms var(--ease-out),
+    transform 500ms var(--ease-spring);
+}
+.reel__meta {
+  position: absolute;
+  inset: auto 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #fff;
+}
+.reel__title {
+  font: 700 clamp(15px, 1.1vw, 17px) / 1.2 var(--f-display);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.reel__time {
+  font-size: 13px;
+  opacity: 0.78;
+  font-variant-numeric: tabular-nums;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .reel:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 40px rgb(11 58 49 / 0.28);
+  }
+  .reel:hover .reel__play {
+    background: var(--highlight);
+    color: var(--ink);
+    transform: scale(1.08);
+  }
+}
+.reel:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+/* entrance: the track glides in and the cards fade up one after another. Only the track moves
+   sideways: moving the cards themselves would shift their snap points and leave the row scrolled. */
+@media (prefers-reduced-motion: no-preference) {
+  .rail[data-reveal] .rail__track {
+    translate: 64px 0;
+    transition: translate 1100ms var(--ease-spring);
+  }
+  .rail[data-reveal] .reel {
+    opacity: 0;
+    transition:
+      opacity 600ms linear var(--d, 0ms),
+      transform 600ms var(--ease-spring),
+      box-shadow 400ms var(--ease-out);
+  }
+  .rail.is-in .rail__track {
+    translate: 0 0;
+  }
+  .rail.is-in .reel {
+    opacity: 1;
+  }
+}
+@media (max-width: 1023px) {
+  .rail__cap,
+  .rail__track {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .rail__nav {
+    display: none;
+  }
+  .rail__track {
+    margin-left: calc(-1 * var(--bleed));
+    padding-left: var(--bleed);
+    scroll-padding-inline: var(--bleed);
+    margin-top: 12px;
+  }
+  .reel {
+    width: clamp(150px, 42vw, 220px);
+  }
+}
+
+/* docked player, bottom right */
+.dock {
+  position: fixed;
+  right: clamp(16px, 2vw, 28px);
+  bottom: calc(clamp(16px, 2vw, 28px) + env(safe-area-inset-bottom));
+  z-index: 40;
+  width: clamp(112px, 10vw, 156px);
+  opacity: 0;
+  transform: translateY(24px) scale(0.92);
+  transform-origin: 100% 100%;
+  pointer-events: none;
+  transition:
+    opacity 260ms linear,
+    transform 650ms var(--ease-spring);
+}
+.dock[data-show] {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.dock__open {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--ink);
+  box-shadow:
+    0 0 0 3px var(--paper),
+    0 20px 44px rgb(11 58 49 / 0.38);
+  transition: transform 500ms var(--ease-spring);
+}
+.dock__open video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.dock__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(11 30 26 / 0.85), transparent 55%);
+}
+.dock__label {
+  position: absolute;
+  inset: auto 10px 10px;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  color: #fff;
+  text-align: left;
+}
+.dock__sound {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.dock__title {
+  display: block;
+  font: 700 12px / 1.2 var(--f-display);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.dock__count {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  opacity: 0.75;
+}
+.dock__close {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: 12px;
+  box-shadow: 0 4px 12px rgb(11 58 49 / 0.3);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .dock__open:hover {
+    transform: translateY(-4px) scale(1.04);
+  }
+}
+@media (max-width: 767px) {
+  .dock {
+    width: 96px;
+  }
+  .dock__title {
+    display: none;
+  }
+  .dock__label {
+    inset: auto 8px 8px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dock__sound {
+    animation: dock-pulse 2.4s var(--ease-out) infinite;
+  }
+}
+@keyframes dock-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(224 56 144 / 0.6);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 10px rgb(224 56 144 / 0);
+  }
+}
+
+/* film viewer: one film at a time, stories-style, with its title beside it */
+.viewer {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  background: transparent;
+  color: var(--on-ink);
+  overflow: hidden;
+}
+.viewer::backdrop {
+  background: rgb(8 32 27 / 0.96);
+  backdrop-filter: blur(8px);
+}
+.viewer__stage {
+  --vh: min(78dvh, 1280px);
+  position: relative;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  column-gap: clamp(24px, 4vw, 64px);
+  padding: clamp(20px, 4dvh, 40px) var(--margin) 16px;
+}
+.viewer__info {
+  justify-self: end;
+  max-width: 32ch;
+  text-align: right;
+}
+.viewer__count {
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--highlight);
+  margin-bottom: 12px;
+}
+.viewer__title {
+  color: var(--on-ink);
+  margin-bottom: 12px;
+}
+.viewer__label {
+  color: var(--on-ink-muted);
+}
+.viewer__frame {
+  position: relative;
+  height: var(--vh);
+  aspect-ratio: 9 / 16;
+  max-width: calc(100vw - 2 * var(--margin));
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--ink-press);
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.45);
+}
+.viewer__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+}
+.viewer__bar {
+  position: absolute;
+  inset: 12px 12px auto;
+  z-index: 2;
+  height: 3px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.28);
+  overflow: hidden;
+  pointer-events: none;
+}
+.viewer__bar span {
+  display: block;
+  height: 100%;
+  background: #fff;
+  transform-origin: 0 50%;
+}
+.viewer__paused {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  border-radius: 50%;
+  color: var(--ink);
+  background: var(--highlight);
+  opacity: 0;
+  transform: scale(0.7);
+  pointer-events: none;
+  transition:
+    opacity 200ms linear,
+    transform 500ms var(--ease-spring);
+}
+.viewer__paused.is-on {
+  opacity: 1;
+  transform: none;
+}
+.viewer__paused svg {
+  width: 30px;
+  height: 30px;
+}
+.viewer__controls {
+  position: absolute;
+  inset: auto 12px 12px auto;
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+}
+.viewer__zone {
+  display: none;
+}
+.viewer__side {
+  justify-self: start;
+  display: flex;
+  gap: 12px;
+}
+.viewer__strip {
+  grid-column: 1 / -1;
+  justify-self: center;
+  display: flex;
+  gap: 8px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 18px 4px 4px;
+}
+.viewer__strip::-webkit-scrollbar {
+  display: none;
+}
+.viewer__thumb {
+  flex: none;
+  width: 44px;
+  aspect-ratio: 9 / 16;
+  border-radius: 6px;
+  overflow: hidden;
+  opacity: 0.45;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition:
+    opacity 200ms linear,
+    outline-color 200ms linear,
+    transform 400ms var(--ease-spring);
+}
+.viewer__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.viewer__thumb:hover {
+  opacity: 0.85;
+}
+.viewer__thumb.is-on {
+  opacity: 1;
+  outline-color: var(--highlight);
+  transform: translateY(-3px);
+}
+.viewer__close {
+  position: absolute;
+  top: clamp(16px, 3dvh, 32px);
+  right: var(--margin);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .viewer[open] .viewer__frame {
+    animation: viewer-in 600ms var(--ease-spring);
+  }
+}
+@keyframes viewer-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+}
+@media (max-width: 1023px) {
+  .viewer__stage {
+    --vh: 100dvh;
+    padding: 0;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    place-items: center;
+  }
+  .viewer__frame {
+    grid-area: 1 / 1;
+    height: min(100dvh, calc(100vw * 16 / 9));
+    max-width: 100vw;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .viewer__info {
+    grid-area: 1 / 1;
+    align-self: end;
+    justify-self: stretch;
+    max-width: none;
+    z-index: 3;
+    text-align: left;
+    padding: 72px 76px calc(20px + env(safe-area-inset-bottom)) 20px;
+    background: linear-gradient(to top, rgb(8 32 27 / 0.85), transparent);
+    pointer-events: none;
+  }
+  .viewer__title {
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+  .viewer__label {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .viewer__count {
+    margin-bottom: 6px;
+  }
+  .viewer__controls {
+    inset: auto 16px calc(20px + env(safe-area-inset-bottom)) auto;
+    flex-direction: column;
+    z-index: 4;
+  }
+  .viewer__bar {
+    inset: calc(12px + env(safe-area-inset-top)) 64px auto 12px;
+  }
+  .viewer__zone {
+    display: block;
+    position: absolute;
+    top: 15%;
+    bottom: 30%;
+    width: 30%;
+    z-index: 1;
+  }
+  .viewer__zone--prev {
+    left: 0;
+  }
+  .viewer__zone--next {
+    right: 0;
+  }
+  .viewer__side,
+  .viewer__strip {
+    display: none;
+  }
+  .viewer__close {
+    top: calc(28px + env(safe-area-inset-top));
+    right: 12px;
+    z-index: 5;
+    background: rgb(20 20 20 / 0.35);
+    border: 0;
+    width: 40px;
+    height: 40px;
+  }
+}

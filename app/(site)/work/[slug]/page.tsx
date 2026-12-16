@@ -3,9 +3,10 @@ import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { PROJECTS, SERVICES, getProject, type Beat, type Project, type Shot } from "@/lib/projects";
+import { PROJECTS, SERVICES, getProject, type Beat, type Project, type Rail, type Shot, type Video } from "@/lib/projects";
 import { Cover } from "@/components/Cover";
 import { Kit, BeforeAfter } from "@/components/work/Kit";
+import { FilmDock, ReelRail } from "@/components/work/Films";
 import { coverRatio } from "@/lib/rows";
 
 export function generateStaticParams() {
@@ -32,7 +33,10 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
    and the chapters) is spread evenly, in order, over the beats that don't have a picture yet. */
 
 type Caption = { title?: string; body?: string };
-type Row = { kind: "beat"; beat: Beat; shot?: Shot } | { kind: "solo"; shot: Shot; caption: Caption };
+type Row =
+  | { kind: "beat"; beat: Beat; shot?: Shot }
+  | { kind: "solo"; shot: Shot; caption: Caption }
+  | { kind: "rail"; rail: Rail };
 type PoolItem = { shot: Shot; head?: Caption };
 
 const asShot = (m: { src: string; width: number; height: number; alt: string }): Shot => ({ kind: "image", ...m });
@@ -64,8 +68,20 @@ function buildStory(p: Project, beats: Beat[]): Row[] {
     rows.push({ kind: "beat", beat, shot });
     for (const s of beat.extra ?? []) rows.push({ kind: "solo", shot: s, caption: {} });
     for (const m of mine) rows.push({ kind: "solo", shot: m.shot, caption: m.head ?? {} });
+    if (beat.rail) rows.push({ kind: "rail", rail: beat.rail });
   });
   return rows;
+}
+
+/* Every film on the page, in reading order: the viewer and the docked player walk through these. */
+function filmsOf(rows: Row[]): Video[] {
+  const out: Video[] = [];
+  const add = (v: Video) => out.some((f) => f.src === v.src) || out.push(v);
+  for (const r of rows) {
+    if (r.kind === "rail") r.rail.items.forEach(add);
+    else if (r.shot?.kind === "video") add(r.shot);
+  }
+  return out;
 }
 
 const ratio = (s: Shot) => s.width / s.height;
@@ -188,7 +204,8 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
   const heroRatio = coverRatio(p, true);
   const beats: Beat[] = p.beats ?? [{ label: "The work", body: [p.summary] }];
   const rows = buildStory(p, beats);
-  const hasMedia = rows.some((r) => r.shot);
+  const hasMedia = rows.some((r) => r.kind === "rail" || r.shot);
+  const films = filmsOf(rows);
   let side = 0;
 
   return (
@@ -270,15 +287,16 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
             return (
               <div key={k} className="beat grid12" data-reveal>
                 <p className="mono eyebrow beat__label">{row.beat.label}</p>
-                <BeatText beat={row.beat} lede={!p.beats} kicker={false} />
+                <BeatText beat={row.beat} lede={!p.beats || !isCase} kicker={false} />
               </div>
             );
           }
           const flip = side++ % 2 === 1;
+          if (row.kind === "rail") return <ReelRail key={k} rail={row.rail} flip={flip} />;
           if (row.kind === "beat") {
             return (
               <div key={k} className={`beat beat--media grid12${flip ? " beat--flip" : ""}`} data-reveal>
-                <BeatText beat={row.beat} lede={!p.beats} kicker />
+                <BeatText beat={row.beat} lede={!p.beats || !isCase} kicker />
                 <div className="beat__shot">
                   <ShotMedia shot={row.shot!} tint={p.tint} sizes="(max-width: 1023px) 100vw, 50vw" />
                 </div>
@@ -324,6 +342,8 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
           All work
         </Link>
       </nav>
+
+      {films.length > 1 && <FilmDock films={films} client={p.client} />}
     </article>
   );
 }

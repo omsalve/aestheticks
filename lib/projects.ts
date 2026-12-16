@@ -26,10 +26,35 @@ export type Cover =
   | ({ kind: "image" } & Media)
   | { kind: "type"; big: string; small: string; alt: string };
 
-export type Video = { src: string; poster: string; width: number; height: number; label: string };
+export type Video = {
+  src: string;
+  poster: string;
+  width: number;
+  height: number;
+  label: string;
+  /** Short name for reel cards and the film viewer. */
+  title?: string;
+  /** Seconds. */
+  duration?: number;
+};
 
 /** One picture (or film) shown beside a beat or on its own between beats. */
 export type Shot = ({ kind: "image" } & Media) | ({ kind: "video" } & Video);
+
+/** A row of vertical films that scrolls sideways; each opens in the film viewer. */
+export type Rail = { title: string; body?: string; items: Video[] };
+
+/** A 720×1280 film in public/work: `<path>.mp4` with its `<path>-poster.jpg`. */
+export const film = (path: string, title: string, label: string, duration: number): { kind: "video" } & Video => ({
+  kind: "video",
+  src: `${path}.mp4`,
+  poster: `${path}-poster.jpg`,
+  width: 720,
+  height: 1280,
+  title,
+  label,
+  duration,
+});
 
 export type Beat = {
   label: string;
@@ -40,6 +65,8 @@ export type Beat = {
   shot?: Shot;
   /** Further pictures shown one at a time, captioned, right after this beat. */
   extra?: Shot[];
+  /** A sideways row of films, after this beat's pictures. */
+  rail?: Rail;
 };
 
 export type Swatch = { hex: string; name?: string };
@@ -144,7 +171,7 @@ export const PROJECTS: Project[] = [
           "Coco Marina is Atharva Realty's ocean-view high-rise in Kihim, Alibag: two- and three-bedroom apartments with resort-style amenities, sea views and Kihim Beach and Mandwa Jetty close by.",
           "Atharva had already seen what we did with August Villas. For their next launch, they came back.",
         ],
-        shot: img("/work/coco-marina/reading.jpg", "A woman reads on a picnic blanket on the sand"),
+        shot: img("/work/coco-marina/blanket-wide.jpg", "A woman on a picnic blanket on a wide, empty stretch of Kihim beach"),
       },
       {
         label: "The opportunity",
@@ -154,7 +181,7 @@ export const PROJECTS: Project[] = [
           "Coco Marina had none of their advantages. Construction hadn't started. There was no sample flat and no experience centre. Nothing to film.",
           "We saw the opening. We could sell the one thing people in Mumbai actually dream about: waking up to the sea.",
         ],
-        shot: img("/work/coco-marina/shoreline.jpg", "A woman in a blue dress walks along the waterline"),
+        shot: img("/work/coco-marina/into-the-sea.jpg", "A woman in a blue dress walks out of the sea, laughing"),
       },
       {
         label: "The brief",
@@ -178,7 +205,22 @@ export const PROJECTS: Project[] = [
         body: [
           "We studied how international developers sell before construction, and how coastal resorts build desire without a floor plan in sight. Then we built the campaign on three moves: ride the growing belief that Alibag is the next South Mumbai, make the sea the hero of every frame, and let luxury be felt through art direction and styling rather than announced in copy.",
         ],
-        shot: img("/work/coco-marina/sunset-portrait.jpg", "The armchair set on the beach at sunset, shot vertically"),
+        shot: film(
+          "/work/coco-marina/alibag-growth-story",
+          "Alibag Growth Story",
+          "Alibag Growth Story: a campaign film on Atal Setu, Mandwa Jetty and why Alibag is next",
+          50,
+        ),
+        rail: {
+          title: "The talking series",
+          body: "Four more films from Campaign 2: one host, straight to camera, on why Alibag and why now.",
+          items: [
+            film("/work/coco-marina/talk-boom", "Alibag's Boom", "Why Alibag's coastal real estate is moving, and who is buying", 65),
+            film("/work/coco-marina/talk-celebrities", "Celebrities & Industrialists", "Why Alibag has always drawn India's celebrities and decision makers", 40),
+            film("/work/coco-marina/talk-opportunity", "The Opportunity in Alibag", "The opportunity most people don't think about yet, filmed on the ferry and at the site", 52),
+            film("/work/coco-marina/talk-escape", "A Home You Don't Want to Escape From", "The residential wings, the amenities and a ten-minute commute, from the host's point of view", 56),
+          ],
+        },
       },
       {
         label: "The work · 01",
@@ -189,18 +231,8 @@ export const PROJECTS: Project[] = [
           "Why it mattered: it turned the lack of a building into the whole idea. No walls, no limits, just the life Coco Marina promised.",
           "What it did: 314K views, and a visual identity so strong the client still uses these images on its hoardings today.",
         ],
-        shot: {
-          kind: "video",
-          src: "/work/coco-marina/lifestyle.mp4",
-          poster: "/work/coco-marina/lifestyle-poster.jpg",
-          width: 720,
-          height: 1280,
-          label: "We Took the Walls Down, the Coco Marina launch film",
-        },
-        extra: [
-          img("/work/coco-marina/bts-night.jpg", "Behind the scenes: lighting the living-room set on the beach at night"),
-          img("/work/coco-marina/bts-dusk.jpg", "Behind the scenes: crew and lights on the beach at dusk"),
-        ],
+        shot: film("/work/coco-marina/launch-film", "We Took the Walls Down", "We Took the Walls Down, the Coco Marina launch film", 28),
+        extra: [img("/work/coco-marina/bts-night.jpg", "Behind the scenes: lighting the living-room set on the beach at night")],
       },
       {
         label: "The work · 02",
@@ -211,14 +243,7 @@ export const PROJECTS: Project[] = [
           "Why it mattered: it turned Coco Marina's biggest difference from its competitors into its strongest argument. The best views in Alibag are vertical.",
           "What it did: 339K views, the best-performing video of the launch, from an idea the client wasn't sure about.",
         ],
-        shot: {
-          kind: "video",
-          src: "/work/coco-marina/teaser.mp4",
-          poster: "/work/coco-marina/teaser-poster.jpg",
-          width: 720,
-          height: 1280,
-          label: "Coco Marina teaser film",
-        },
+        shot: film("/work/coco-marina/buy-the-horizon", "Buy the Horizon", "Don't Just Buy Land, Buy the Horizon: the Coco Marina teaser", 18),
       },
       {
         label: "The work · 03",
@@ -227,8 +252,17 @@ export const PROJECTS: Project[] = [
           "The biggest doubt about a home in Alibag is the distance. So we filmed the trip itself: from Mumbai to the jetty, then a private yacht across the water. The commute became part of the lifestyle.",
           "Why it mattered: it answered the objection before buyers could raise it, and made the escape feel easy.",
         ],
-        shot: img("/work/coco-marina/ferry.jpg", "A couple on the ferry deck with the Mumbai skyline behind"),
-        extra: [img("/work/coco-marina/yacht.jpg", "A speedboat cutting across the bay")],
+        shot: film("/work/coco-marina/the-journey", "Closer Than You Think", "Closer Than You Think: from the jetty to a private yacht across the water", 25),
+        extra: [
+          img("/work/coco-marina/ferry.jpg", "On the ferry out of Mumbai, the skyline behind"),
+          film(
+            "/work/coco-marina/connectivity",
+            "Part of Your Everyday",
+            "Atal Setu, the Revas–Karanja bridge, RORO to Mandwa and private speedboats: the commute, in one reel",
+            39,
+          ),
+          img("/work/coco-marina/yacht-deck.jpg", "Stretched out on the yacht's deck on the way across"),
+        ],
       },
       {
         label: "The work · 04",
@@ -236,12 +270,28 @@ export const PROJECTS: Project[] = [
         body: [
           "The campaign set the tone, and everything after it carried that tone forward: a social media strategy built on coastal living, up to 8 reels and 8 posts a month, daily stories, post designs and hoardings.",
         ],
+        shot: img("/work/coco-marina/post-horizons.jpg", "A Coco Marina post: “Beyond New Horizons” over a golden sunset at sea"),
+        rail: {
+          title: "From the feed",
+          body: "Reels from the months after the launch, each one built around the same idea: life by the sea.",
+          items: [
+            film("/work/coco-marina/sound-of-coco-marina", "The Sound of Coco Marina", "Slow mornings, birdsong and the pool, set against the sound of the city", 34),
+            film("/work/coco-marina/nine-am", "9 AM Mumbai vs 9 AM Alibag", "The same hour, two very different mornings", 16),
+            film("/work/coco-marina/monday-blues", "Monday Blues", "They say Monday blues are tough. We say they're beautiful.", 30),
+            film("/work/coco-marina/roro", "Within Reach", "The Alibag life, finally within reach: across the water on the RORO", 26),
+            film("/work/coco-marina/key", "Your Key to Slowing Down", "One key, five moments: the sea, the pool, the courts and the garden", 9),
+            film("/work/coco-marina/yacht", "Your Private Horizon", "Your private horizon awaits: a morning on the yacht", 15),
+            film("/work/coco-marina/slow-down-here", "Slow Down Here", "Waves, gulls, palms and the pickleball court, in nine seconds", 9),
+            film("/work/coco-marina/dropping-anchor", "Dropping Our Anchor", "The world's most beautiful commute leads straight to your door", 15),
+          ],
+        },
       },
       {
         label: "The impact",
         body: [
           "Coco Marina entered a market dominated by bigger names and gave people a reason to remember it. The campaign set an identity the brand still uses today, on social media and on its hoardings. And the two ideas the client was most unsure about became the two best-performing videos of the launch.",
         ],
+        shot: img("/work/coco-marina/car-palms.jpg", "A woman leans out of a car window under the palms, on the road to the beach"),
       },
       {
         label: "How we work",
@@ -380,7 +430,7 @@ export const PROJECTS: Project[] = [
           "We kept blue for recognition and its natural link to water, and refined it for a more contemporary look. Then we brought in yellow, a deliberate contrast in an industry that is almost entirely blue. Yellow carries sunshine, leisure and outdoor living, and moved the story from building pools to the experience of owning one. Together, the two colours give Atlantis one system that works across digital, photography and printed collaterals.",
           "Why it mattered: a pool is a big investment, and people judge the work by how a brand presents itself. The new identity finally matched the brand Atlantis was becoming, without losing the recognition it had built over 35 years.",
         ],
-        shot: img("/work/atlantis-pool/id-palette.jpg", "The brand palette: pool blue, shallow blue, sand, stone and sun yellow"),
+        shot: img("/work/atlantis-pool/id-shutter.jpg", "The waves painted across a blue and yellow roller shutter"),
       },
       {
         label: "The work · 05",
@@ -411,16 +461,11 @@ export const PROJECTS: Project[] = [
     closing: "They asked if anyone would follow a pool company. Now they have to answer the DMs.",
     // Identity work, spread through the story. TBC: stock pool photography (client's visual direction).
     gallery: [
-      g("/work/atlantis-pool/id-logo.jpg", "Atlantis Pool logo in white on pool blue"),
       g("/work/atlantis-pool/id-float.jpg", "A yellow pool float drifting over the waves in the water"),
-      g("/work/atlantis-pool/mark.jpg", "The Atlantis wave mark in two blues on white"),
       g("/work/atlantis-pool/id-umbrella.jpg", "The wave mark on a yellow-and-white beach umbrella against blue sky"),
-      g("/work/atlantis-pool/id-mark.jpg", "The wave mark alone, white on blue"),
       g("/work/atlantis-pool/id-surfboard.jpg", "A striped surfboard against a wall printed with the waves"),
       g("/work/atlantis-pool/id-type.jpg", "Atlantis Pool type specimen in blue on white"),
-      g("/work/atlantis-pool/id-shutter.jpg", "The waves painted across a blue and yellow roller shutter"),
       g("/work/atlantis-pool/chem-logo.jpg", "Atlantis Pool Chemicals logo: the wave shield above the wordmark"),
-      g("/work/atlantis-pool/chem-shield-yellow.jpg", "The wave shield in blue on sun yellow"),
     ],
   },
   {
@@ -434,7 +479,10 @@ export const PROJECTS: Project[] = [
     format: "case",
     tint: "green",
     metric: "CPL −91%",
-    cover: { kind: "type", big: "₹1,750 → ₹150", small: "Cost per lead", alt: "Cost per lead fell from ₹1,750 to ₹150" },
+    cover: img(
+      "/work/august-villas/aerial-mountains.jpg",
+      "Aerial view of a villa at August Villas, Karjat: lawn, plunge pool and the hills behind",
+    ),
     summary: "Cost per lead down 91%, from ₹1,750 to ₹150. All 80 villas sold out ahead of schedule.",
     audience: "Mumbai couples and families looking for a weekend escape, second-home buyers and investors.",
     role: ["Social media strategy", "Content direction", "Scripts", "Production", "Lead-generation creative"],
@@ -450,6 +498,16 @@ export const PROJECTS: Project[] = [
         body: [
           "Atharva Realty is a Mumbai developer, founded in 2014, known for premium homes and second homes in Karjat and Alibag. August Villas is its 16-acre township in Karjat: 80 luxury villas with the mountains for neighbours, a short drive from the city.",
         ],
+        shot: {
+          kind: "video",
+          src: "/work/august-villas/township.mp4",
+          poster: "/work/august-villas/township-poster.jpg",
+          width: 720,
+          height: 1280,
+          label: "The 16-acre township in Karjat, from the air",
+          title: "The Township",
+          duration: 58,
+        },
       },
       {
         label: "The opportunity",
@@ -458,6 +516,7 @@ export const PROJECTS: Project[] = [
           "In 2023, real estate marketing in India had one setting: sell hard. Renders, drone sweeps, “luxury living” in gold lettering and a Book Now button. Buyers had learned to scroll straight past.",
           "We visited the site and saw the gap. People buy a second home for who they get to be on a Saturday morning. If we could make people feel that weekend, the villa would sell itself.",
         ],
+        shot: img("/work/august-villas/sofa-reading.jpg", "A woman curled up with a book on a villa sofa in the morning light"),
       },
       {
         label: "The brief",
@@ -472,6 +531,7 @@ export const PROJECTS: Project[] = [
         body: [
           "August Villas had low visibility, sales-heavy ads, a feed nobody watched and high lead costs. The founder was as done with conventional real estate marketing as we were, and gave us room to try something different. The test was simple: make people want a place they'd never visited, and make the numbers move.",
         ],
+        shot: img("/work/august-villas/villa-exterior.jpg", "A two-storey villa at August Villas behind a wide green lawn"),
       },
       {
         label: "Our approach",
@@ -480,6 +540,7 @@ export const PROJECTS: Project[] = [
           "Organic and paid worked as one system. Ads pulled people to Instagram, and the feed had to deliver on the ad's promise. A specialist partner ran the ad accounts; we owned the strategy, ideas, scripts, shoots and content behind them.",
           "And we never let one winning format turn into a habit. The creative moved in three deliberate stages: first make the brand relatable, then make people feel something, then show them the scale of what they'd be buying into.",
         ],
+        shot: img("/work/august-villas/poolside.jpg", "A woman sits on the edge of a villa pool with a glass of juice, hills behind"),
       },
       {
         label: "The work · 01",
@@ -497,6 +558,7 @@ export const PROJECTS: Project[] = [
           "A couple on the villa lawn, painting, sharing a long lunch and drifting indoors as the afternoon goes on. The shoot never told anyone how big the lawn was. It showed them how they'd spend a day on it.",
           "Why it worked: it turned amenities into memories, and gave the talking videos an emotional layer to build on.",
         ],
+        shot: img("/work/august-villas/living-room.jpg", "A villa living room at August Villas: armchairs, a fluted pink wall and soft curtains"),
       },
       {
         label: "The work · 03",
@@ -505,6 +567,7 @@ export const PROJECTS: Project[] = [
           "Real pet parents, their own dog, and a villa lawn with room to run. A second home isn't just a getaway for two. It's somewhere the whole family gets to breathe.",
           "Why it worked: it widened the audience from couples to families, and made a pet-friendly property a reason to buy, not a line in a brochure.",
         ],
+        shot: img("/work/august-villas/kitchen.jpg", "A woman in the open kitchen of an August Villas home"),
       },
       {
         label: "The work · 04",
@@ -513,6 +576,28 @@ export const PROJECTS: Project[] = [
           "Once buyers were emotionally in, we widened the frame. Cinematic drone films and high-end editing showed the whole township: the architecture, the scale and the mountains behind it.",
           "Why it worked: emotion got people interested. Scale gave them confidence they were buying into something substantial.",
           "Always on: monthly social shoots and separate ad shoots, up to 8 reels and 8 posts a month, daily stories and real-time construction updates that kept buyers confident as the project grew.",
+        ],
+        shot: {
+          kind: "video",
+          src: "/work/august-villas/bigger-picture.mp4",
+          poster: "/work/august-villas/bigger-picture-host.jpg",
+          width: 720,
+          height: 1280,
+          label: "August Villas film: the villas, the lawns and the mountains around them",
+          title: "The Bigger Picture",
+          duration: 64,
+        },
+        extra: [
+          {
+            kind: "video",
+            src: "/work/august-villas/villa-reel.mp4",
+            poster: "/work/august-villas/villa-reel-poster.jpg",
+            width: 720,
+            height: 1280,
+            label: "A slower cut: a morning walk past the pool, the gardens and the villa",
+            title: "A Slower Cut",
+            duration: 30,
+          },
         ],
       },
       {
@@ -535,7 +620,8 @@ export const PROJECTS: Project[] = [
     ],
     closing:
       "You can't optimise your way out of a boring ad. We weren't selling a villa in Karjat. We were selling the life you could live there.",
-    // TBC: August Villas imagery and films (Drive folder is private).
+    // From the two public Drive files (interior reel, villa film). TBC: photoshoot folder and three
+    // video links are still private.
     gallery: [],
   },
   {
@@ -1342,7 +1428,32 @@ export const PROJECTS: Project[] = [
     summary:
       "A Mumbai developer, founded in 2014, known for premium homes and second homes in Karjat and Alibag. Since 2023 we have run its social media, launches and lead generation: August Villas in Karjat, then Coco Marina in Alibag.",
     role: ["Social media strategy", "Content strategy", "Creative direction", "Photography", "Videography", "Launch & lead campaigns"],
-    gallery: [],
+    beats: [
+      {
+        label: "The work",
+        body: [
+          "Since 2023 we have run Atharva Realty's social media, launches and lead generation: August Villas in Karjat, then Coco Marina in Alibag.",
+        ],
+        rail: {
+          title: "Monthly reels",
+          body: "Ads, sample-flat tours, site walks, creators and slow mornings: a month of the feed.",
+          items: [
+            film("/work/atharva-realty/reside-in-paradise", "#ResideInParadise", "Alibag is no longer a weekend away: an ad for Coco Marina", 61),
+            film("/work/atharva-realty/sample-flat", "Seedhi Baat Aapke Saath", "A walk through the sample flat, room by room", 76),
+            film("/work/atharva-realty/breathe", "Breathe In", "Yoga on the beach: breathe out the chaos", 18),
+            film("/work/atharva-realty/creator-journey", "The Creator's Trip", "A creator documents the trip from Mumbai to Coco Marina, by sea", 61),
+            film("/work/atharva-realty/resort-you-check-into", "Not a Resort You Check Into", "Residences with the soul of a luxury resort: an ad for Coco Marina", 61),
+            film("/work/atharva-realty/progress", "I Thought Progress Meant…", "From the Mumbai rush to a slower morning by the sea", 47),
+            film("/work/atharva-realty/site-walk", "The Site Walk", "From the main road to the finished flat: the site, then the rooms", 77),
+            film("/work/atharva-realty/pause", "Pause.", "A quiet reel for the feed: leaves, a sunset and nothing else", 22),
+          ],
+        },
+      },
+    ],
+    gallery: [
+      g("/work/august-villas/villa-garden.jpg", "August Villas, Karjat: a villa and its garden, from a campaign reel"),
+      g("/work/coco-marina/ferry-seats.jpg", "Coco Marina, Alibag: on the ferry across, from the lifestyle shoot"),
+    ],
   },
 ];
 
