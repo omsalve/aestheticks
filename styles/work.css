@@ -266,6 +266,12 @@
 .filters {
   top: var(--header-h);
 }
+
+/* /work index: plain white ground, no grain (page + sticky filter bar) */
+.page:has(.work-head),
+.page:has(.work-head) .filters {
+  background: #fff;
+}
 .filters__row {
   display: flex;
   gap: 8px;

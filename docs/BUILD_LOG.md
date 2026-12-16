@@ -234,3 +234,6 @@
 - **Drive:** the master folder and the Atlantis folder are private (sign-in wall; connector account can't see them). No new imagery pulled.
 - **Verified:** tsc, eslint, `npm run build` OK; Playwright/Edge 1440 + 390 on 7 case pages: 0 horizontal overflow.
 - **TBC:** Drive access (share "anyone with link" or download), August Villas + Student Housing imagery/reels, Atlantis stock pool photography (client's visual direction), Student Housing logo, confirm teaser.mp4 is the "Buy the Horizon" film.
+
+## 2026-12-16 — /work plain white ground
+- `/work` index: beige ground + grain replaced with plain `#fff` on `.page` and the sticky `.filters` bar (`styles/work.css`, scoped via `.page:has(.work-head)`). Case pages and the rest of the site unchanged. Verified in Edge at 1440px.
