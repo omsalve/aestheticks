@@ -134,37 +134,42 @@ function Kicker({ text }: { text: string }) {
 
 function SectionView({ s, tilt }: { s: Section; tilt: boolean }) {
   const hasText = !!(s.title || s.body.length || s.list?.length);
+  const hasHead = !!(s.kicker || s.title);
+  // heading on the left (columns 1–5), paragraphs and lists on the right (from column 7)
   const text = hasText && (
-    <div className="cs-sec__text">
-      {s.kicker && <Kicker text={s.kicker} />}
-      {s.title && (
-        <h2 className="cs-h2" data-reveal="words">
-          <Words text={s.title} mark />
-        </h2>
+    <div className={`cs-sec__text${hasHead ? "" : " cs-sec__text--bodyonly"}`}>
+      {hasHead && (
+        <div className="cs-sec__head">
+          {s.kicker && <Kicker text={s.kicker} />}
+          {s.title && (
+            <h2 className="cs-h2" data-reveal="words">
+              <Words text={s.title} mark />
+            </h2>
+          )}
+        </div>
       )}
-      {s.body.map((para, j) => (
-        <Para key={j} text={para} className="cs-p" />
-      ))}
+      {(s.body.length > 0 || s.list?.length) && (
+        <div className="cs-sec__body">
+          {s.body.map((para, j) => (
+            <Para key={j} text={para} className="cs-p" />
+          ))}
+          {s.list?.length ? (
+            <div className="cs-sec__list" data-reveal="soft">
+              <List items={s.list} />
+            </div>
+          ) : null}
+        </div>
+      )}
     </div>
   );
-  const listEl = s.list?.length ? (
-    <div className="cs-sec__list" data-reveal="soft">
-      <List items={s.list} />
-    </div>
-  ) : null;
 
   // a single portrait picture sits beside the text (or alone, centred, when there's no text)
   if (s.aside) {
     return (
       <section className={`cs-sec wrap${hasText ? " cs-sec--split" : " cs-sec--solo"}`}>
-        {hasText && (
-          <div className="cs-sec__side">
-            {text}
-            {listEl}
-          </div>
-        )}
+        {hasText && <div className="cs-sec__side">{text}</div>}
         <div className="cs-sec__aside">
-          <Frame shot={s.aside} sizes="(max-width: 1023px) 100vw, 50vw" tilt={tilt} />
+          <Frame shot={s.aside} ratio={Math.max(s.aside.width / s.aside.height, 0.75)} sizes="(max-width: 1023px) 100vw, 50vw" tilt={tilt} />
         </div>
       </section>
     );
@@ -172,7 +177,6 @@ function SectionView({ s, tilt }: { s: Section; tilt: boolean }) {
   return (
     <section className="cs-sec wrap">
       {text}
-      {listEl}
       {s.blocks.length > 0 && (
         <div className="cs-sec__media">
           <Blocks blocks={s.blocks} tilt={tilt} />
@@ -276,6 +280,9 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
   const { description, lead, sections } = buildCase(p);
   const tilt = p.services.includes("branding");
   const films = filmsOf(p, lead, sections);
+  // the summary is skipped when the description or a section already says it
+  const showSummary =
+    description[0] !== p.summary && !sections.some((sec) => sec.body.some((t) => t.includes(p.summary)));
   const leadWide = lead && lead.width / lead.height >= 1.15;
 
   return (
@@ -333,23 +340,31 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
 
       <section className={`cs-idea wrap${lead && !leadWide ? " cs-sec--split" : ""}`} aria-label="The idea">
         <div className="cs-sec__side">
-          <p className="cs-idea__line" data-reveal="words">
-            <Words text={p.oneLiner} mark />
-          </p>
-          {description[0] !== p.summary && (
-            <p className="cs-p cs-idea__summary" data-reveal="soft">
-              {p.summary}
-            </p>
-          )}
-          {p.audience && (
-            <p className="cs-idea__audience" data-reveal="soft">
-              <strong>Who it speaks to:</strong> {p.audience}
-            </p>
-          )}
+          <div className="cs-sec__text">
+            <div className="cs-sec__head">
+              <p className="cs-idea__line" data-reveal="words">
+                <Words text={p.oneLiner} mark />
+              </p>
+            </div>
+            {(showSummary || p.audience) && (
+              <div className="cs-sec__body">
+                {showSummary && (
+                  <p className="cs-p cs-idea__summary" data-reveal="soft">
+                    {p.summary}
+                  </p>
+                )}
+                {p.audience && (
+                  <p className="cs-idea__audience" data-reveal="soft">
+                    <strong>Who it speaks to:</strong> {p.audience}
+                  </p>
+                )}
+              </div>
+            )}
+          </div>
         </div>
         {lead && !leadWide && (
           <div className="cs-sec__aside">
-            <Frame shot={lead} sizes="(max-width: 1023px) 100vw, 50vw" tilt={tilt} />
+            <Frame shot={lead} ratio={Math.max(lead.width / lead.height, 0.75)} sizes="(max-width: 1023px) 100vw, 50vw" tilt={tilt} />
           </div>
         )}
       </section>

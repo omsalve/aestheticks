@@ -261,8 +261,20 @@
   max-width: 20ch;
   text-wrap: balance;
 }
-.cs-idea__summary {
-  margin-top: 28px;
+.cs-idea .cs-sec__head {
+  grid-column: 1 / span 6;
+}
+.cs-idea .cs-sec__head .cs-idea__line {
+  max-width: none;
+  font-size: clamp(28px, 3.2vw, 50px);
+}
+@media (max-width: 899px) {
+  .cs-idea .cs-sec__head {
+    grid-column: 1 / -1;
+  }
+}
+.cs-sec__body > .cs-idea__summary:first-child {
+  margin-top: 0.35em;
 }
 .cs-idea__audience {
   margin-top: 20px;
@@ -323,8 +335,40 @@
 .cs-sec {
   padding-top: var(--sec-gap);
 }
+/* text on the grid: heading in columns 1–5, paragraphs and lists from column 7 (after Clay) */
 .cs-sec__text {
-  max-width: 46ch;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: 24px;
+  align-items: start;
+}
+.cs-sec__head {
+  grid-column: 1 / span 5;
+}
+.cs-sec__body {
+  grid-column: 7 / -1;
+  max-width: 60ch;
+}
+.cs-sec__text--bodyonly .cs-sec__body {
+  grid-column: 7 / -1;
+}
+.cs-sec__body > .cs-sec__list:first-child {
+  margin-top: 0;
+}
+@media (max-width: 899px) {
+  .cs-sec__head,
+  .cs-sec__body,
+  .cs-sec__text--bodyonly .cs-sec__body {
+    grid-column: 1 / -1;
+  }
+}
+/* in a split section the text column is narrow, so head and body stack */
+.cs-sec--split .cs-sec__text {
+  display: block;
+}
+.cs-sec--split .cs-sec__body {
+  margin-top: 24px;
 }
 /* chapter mark: a large outlined number beside a word in script */
 .cs-kicker {
@@ -363,15 +407,14 @@
   color: var(--ink-muted);
   text-wrap: pretty;
 }
-.cs-h2 + .cs-p,
-.cs-kicker + .cs-p {
+.cs-h2 + .cs-p {
   margin-top: 20px;
 }
 .cs-p + .cs-p {
   margin-top: 14px;
 }
-/* the first paragraph after a heading reads as a lede */
-.cs-sec__text .cs-h2 + .cs-p:not(.cs-p--note) {
+/* the first paragraph of a section reads as a lede */
+.cs-sec__body > .cs-p:first-child:not(.cs-p--note) {
   font-size: clamp(18px, 1.45vw, 22px);
   line-height: 1.55;
   color: var(--ink);
@@ -427,9 +470,6 @@
 .cs-sec__list {
   margin-top: 32px;
 }
-.cs-sec__text + .cs-sec__list {
-  margin-top: 36px;
-}
 
 /* split: text on the left (sticky while the picture scrolls past), one tall picture on the right */
 .cs-sec--split {
@@ -446,18 +486,15 @@
 }
 .cs-sec--split .cs-sec__aside {
   grid-column: 7 / -1;
-  display: flex;
-  justify-content: flex-end;
 }
-.cs-sec--split .cs-sec__aside .m {
-  width: min(100%, 84svh * var(--r));
+/* a portrait with no text takes the middle six columns */
+.cs-sec--solo {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
 }
 .cs-sec--solo .cs-sec__aside {
-  display: flex;
-  justify-content: center;
-}
-.cs-sec--solo .cs-sec__aside .m {
-  width: min(100%, 86svh * var(--r), 720px);
+  grid-column: 4 / span 6;
 }
 @media (max-width: 1023px) {
   .cs-sec--split .cs-sec__side,
@@ -484,6 +521,9 @@
   font: 700 clamp(16px, 1.25vw, 19px) / 1.3 var(--f-display);
   letter-spacing: -0.01em;
   color: var(--ink);
+}
+.cs-sec__body .cs-made {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .cs-sec--split .cs-made {
   grid-template-columns: 1fr;
@@ -688,58 +728,22 @@
 .blk + .blk {
   margin-top: var(--gutter);
 }
-.blk--wide {
-  display: flex;
-  justify-content: center;
+/* rows: full width, halves or thirds, one gutter; pictures in a row share the frame shape */
+.blk--pair,
+.blk--trio {
+  display: grid;
+  gap: var(--gutter);
 }
-.blk--wide .m {
-  width: min(100%, 88svh * var(--r));
-}
-/* pair: widths follow the ratios, so both share one height */
 .blk--pair {
-  display: flex;
-  gap: var(--gutter);
-  align-items: flex-start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-.blk__cell {
-  flex: var(--g) 1 0;
-  min-width: 0;
-}
-/* bento: one large picture beside two stacked; the large one fills the column's height */
-.blk--bento {
-  display: flex;
-  gap: var(--gutter);
-  align-items: stretch;
-}
-.blk--flip {
-  flex-direction: row-reverse;
-}
-.blk__big {
-  flex: var(--g) 1 0;
-  min-width: 0;
-}
-.blk__col {
-  flex: 1 1 0;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--gutter);
+.blk--trio {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 @media (max-width: 767px) {
   .blk--pair,
-  .blk--bento,
-  .blk--flip {
-    flex-direction: column;
-  }
-  .blk__cell,
-  .blk__big,
-  .blk__col {
-    flex: none;
-    width: 100%;
-  }
-  .blk__big .m--fill {
-    height: auto;
-    aspect-ratio: var(--r);
+  .blk--trio {
+    grid-template-columns: 1fr;
   }
 }
 

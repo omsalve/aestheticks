@@ -62,11 +62,9 @@ export function pack(items: Shot[]): { aside?: Shot; blocks: Block[] } {
   let rest = [...items];
   let flip = false;
   const takeBento = () => {
-    // the tallest of the next three goes in the big slot
-    const three = rest.slice(0, 3);
-    const big = three.reduce((a, b) => (ratio(b) < ratio(a) ? b : a));
-    const others = three.filter((s) => s !== big) as [Shot, Shot];
-    blocks.push({ kind: "bento", items: [big, ...others], flip });
+    // three in a row (rendered as equal thirds)
+    const three = rest.slice(0, 3) as [Shot, Shot, Shot];
+    blocks.push({ kind: "bento", items: three, flip });
     flip = !flip;
     rest = rest.slice(3);
   };

@@ -142,7 +142,7 @@ export const PROJECTS: Project[] = [
     project: "Launch campaign, social media strategy, content production, design and hoardings for Atharva Realty",
     oneLiner: "How do you launch a home that doesn't exist yet?",
     services: ["campaigns", "shoots", "social"],
-    industry: "Real estate",
+    industry: "Premium residential and second-home real estate",
     year: "2026",
     format: "case",
     tint: "green",
@@ -320,7 +320,7 @@ export const PROJECTS: Project[] = [
       "Content strategy, art direction, content production, founder-led marketing, rebranding and community management",
     oneLiner: "Who follows a pool company on Instagram? 55,000 people, it turns out.",
     services: ["social", "shoots", "branding"],
-    industry: "Pools & construction",
+    industry: "Swimming pool design, engineering, construction, renovation and maintenance",
     format: "case",
     tint: "sand",
     metric: "6.2M views",
@@ -338,6 +338,7 @@ export const PROJECTS: Project[] = [
       "Content production",
       "Founder-led marketing",
       "Rebranding",
+      "Packaging for pool chemicals",
       "Community management",
     ],
     logo: "atlantis-pool",
@@ -481,7 +482,7 @@ export const PROJECTS: Project[] = [
     project: "Social media strategy, content direction, production and lead-generation creative for Atharva Realty",
     oneLiner: "Everyone was selling square feet. We sold Saturdays.",
     services: ["campaigns", "shoots", "social"],
-    industry: "Real estate",
+    industry: "Premium residential and second-home real estate",
     year: "2023",
     format: "case",
     tint: "green",
@@ -518,10 +519,10 @@ export const PROJECTS: Project[] = [
       },
       {
         label: "The opportunity",
-        title: "Nobody buys a second home for its square footage.",
+        title: "In 2023, real estate marketing in India had one setting: sell hard.",
         body: [
-          "In 2023, real estate marketing in India had one setting: sell hard. Renders, drone sweeps, “luxury living” in gold lettering and a Book Now button. Buyers had learned to scroll straight past.",
-          "We visited the site and saw the gap. People buy a second home for who they get to be on a Saturday morning. If we could make people feel that weekend, the villa would sell itself.",
+          "Renders, drone sweeps, “luxury living” in gold lettering and a Book Now button. Buyers had learned to scroll straight past.",
+          "We visited the site and saw the gap. Nobody buys a second home for its square footage. They buy it for who they get to be on a Saturday morning. If we could make people feel that weekend, the villa would sell itself.",
         ],
         shot: img("/work/august-villas/sofa-reading.jpg", "A woman curled up with a book on a villa sofa in the morning light"),
       },
@@ -638,7 +639,7 @@ export const PROJECTS: Project[] = [
       "Social media, content, community building, a Student Ambassador Programme, events, brand partnerships and founder branding",
     oneLiner: "They hired us to post. We built them a community.",
     services: ["social", "campaigns", "shoots"],
-    industry: "Student living",
+    industry: "Premium student accommodation and managed student living",
     year: "2025–26",
     format: "case",
     tint: "blush",
@@ -691,9 +692,9 @@ export const PROJECTS: Project[] = [
       },
       {
         label: "The challenge",
-        title: "Sell something infrastructure can't: belonging.",
+        title: "Rooms and amenities were already strong.",
         body: [
-          "Rooms and amenities were already strong. What we had to sell was belonging. And once the client said yes to its first-ever event, we had three days to deliver it.",
+          "What we had to sell was something infrastructure can't: belonging. And once the client said yes to its first-ever event, we had three days to deliver it.",
         ],
       },
       {
@@ -812,14 +813,14 @@ export const PROJECTS: Project[] = [
     slug: "neelow",
     client: "Neelow",
     project: "Logo, packaging, labels and brand book",
-    oneLiner: "A fragrance that whispers rather than shouts.",
+    oneLiner: "Natural inspiration, modern luxury.",
     services: ["branding"],
     industry: "Fragrance",
     format: "showcase",
     tint: "sand",
     cover: img("/work/neelow/cover.jpg", "Neelow Smoked Amber bottle beside its orange box with coconut artwork, in warm window light"),
     summary:
-      "A fragrance house built on quiet luxury: a wordmark that flows like scent, three boxes with their own notes artwork and a brand book to keep it all hushed and consistent.",
+      "Logo design, fragrance packaging, product labels and a comprehensive brand book defining Neelow's visual identity, typography, colour palette, brand personality and overall design language.",
     role: ["Logo", "Fragrance packaging", "Product labels", "Brand book", "Fragrance, gift and thank-you cards"],
     logo: "neelow",
     kit: {
@@ -839,30 +840,28 @@ export const PROJECTS: Project[] = [
     },
     beats: [
       {
-        label: "The brand",
-        title: "Natural inspiration, modern luxury.",
+        label: "About",
         body: [
-          "Neelow makes fragrances that reflect individuality and leave a lasting impression. It is built on quiet luxury, timeless elegance and personal expression: a refined fragrance experience that still feels accessible.",
+          "Neelow is a fragrance brand that blends natural inspiration with modern luxury, creating scents that reflect individuality and leave a lasting impression. With a focus on quiet luxury, timeless elegance and personal expression, the brand offers a refined yet accessible fragrance experience.",
         ],
       },
       {
-        label: "The brief",
+        label: "Scope of work",
         body: [
-          "Logo design, fragrance packaging, product labels, and a brand book defining Neelow's visual identity, typography, colour palette, personality and design language.",
+          "Logo design, fragrance packaging, product labels and a comprehensive brand book defining Neelow's visual identity, typography, colour palette, brand personality and overall design language.",
         ],
       },
       {
-        label: "The idea",
-        title: "Let the name unfold slowly, like a scent.",
+        label: "The wordmark",
+        title: "Like fragrance itself, the wordmark reveals its character gradually.",
         body: [
-          "Like fragrance itself, the wordmark reveals its character gradually. The flowing connection between the letterforms captures the movement of scent: soft, continuous and enduring. It is elegant in its simplicity, a luxury that whispers rather than shouts.",
-          "Each of the three scents, Marine Voltage, Smoked Amber and Velvet Whisper, got its own box built from its notes: citrus and shells, coconut and amber, lavender and magnolia.",
+          "The flowing connection between the letterforms captures the movement of scent: soft, continuous and enduring. It is elegant in its simplicity, a luxury that whispers rather than shouts.",
         ],
       },
       {
         label: "What we made",
         body: [],
-        list: ["Wordmark", "Colour palette and typography", "Packaging for three scents", "Product labels", "Fragrance note cards", "Gift card and envelope", "Thank-you card", "Brand book"],
+        list: ["Logo", "Fragrance packaging", "Product labels", "Fragrance note cards", "Gift card and envelope", "Thank-you card", "Brand book"],
       },
     ],
     gallery: [],
@@ -880,7 +879,6 @@ export const PROJECTS: Project[] = [
       },
       {
         title: "The brand book",
-        body: "Cream, espresso and amber, with Baskervville doing the talking.",
         items: [
           g("/work/neelow/book-cover.jpg", "Neelow brand guidelines cover: the wordmark over a warm, blurred bottle"),
           g("/work/neelow/book-wordmark.jpg", "Brand overview page explaining the flowing wordmark"),
@@ -965,7 +963,7 @@ export const PROJECTS: Project[] = [
     slug: "vakratunda",
     client: "Vakratunda Group",
     project: "Rebrand: logo, identity, company profile and website",
-    oneLiner: "Fifty years of trust, redrawn as one mark.",
+    oneLiner: "More than a mark. A fusion of form and function.",
     services: ["branding"],
     industry: "Real estate",
     year: "2026",
@@ -973,7 +971,7 @@ export const PROJECTS: Project[] = [
     tint: "sand",
     cover: img("/work/vakratunda/skyline.jpg", "The new Vakratunda emblem in white over the Mumbai skyline at night"),
     summary:
-      "A complete brand transformation for a Mumbai developer founded in 1973: a new emblem drawn from Lord Ganesha and the letter V, carried from letterheads to hard hats.",
+      "We led a complete brand transformation for Vakratunda Group, modernising its identity while preserving the trust and legacy it has built over five decades.",
     role: ["Logo redesign", "Visual identity", "Company profile", "Business cards", "Letterheads", "Site & social collateral", "Website"],
     logo: "vakratunda",
     before: g("/work/vakratunda/old-logo.jpg", "The previous Vakratunda logo: a multicoloured building icon with the tagline 'Dedicated To Build Value'"),
@@ -995,40 +993,46 @@ export const PROJECTS: Project[] = [
     },
     beats: [
       {
-        label: "The group",
-        title: "Five decades of addresses across Mumbai.",
+        label: "About",
         body: [
-          "Established in 1973, Vakratunda Group is an MCHI-CREDAI member with residential, commercial and redevelopment projects across Mumbai City, the Western Suburbs and Thane. Built on integrity and timely delivery, it turns spaces into modern experiences and addresses into aspirations.",
+          "Established in 1973, Vakratunda Group is an MCHI-CREDAI member with over five decades of expertise in residential, commercial and redevelopment projects across Mumbai City, the Western Suburbs and Thane. Built on integrity and timely delivery, the group transforms spaces into modern experiences and addresses into aspirations.",
         ],
       },
       {
-        label: "The brief",
-        title: "Modernise it. Keep every bit of the trust.",
+        label: "Our scope of work",
+        title: "A complete brand transformation.",
         body: [
-          "We led a complete brand transformation: a redesigned logo and a cohesive identity across the touchpoints a developer lives on, from business cards, letterheads and the company profile to site boards, vehicles and the website.",
+          "We led a complete brand transformation for Vakratunda Group, modernising its identity while preserving the trust and legacy it has built over five decades. The rebranding included a redesigned logo and the creation of a cohesive visual identity across essential brand touchpoints, including business cards, letterheads and the company profile.",
         ],
       },
       {
-        label: "The idea",
-        title: "Ganesha, abstracted. A V, hidden in plain sight.",
+        label: "Meaning of the new logo",
+        title: "A modern symbol crafted from meaning and geometry.",
         body: [
-          "Vakratunda is a name for Lord Ganesha. The emblem abstracts the iconic elements of Ganesha's face into a minimal, stylised form, a quiet homage to the brand's roots rather than a literal one.",
-          "The letter V is built into that form. Turned in a spiral, it locks into one standalone symbol, versatile enough for digital, print and architectural spaces. It is more than a mark: form and function, and a bolder, forward-looking presence for the group.",
+          "Inspired by the name Vakratunda, which refers to Lord Ganesha, the logo takes a contemporary approach by abstracting the iconic elements of Ganesha's face into a minimal, stylised emblem. This creates a strong visual identity while subtly paying homage to the brand's roots.",
+          "The design cleverly incorporates the letter 'V', seamlessly integrated into the form. When placed in a spiral-like motion, the logo transforms into a distinctive, standalone symbol that is versatile enough to represent the brand across digital, print and architectural spaces.",
+          "It is more than a mark. It is a fusion of form and function, embodying Vakratunda's bold and forward-thinking presence in the real estate industry.",
         ],
       },
       {
         label: "What we made",
         body: [],
         list: [
-          "Logo",
-          "Colour palette and typography",
+          "New logo",
+          "Brand colour palette",
+          "Typography",
           "Company profile",
-          "Business cards, letterheads and envelopes",
+          "Business cards",
+          "Letterheads",
+          "Envelopes",
           "Identity cards",
-          "T-shirts, caps and tote bags",
-          "Safety vests and helmets",
-          "Truck branding",
-          "Billboards and site signage",
+          "T-shirts and caps",
+          "Protection vests and helmets",
+          "Tote bags",
+          "Branding on the truck",
+          "Billboards and road ads",
+          "Caution signs",
+          "Instagram story templates",
           "Social media and website creatives",
           "Website",
         ],
@@ -1037,8 +1041,7 @@ export const PROJECTS: Project[] = [
     gallery: [],
     chapters: [
       {
-        title: "The emblem",
-        body: "The letter V, Ganesha's form, a spiral, one emblem.",
+        title: "The new logo",
         items: [
           g("/work/vakratunda/meaning.jpg", "Logo construction: the letter V, the Ganesha-inspired form, the spiral and the final emblem"),
           g("/work/vakratunda/construction.jpg", "The emblem in white line on navy over its construction grid"),
@@ -1050,7 +1053,6 @@ export const PROJECTS: Project[] = [
       },
       {
         title: "On site",
-        body: "A developer's brand spends most of its life outdoors.",
         items: [
           g("/work/vakratunda/billboard.jpg", "A Vakratunda billboard against a sunset sky"),
           g("/work/vakratunda/site-sign.jpg", "A 'Site under development' sign beside construction barriers"),
@@ -1082,14 +1084,14 @@ export const PROJECTS: Project[] = [
     slug: "pioneer-realty",
     client: "Pioneer Realty",
     project: "Brand identity, logo and brand book",
-    oneLiner: "Nature homes, with a century behind them.",
+    oneLiner: "Contemporary nature homes, backed by over a century of legacy.",
     services: ["branding"],
     industry: "Real estate",
     format: "showcase",
     tint: "blush",
     cover: img("/work/pioneer-realty/cover.jpg", "Pioneer Realty brand book cover: the gold monogram and wordmark on deep nightshade purple"),
     summary:
-      "An identity for a villa developer making contemporary nature homes: a gold monogram, a nightshade palette, a brand pattern and a coffee table book to carry them.",
+      "Brand identity and logo design, along with a comprehensive brand book defining the brand's vision, positioning, visual language and identity.",
     role: ["Primary and secondary logo", "Brand pattern", "Colour and typography", "Brand book", "Corporate deck template", "Coffee table book"],
     logo: "pioneer-realty",
     kit: {
@@ -1111,30 +1113,21 @@ export const PROJECTS: Project[] = [
     },
     beats: [
       {
-        label: "The brand",
-        title: "A century of legacy, applied to second homes.",
+        label: "About",
         body: [
-          "Pioneer Realty develops villas that specialise in contemporary nature homes. Backed by more than a hundred years of family legacy, it brings together modern architecture, scenic locations, sustainable living and hospitality to create premium second-home experiences.",
+          "Pioneer Realty is a real estate and villa development brand that specialises in contemporary nature homes. Backed by over a century of legacy, the brand combines modern architecture, scenic locations, sustainable living and hospitality to create premium second-home experiences.",
         ],
       },
       {
-        label: "The brief",
+        label: "Scope of work",
         body: [
-          "Brand identity and logo design, with a brand book that defines the brand's vision, positioning, visual language and identity.",
+          "Brand identity and logo design, along with a comprehensive brand book defining the brand's vision, positioning, visual language and identity.",
         ],
       },
       {
-        label: "The idea",
-        title: "Quiet gold on deep nightshade.",
-        body: [
-          "A monogram of interlocking forms turning around a single point, set in gold against a deep nightshade purple, with lilac and ivory to soften it. Repeated, the monogram becomes the brand pattern: lattice-like on ebony, tonal on nightshade.",
-          "The coffee table book puts it all to work, from the founder's story in Amba Ghat to the villas themselves.",
-        ],
-      },
-      {
-        label: "What we made",
+        label: "Our work for Pioneer Realty",
         body: [],
-        list: ["Primary logo", "Secondary logo", "Brand pattern", "Brand colours", "Typography", "Corporate deck and company profile template", "Coffee table book"],
+        list: ["Primary logo", "Secondary logo", "Brand pattern", "Brand colours and typography", "Corporate deck and company profile template", "Coffee table book"],
       },
     ],
     gallery: [],
@@ -1153,7 +1146,6 @@ export const PROJECTS: Project[] = [
       },
       {
         title: "The coffee table book",
-        body: "Square, pattern-lined and told in the brand's own voice.",
         items: [
           g("/work/pioneer-realty/booklet-pattern.jpg", "Endpaper printed with the gold brand pattern on cream"),
           g("/work/pioneer-realty/booklet-journey.jpg", "'The Journey' spread: the founder's story beside a villa bedroom"),
@@ -1215,7 +1207,7 @@ export const PROJECTS: Project[] = [
     cover: img("/work/mostly-run-club/cover.jpg", "Round Mostly Run Club coaster: red script logo on pale blue"),
     thumb: g("/work/mostly-run-club/menu.jpg", "Post-run menu cover: 'Mostly' on an arched red card"),
     summary:
-      "A Gen Z running community that's as much about the coffee after as the kilometres before, with an identity that's bold, bright and a little unruly.",
+      "The branding was designed to be bold, bright, energetic and unconventional, reflecting the spirit of a new-generation running community.",
     role: ["Logo", "Brand identity", "Branding stationery", "Coasters and menus", "Social media creatives"],
     logo: "mostly-run-club",
     kit: {
@@ -1230,21 +1222,16 @@ export const PROJECTS: Project[] = [
     },
     beats: [
       {
-        label: "The club",
-        title: "Movement, energy and self-expression.",
+        label: "About",
         body: [
-          "Mostly Run Club is a running community with a fresh, Gen Z personality. It brings a fun, vibrant and inclusive approach to running, and it wanted to look like it: loud, bright and never too serious.",
+          "Mostly Run Club is a running community built around movement, energy and self-expression. With a fresh, Gen Z-inspired personality, the brand brings a fun, vibrant and inclusive approach to running through bold visuals and an active identity.",
         ],
       },
       {
-        label: "The brief",
-        body: ["Logo design, branding stationery, social media creatives and a complete brand identity for a new-generation running community."],
-      },
-      {
-        label: "The idea",
-        title: "Mostly running. Partly hydrating.",
+        label: "Scope of work",
+        title: "Logo design, branding stationery, social media creatives and complete brand identity development.",
         body: [
-          "A fast, hand-written 'Mostly' over a chunky RUN CLUB, with the tagline crossed out and corrected on the fly: stop running, start hydrating. Track red and a cool-down blue keep it energetic, on a coaster or a phone screen.",
+          "The branding was designed to be bold, bright, energetic and unconventional, reflecting the spirit of a new-generation running community.",
         ],
       },
     ],
@@ -1261,7 +1248,7 @@ export const PROJECTS: Project[] = [
     slug: "tasmmay",
     client: "Tasmmay",
     project: "Logo, mascot and branding stationery",
-    oneLiner: "A turtle called Tara, for children who grow at their own pace.",
+    oneLiner: "A nurturing place where every child can grow at their own pace.",
     services: ["branding"],
     industry: "Education & care",
     format: "showcase",
@@ -1269,7 +1256,7 @@ export const PROJECTS: Project[] = [
     cover: img("/work/tasmmay/cover.jpg", "Tasmmay flyer: turtle wordmark, services list and children playing with blocks"),
     thumb: g("/work/tasmmay/invite.jpg", "Tasmmay inauguration invitation with the turtle mascot"),
     summary:
-      "A warm, playful identity for a child development and therapy centre: a turtle wordmark, a mascot with her own story, and print that parents actually read.",
+      "The visual identity was designed to reflect Tasmmay's warm, playful and nurturing approach, creating a friendly and approachable brand that resonates with children and parents alike.",
     role: ["Logo", "Mascot and mascot story", "Brand story, colours and type", "Business cards", "Brochure", "Launch invite", "Outdoor boards and signage"],
     logo: "tasmmay",
     kit: {
@@ -1286,29 +1273,22 @@ export const PROJECTS: Project[] = [
     },
     beats: [
       {
-        label: "The centre",
-        title: "Early intervention, with parents in the room.",
+        label: "About",
         body: [
-          "Tasmmay supports children through early intervention, developmental assessments and personalised care: speech and language therapy, occupational therapy, behavioural support and parent guidance. Every child grows at their own pace, and parents get counselling, training and family support along the way.",
+          "Tasmmay is a child development and therapy centre dedicated to supporting children through early intervention, developmental assessments and personalised care. Offering services such as speech and language therapy, occupational therapy, behavioural support and parent guidance, the brand focuses on creating a nurturing environment where every child can grow at their own pace. Tasmmay also empowers parents through counselling, training and family support, making child development a collaborative journey.",
         ],
       },
       {
-        label: "The brief",
+        label: "Scope of work",
+        title: "Logo design, mascot development and branding stationery.",
         body: [
-          "Logo design, mascot development and branding stationery, with an identity that feels warm, playful and nurturing: friendly enough for children, reassuring enough for parents.",
+          "The visual identity was designed to reflect Tasmmay's warm, playful and nurturing approach, creating a friendly and approachable brand that resonates with children and parents alike.",
         ],
       },
       {
-        label: "The idea",
-        title: "Slow and steady is the point.",
-        body: [
-          "A turtle swims through the middle of the wordmark, bubbles rising off the end. She became Tara, the mascot with her own story, who turns up on the invite, the brochure and the boards outside, so a child recognises the place before they walk in.",
-        ],
-      },
-      {
-        label: "What we made",
+        label: "Our work for Tasmmay",
         body: [],
-        list: ["Logo", "Brand story, colours and typography", "Mascot and mascot story (Tara)", "Business cards", "Brochure", "Launch invite", "Outdoor branding boards", "School signage"],
+        list: ["Logo", "Brand story, brand colours and typography", "Mascot and mascot story (Tara)", "Business cards", "Brochure", "Launch invite", "Outdoor branding boards", "School signage"],
       },
     ],
     gallery: [
@@ -1325,14 +1305,14 @@ export const PROJECTS: Project[] = [
     slug: "wowel-tours",
     client: "Wowel Tours",
     project: "Logo redesign and brand stationery",
-    oneLiner: "A W that takes off.",
+    oneLiner: "The excitement of travel and exploration.",
     services: ["branding"],
     industry: "Travel",
     format: "showcase",
     tint: "lime",
     cover: img("/work/wowel-tours/cover.jpg", "The Wowel Tours logo in orange on pale sky blue, a flight path drawn off the W"),
     summary:
-      "A refreshed identity for a travel company that plans trips people remember: a hand-drawn W with a flight path, and stationery that keeps every touchpoint on the same itinerary.",
+      "A logo redesign to create a refreshed and distinctive brand identity, and brand stationery to maintain consistency across the brand's communication and official materials.",
     role: ["Logo redesign", "Brand stationery", "Business cards"],
     logo: "wowel-tours",
     kit: {
@@ -1348,22 +1328,23 @@ export const PROJECTS: Project[] = [
     },
     beats: [
       {
-        label: "The company",
+        label: "About",
         body: [
-          "Wowel Tours creates memorable travel experiences, helping people explore destinations through thoughtfully planned trips. The aim: travel that's more accessible, more enjoyable and hassle-free.",
+          "Wowel Tours is a travel company focused on creating memorable travel experiences and helping people explore destinations through thoughtfully planned trips. The brand aims to make travel more accessible, enjoyable and hassle-free for its customers.",
         ],
       },
       {
-        label: "The brief",
+        label: "Scope of work",
         body: [
-          "Redesign the logo into a refreshed, distinctive identity, and design the stationery so the brand stays consistent across its communication and official materials.",
+          "Logo redesign to create a refreshed and distinctive brand identity.",
+          "Brand stationery design to maintain consistency across the brand's communication and official materials.",
         ],
       },
       {
-        label: "The idea",
-        title: "The excitement of the trip, in one stroke.",
+        label: "Meaning of the logo",
+        title: "A fresh, modern and recognisable identity.",
         body: [
-          "A loose, brush-written W whose last stroke lifts off into a flight path and an arrow, paired with a sturdy WOWEL TOURS. Orange on sky blue or lime on deep teal, so it stays recognisable on a card, a bag tag or a screen.",
+          "The redesigned logo aims to give Wowel Tours a fresh, modern and recognisable identity that reflects the excitement of travel and exploration. The updated branding and stationery create a cohesive visual language, ensuring consistency across the brand's touchpoints.",
         ],
       },
     ],
@@ -1400,16 +1381,6 @@ export const PROJECTS: Project[] = [
         { name: "Acumin", role: "Text" },
       ],
     },
-    beats: [
-      {
-        label: "The work",
-        title: "A bowl hidden in the name.",
-        body: [
-          "The 'u' in Rishumi became a bowl, with a small spiral of salmon sitting in it. It works as the full wordmark, as an icon on its own and reversed out of matcha green, and it fits on a chopstick sleeve as easily as a bottle label.",
-        ],
-        list: ["Logo redesign", "Icon mark", "Colours and typography", "Brand guideline", "Packaging mockups"],
-      },
-    ],
     gallery: [
       g("/work/rishumi/guide-cover.jpg", "Rishumi brand guideline cover in olive green on cream"),
       g("/work/rishumi/guide-logo.jpg", "Logo page: the bowl-shaped u and the spiral mark annotated"),
