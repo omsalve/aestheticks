@@ -77,6 +77,88 @@
   background: var(--ink);
 }
 
+/* D: bold words taking turns with the pink script (script stays above 40px, §8) */
+.mband--script {
+  font: 700 clamp(30px, 3.6vw, 56px) / 1 var(--f-display);
+  letter-spacing: -0.025em;
+}
+.mband--script .mband__row {
+  overflow: visible; /* .mband clips sideways; the script's swashes need room above and below */
+  padding-block: 0.25em;
+}
+.mband--script .mband__set {
+  align-items: baseline;
+}
+.mband--script .mband__item {
+  gap: 0;
+  padding-right: 0.55em;
+}
+.mband__word--script {
+  font: 400 1.45em / 1 var(--f-script);
+  letter-spacing: 0;
+  color: var(--accent);
+  padding-inline: 0.04em 0.1em;
+}
+
+/* E: pale words lit in the middle (or under the pointer) */
+@property --spot {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+.mband--spot {
+  --spot: 50%;
+  font: 700 clamp(44px, 6vw, 100px) / 1.05 var(--f-display);
+  letter-spacing: -0.035em;
+  color: rgb(17 87 74 / 0.13);
+  transition: --spot 900ms var(--ease-out);
+}
+.mband--spot .mband__row {
+  position: relative;
+}
+.mband--spot .mband__mark {
+  width: 0.34em;
+  height: 0.38em;
+  background: currentColor;
+}
+.mband__lit {
+  position: absolute;
+  inset: 0;
+  color: var(--ink);
+  pointer-events: none;
+  --soft: clamp(90px, 16vw, 300px);
+  --core: clamp(30px, 6vw, 110px);
+  mask-image: linear-gradient(
+    90deg,
+    transparent calc(var(--spot) - var(--core) - var(--soft)),
+    #000 calc(var(--spot) - var(--core)),
+    #000 calc(var(--spot) + var(--core)),
+    transparent calc(var(--spot) + var(--core) + var(--soft))
+  );
+}
+.mband__lit .mband__mark {
+  background: var(--accent);
+}
+
+/* F: one line on a gentle wave (the SVG is drawn at this size, see Wave in MinimalBand.tsx) */
+.mband--wave {
+  font: 700 clamp(26px, 3.2vw, 50px) / 1 var(--f-display);
+  letter-spacing: -0.02em;
+}
+.mband__wave svg {
+  display: block;
+  width: 100%;
+  height: 2.8em;
+  overflow: visible;
+}
+.mband__wave text {
+  fill: var(--ink);
+  white-space: pre;
+}
+.mband__wave .mband__dot {
+  fill: var(--accent);
+}
+
 /* pause control sits just under the band, at the right */
 .mband__toggle {
   position: absolute;

@@ -37,23 +37,26 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
 const LEAD =
   /^(Why it mattered|Why it worked|What it did|What they thought they needed|What they actually needed|Content pillars|Always on):\s*/;
 
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+
 function Para({ text, className }: { text: string; className: string }) {
   const m = text.match(LEAD);
   if (!m) return <p className={className}>{text}</p>;
   return (
-    <p className={className}>
-      <strong className="lead-in">{m[1]}:</strong> {text.slice(m[0].length)}
+    <p className={`${className} cs-p--note`}>
+      <strong className="lead-in">{m[1]}</strong> {cap(text.slice(m[0].length))}
     </p>
   );
 }
 
 /** Words that come into focus one after another (after React Bits' "Blur Text"). */
-function Words({ text }: { text: string }) {
+function Words({ text, mark = false }: { text: string; mark?: boolean }) {
+  const words = text.split(" ");
   return (
     <>
-      {text.split(" ").map((w, i) => (
+      {words.map((w, i) => (
         <Fragment key={i}>
-          <span className="w" style={{ "--i": i } as React.CSSProperties}>
+          <span className={mark && i === words.length - 1 ? "w w--mark" : "w"} style={{ "--i": i } as React.CSSProperties}>
             {w}
           </span>{" "}
         </Fragment>
@@ -118,18 +121,25 @@ function List({ items }: { items: string[] }) {
   );
 }
 
+/** "The work · 02" → a large outlined 02 beside "The work" in script. */
+function Kicker({ text }: { text: string }) {
+  const m = text.match(/^(.*?)\s*·\s*(\d+)$/);
+  return (
+    <p className="cs-kicker" data-reveal="soft">
+      {m && <span className="cs-kicker__n">{m[2]}</span>}
+      <span className="cs-kicker__t">{m ? m[1] : text}</span>
+    </p>
+  );
+}
+
 function SectionView({ s, tilt }: { s: Section; tilt: boolean }) {
   const hasText = !!(s.title || s.body.length || s.list?.length);
   const text = hasText && (
     <div className="cs-sec__text">
-      {s.kicker && (
-        <p className="cs-kicker" data-reveal="soft">
-          {s.kicker}
-        </p>
-      )}
+      {s.kicker && <Kicker text={s.kicker} />}
       {s.title && (
         <h2 className="cs-h2" data-reveal="words">
-          <Words text={s.title} />
+          <Words text={s.title} mark />
         </h2>
       )}
       {s.body.map((para, j) => (
@@ -324,7 +334,7 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
       <section className={`cs-idea wrap${lead && !leadWide ? " cs-sec--split" : ""}`} aria-label="The idea">
         <div className="cs-sec__side">
           <p className="cs-idea__line" data-reveal="words">
-            <Words text={p.oneLiner} />
+            <Words text={p.oneLiner} mark />
           </p>
           {description[0] !== p.summary && (
             <p className="cs-p cs-idea__summary" data-reveal="soft">
@@ -386,7 +396,10 @@ async function CaseBody({ params }: { params: PageProps<"/work/[slug]">["params"
 
       {p.closing && (
         <p className="wrap cs-closing" data-reveal="words">
-          <Words text={p.closing} />
+          <span className="cs-closing__q" aria-hidden="true">
+            “
+          </span>
+          <Words text={p.closing} mark />
         </p>
       )}
 

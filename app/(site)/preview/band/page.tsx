@@ -24,7 +24,22 @@ const OPTIONS = [
   {
     variant: "strip",
     name: "Thin strip",
-    note: "A slim lime ticker in small capitals. The lightest of the three.",
+    note: "A slim lime ticker in small capitals. The lightest of the set.",
+  },
+  {
+    variant: "script",
+    name: "Two voices",
+    note: "Bold words take turns with the pink script from the brand type. Warmer, and the closest to the brand.",
+  },
+  {
+    variant: "spot",
+    name: "Spotlight",
+    note: "Large, pale words that come into full colour as they pass the middle. On a computer, the light follows the pointer.",
+  },
+  {
+    variant: "wave",
+    name: "Wave",
+    note: "One line riding a gentle curve across the page, with small pink dots between the words.",
   },
 ] as const;
 
@@ -34,7 +49,7 @@ export default function BandPreview() {
       <section className="wrap band-prev__head">
         <h1 className="d2">The service band, quieter.</h1>
         <p className="lede muted">
-          Three minimal takes on the moving band under the home page hero. Each one drifts on its own, speeds up as you
+          Six minimal takes on the moving band under the home page hero. Each one drifts on its own, speeds up as you
           scroll and turns round when you scroll back up.
         </p>
       </section>
