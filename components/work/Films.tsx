@@ -212,8 +212,8 @@ export function FilmDock({ films, client }: { films: Video[]; client: string }) 
   // dock visibility: after the hero, before "Next up", and never over a film already on screen
   useEffect(() => {
     if (sessionStorage.getItem("film-dock-closed") === "1") return; // closed earlier this visit: never shows
-    const hero = document.querySelector(".case-hero");
-    const end = document.querySelector(".next-up");
+    const hero = document.querySelector(".cs-hero");
+    const end = document.querySelector(".cs-next");
     let past = false;
     let atEnd = false;
     const onScreen = new Set<Element>();
@@ -225,7 +225,7 @@ export function FilmDock({ films, client }: { films: Video[]; client: string }) 
     const key = `film-dock:${location.pathname}`;
     let seen: string[] = JSON.parse(sessionStorage.getItem(key) ?? "[]");
     const near = (src: string) => {
-      const el = document.querySelector(`.case-beats video[src="${src}"], .reel video[src="${src}"]`);
+      const el = document.querySelector(`.cs video.m__media[src="${src}"], .cs .carousel video[src="${src}"], .reel video[src="${src}"]`);
       if (!el) return false;
       const r = el.getBoundingClientRect();
       return r.bottom > -300 && r.top < window.innerHeight + 300;
@@ -271,7 +271,7 @@ export function FilmDock({ films, client }: { films: Video[]; client: string }) 
     );
     if (hero) heroIO.observe(hero);
     if (end) endIO.observe(end);
-    document.querySelectorAll(".case-beats video[data-inview-video], .rail").forEach((el) => filmIO.observe(el));
+    document.querySelectorAll(".cs video[data-inview-video], .cs .carousel video, .rail").forEach((el) => filmIO.observe(el));
     return () => {
       heroIO.disconnect();
       endIO.disconnect();

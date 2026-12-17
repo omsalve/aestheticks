@@ -12,6 +12,9 @@ import "../styles/home.css";
 import "../styles/work.css";
 import "../styles/funnel.css";
 import "../styles/connect.css";
+import "../styles/services.css";
+import "../styles/case.css";
+import "../styles/preview.css";
 
 /* Brand fonts: Nexa → Montserrat, Europa → Mulish, Bethany Elingston → Pinyon Script.
    Swap to next/font/local once the licensed files are supplied. */
@@ -27,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: { siteName: SITE.name, type: "website", images: ["/work/coco-marina/cover.jpg"] },
 };
 
-export const viewport: Viewport = { themeColor: "#EADFC4" };
+export const viewport: Viewport = { themeColor: "#FFFFFF" };
 
 /* Hidden-until-revealed states only apply once JS has run (html.js). A 2s safety net forces
    everything visible if the observer never fires. */

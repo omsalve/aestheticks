@@ -363,6 +363,9 @@
 .services__aside .body {
   margin-top: 28px;
 }
+.services__more {
+  margin-top: 32px;
+}
 .services__list {
   grid-column: 7 / -1;
   counter-reset: svc;
@@ -553,7 +556,7 @@
 .lattice__sector {
   transition: transform 600ms var(--ease-bounce), color 200ms linear;
 }
-/* logos sit centred in the cell, in ink; pink on hover (never the brand's own colours here) */
+/* logos sit centred in the cell, in ink; on hover each one turns to its own brand colours */
 .lattice__logo {
   flex: 1;
   display: grid;
@@ -567,7 +570,17 @@
   max-height: clamp(48px, 5.6vw, 92px);
   width: min(var(--w), 92%);
 }
-a.lattice__link:hover .lattice__logo {
+a.lattice__link:hover .logo-mark__ink,
+a.lattice__link:focus-visible .logo-mark__ink {
+  opacity: 0;
+}
+a.lattice__link:hover .logo-mark__color,
+a.lattice__link:focus-visible .logo-mark__color {
+  opacity: 1;
+  scale: 1;
+}
+/* logos still in type (no file yet) keep the ink → pink hover */
+a.lattice__link:hover .logo-mark--type {
   color: var(--accent-text);
 }
 /* the "your brand" tile fills whatever is left of the last row */
@@ -588,6 +601,16 @@ a.lattice__link:hover .lattice__logo {
 }
 a.lattice__link:hover {
   background: var(--paper);
+}
+@media (hover: none) {
+  /* touch: no hover, so the logos show their own colours from the start */
+  .lattice .logo-mark__ink {
+    opacity: 0;
+  }
+  .lattice .logo-mark__color {
+    opacity: 1;
+    scale: 1;
+  }
 }
 a.lattice__link:hover .lattice__sector {
   color: var(--accent-text);
@@ -705,126 +728,176 @@ a.lattice__link:hover .lattice__sector {
   }
 }
 
-/* ── Closing CTA ── */
+/* ── Closing CTA: heading + flowing link rows (components/FlowLinks.tsx) ── */
+.closing__top {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: 24px;
+  align-items: end;
+  margin-bottom: var(--head-gap);
+}
+.closing__title {
+  grid-column: 1 / span 8;
+}
 .closing__title .script {
   font-size: 1.2em;
 }
 .closing__sub {
-  margin-top: 28px;
-  max-width: 40ch;
+  grid-column: 9 / -1;
+  max-width: 34ch;
 }
-.closing__cards {
-  margin-top: var(--head-gap);
+@media (max-width: 1023px) {
+  .closing__title,
+  .closing__sub {
+    grid-column: 1 / -1;
+  }
+}
+.flow {
+  border-top: 1px solid var(--rule);
+}
+.flow__row {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--rule);
+}
+.flow__link {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--gutter);
-}
-.cta-card {
-  min-height: clamp(380px, 35vw, 500px);
-  display: flex;
-  flex-direction: column;
-  padding: clamp(28px, 3.2vw, 48px);
-  border-radius: 20px;
-  /* individual properties, so the hover doesn't fight the reveal's transform */
-  transition:
-    translate 700ms var(--ease-spring),
-    rotate 700ms var(--ease-spring);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .cta-card--green:hover {
-    translate: 0 -8px;
-    rotate: -1.2deg;
-  }
-  .cta-card--paper:hover {
-    translate: 0 -8px;
-    rotate: 1.2deg;
-  }
-}
-.cta-card--green {
-  background: url("/grain.png") repeat, var(--ink);
-  background-size: 256px 256px, auto;
-  color: var(--on-ink);
-}
-.cta-card--green .cta-card__eyebrow {
-  color: var(--highlight);
-}
-.cta-card--paper {
-  background: var(--paper);
-  box-shadow: inset 0 0 0 1px var(--rule);
-}
-.cta-card__eyebrow {
-  margin-bottom: 0;
-}
-.cta-card__head {
-  margin-top: 24px;
-  color: inherit;
-  max-width: 18ch;
-}
-.cta-card__foot {
-  margin-top: auto;
-  padding-top: 32px;
-  display: flex;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr) auto;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 24px;
+  column-gap: clamp(20px, 3vw, 48px);
+  padding-block: clamp(26px, 3.4vw, 48px);
 }
-.cta-card__email {
+.flow__label {
+  font: 800 clamp(30px, 4.6vw, 72px) / 1 var(--f-display);
+  letter-spacing: -0.035em;
   overflow-wrap: anywhere;
 }
-.morph {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  height: 64px;
-  width: 64px;
-  border-radius: 999px;
+.flow__note {
+  justify-self: end;
+  max-width: 34ch;
+  color: var(--ink-muted);
+  font-size: 15px;
+  line-height: 1.5;
+  text-align: right;
+}
+.flow__arrow {
+  display: grid;
+  place-items: center;
+  width: clamp(48px, 4.4vw, 64px);
+  aspect-ratio: 1;
+  border-radius: 50%;
   box-shadow: inset 0 0 0 1px currentColor;
-  overflow: hidden;
+  font: 400 22px/1 var(--f-mono);
   transition:
-    width 650ms var(--ease-spring),
+    rotate 600ms var(--ease-out),
     background-color 300ms var(--ease-out),
     color 300ms var(--ease-out);
 }
-.morph__arrow {
+/* the band: parked above or below the row, slides in from the edge the pointer came through */
+.flow__band {
   position: absolute;
-  right: 0;
-  width: 64px;
-  text-align: center;
-  font: 400 22px/1 var(--f-mono);
-}
-.morph__label {
-  padding-left: 28px;
-  white-space: nowrap;
-  font: 700 12px/1 var(--f-display);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  opacity: 0;
-  transition: opacity 200ms linear;
-}
-.cta-card:hover .morph,
-.cta-card:focus-visible .morph {
-  width: 220px;
-}
-.cta-card:hover .morph__label,
-.cta-card:focus-visible .morph__label {
-  opacity: 1;
-  transition-delay: 150ms;
-}
-.cta-card--green:hover .morph,
-.cta-card--green:focus-visible .morph {
+  inset: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
   background: var(--highlight);
   color: var(--ink);
+  pointer-events: none;
+  translate: 0 101%;
+  transition: translate 650ms var(--ease-out);
+}
+.flow__row[data-from="top"] .flow__band {
+  translate: 0 -101%;
+}
+.flow__row[data-on="1"] .flow__band,
+.flow__row:has(.flow__link:focus-visible) .flow__band {
+  translate: 0 0;
+}
+.flow__row[data-on="0"] .flow__band {
+  transition-duration: 450ms;
+}
+.flow__track {
+  display: flex;
+  flex: none;
+  animation: marquee 22s linear infinite;
+  animation-play-state: paused;
+}
+.flow__row[data-on="1"] .flow__track,
+.flow__row:has(.flow__link:focus-visible) .flow__track {
+  animation-play-state: running;
+}
+.flow__set {
+  display: flex;
+  flex: none;
+}
+.flow__word {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding-right: 0.5em;
+  white-space: nowrap;
+  font: 800 clamp(30px, 4.6vw, 72px) / 1 var(--f-display);
+  letter-spacing: -0.035em;
+}
+.flow__mark {
+  width: 0.6em;
+  height: 0.68em;
+  background: var(--accent);
+  mask: url("/brand/mark.png") center / contain no-repeat;
+  -webkit-mask: url("/brand/mark.png") center / contain no-repeat;
+}
+/* while the band covers the row, the row's own text steps back and the arrow sits on top */
+.flow__label,
+.flow__note {
+  transition: opacity 300ms var(--ease-out);
+}
+.flow__row[data-on="1"] .flow__label,
+.flow__row[data-on="1"] .flow__note {
+  opacity: 0;
+}
+.flow__row[data-on="1"] .flow__arrow {
+  rotate: -45deg;
+  background: var(--ink);
+  color: var(--highlight);
   box-shadow: none;
 }
-.cta-card--paper:hover .morph,
-.cta-card--paper:focus-visible .morph {
-  background: var(--ink);
-  color: var(--on-ink);
-  box-shadow: none;
+/* stacking inside the row: band (1) under the label, note and arrow (2) */
+.flow__band {
+  z-index: 1;
+}
+.flow__label,
+.flow__note,
+.flow__arrow {
+  position: relative;
+  z-index: 2;
 }
 @media (max-width: 767px) {
-  .closing__cards {
-    grid-template-columns: 1fr;
+  .flow__link {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 8px;
+  }
+  .flow__note {
+    grid-column: 1;
+    grid-row: 2;
+    justify-self: start;
+    text-align: left;
+  }
+  .flow__arrow {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+@media (hover: none) {
+  .flow__band {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow__band,
+  .flow__track {
+    transition: none;
+    animation: none;
   }
 }
 

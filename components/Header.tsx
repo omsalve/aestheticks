@@ -8,7 +8,7 @@ import { Clock } from "./Clock";
 import { SITE } from "@/lib/site";
 import { lockScroll } from "@/lib/lenis";
 
-const SECTION_FOR: Record<string, string> = { "/#services": "services", "/#approach": "approach", "/#intro": "intro" };
+const SECTION_FOR: Record<string, string> = { "/services": "services", "/#approach": "approach", "/#intro": "intro" };
 
 /* Header: badge lockup at A1, a floating nav pill at A2 and the CTA at the right edge.
    - a lime "blob" springs to whichever link is hovered/focused, and rests on the active one
@@ -79,7 +79,9 @@ export function Header() {
 
   const activeHref = pathname.startsWith("/work")
     ? "/work"
-    : (Object.keys(SECTION_FOR).find((h) => SECTION_FOR[h] === section) ?? null);
+    : pathname.startsWith("/services")
+      ? "/services"
+      : (Object.keys(SECTION_FOR).find((h) => SECTION_FOR[h] === section) ?? null);
   const target = hot ?? activeHref;
 
   // move the blob under the target link (the spring transition lives in CSS)
@@ -172,8 +174,8 @@ export function Header() {
                     className="navpill__link"
                     data-hot={target === n.href ? "" : undefined}
                     aria-current={
-                      n.href === "/work"
-                        ? pathname === "/work"
+                      n.href === "/work" || n.href === "/services"
+                        ? pathname === n.href
                           ? "page"
                           : isActive
                             ? "true"

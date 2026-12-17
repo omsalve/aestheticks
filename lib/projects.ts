@@ -101,6 +101,8 @@ export type Project = {
   /** Feature projects take a full-width row on the work grid. */
   feature?: boolean;
   cover: Cover;
+  /** The image on the uniform 4:5 work tiles when the cover doesn't crop well (a flyer, a round mark). */
+  thumb?: Media & { pos?: string };
   video?: { src: string; poster: string; width: number; height: number };
   summary: string;
   role: string[];
@@ -435,6 +437,13 @@ export const PROJECTS: Project[] = [
           "Why it mattered: a pool is a big investment, and people judge the work by how a brand presents itself. The new identity finally matched the brand Atlantis was becoming, without losing the recognition it had built over 35 years.",
         ],
         shot: img("/work/atlantis-pool/id-shutter.jpg", "The waves painted across a blue and yellow roller shutter"),
+        extra: [
+          img("/work/atlantis-pool/id-float.jpg", "A yellow pool float drifting over the waves in the water"),
+          img("/work/atlantis-pool/id-umbrella.jpg", "The wave mark on a yellow-and-white beach umbrella against blue sky"),
+          img("/work/atlantis-pool/id-surfboard.jpg", "A striped surfboard against a wall printed with the waves"),
+          img("/work/atlantis-pool/id-type.jpg", "Atlantis Pool type specimen in blue on white"),
+          img("/work/atlantis-pool/chem-logo.jpg", "Atlantis Pool Chemicals logo: the wave shield above the wordmark"),
+        ],
       },
       {
         label: "The work · 05",
@@ -463,14 +472,8 @@ export const PROJECTS: Project[] = [
       },
     ],
     closing: "They asked if anyone would follow a pool company. Now they have to answer the DMs.",
-    // Identity work, spread through the story. TBC: stock pool photography (client's visual direction).
-    gallery: [
-      g("/work/atlantis-pool/id-float.jpg", "A yellow pool float drifting over the waves in the water"),
-      g("/work/atlantis-pool/id-umbrella.jpg", "The wave mark on a yellow-and-white beach umbrella against blue sky"),
-      g("/work/atlantis-pool/id-surfboard.jpg", "A striped surfboard against a wall printed with the waves"),
-      g("/work/atlantis-pool/id-type.jpg", "Atlantis Pool type specimen in blue on white"),
-      g("/work/atlantis-pool/chem-logo.jpg", "Atlantis Pool Chemicals logo: the wave shield above the wordmark"),
-    ],
+    // The identity work sits with the rebrand (The work · 04). TBC: stock pool photography (client's visual direction).
+    gallery: [],
   },
   {
     slug: "august-villas",
@@ -928,12 +931,11 @@ export const PROJECTS: Project[] = [
     industry: "Fashion",
     format: "showcase",
     tint: "blush",
-    cover: img("/work/etherreal/print.jpg", "Etherreal printed collateral on a table: cards with the swirl mark and lotus pattern"),
+    cover: img("/work/etherreal/print.jpg", "The Etherreal swirl mark and wordmark framed by a hand-drawn palace arch, garden, lotuses and a painted cow"),
     summary:
       "Identity, patterns and print for a fashion label: invitations, tags, stickers, bags and a welcome standee, all in a hand-drawn Indian palette.",
     role: ["Logo", "Patterns", "Invitations", "Tags & labels", "Packaging"],
     gallery: [
-      g("/work/etherreal/cover.jpg", "Etherreal bag print with palace and garden illustration"),
       g("/work/etherreal/tag.jpg", "Woven Etherreal label on blush fabric"),
       g("/work/etherreal/sticker.jpg", "Round sticker with the swirl mark in white on deep rose"),
       g("/work/etherreal/box.jpg", "An open shipping box lined with Etherreal tissue"),
@@ -1211,6 +1213,7 @@ export const PROJECTS: Project[] = [
     format: "showcase",
     tint: "paper",
     cover: img("/work/mostly-run-club/cover.jpg", "Round Mostly Run Club coaster: red script logo on pale blue"),
+    thumb: g("/work/mostly-run-club/menu.jpg", "Post-run menu cover: 'Mostly' on an arched red card"),
     summary:
       "A Gen Z running community that's as much about the coffee after as the kilometres before, with an identity that's bold, bright and a little unruly.",
     role: ["Logo", "Brand identity", "Branding stationery", "Coasters and menus", "Social media creatives"],
@@ -1264,6 +1267,7 @@ export const PROJECTS: Project[] = [
     format: "showcase",
     tint: "sand",
     cover: img("/work/tasmmay/cover.jpg", "Tasmmay flyer: turtle wordmark, services list and children playing with blocks"),
+    thumb: g("/work/tasmmay/invite.jpg", "Tasmmay inauguration invitation with the turtle mascot"),
     summary:
       "A warm, playful identity for a child development and therapy centre: a turtle wordmark, a mascot with her own story, and print that parents actually read.",
     role: ["Logo", "Mascot and mascot story", "Brand story, colours and type", "Business cards", "Brochure", "Launch invite", "Outdoor boards and signage"],
@@ -1364,8 +1368,6 @@ export const PROJECTS: Project[] = [
       },
     ],
     gallery: [
-      g("/work/wowel-tours/logo-teal.jpg", "The logo in lime on deep teal"),
-      g("/work/wowel-tours/card-front.jpg", "Business card front: the logo in orange on pale blue"),
       g("/work/wowel-tours/card-back.jpg", "Business card back with the W mark and the founder's details"),
       g("/work/wowel-tours/mark-light.jpg", "The W mark alone in orange on pale blue"),
       g("/work/wowel-tours/mark-teal.jpg", "The W mark alone in lime on teal"),

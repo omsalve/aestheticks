@@ -6,7 +6,7 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgb(234 223 196 / 0.82);
+  background: rgb(255 255 255 / 0.85);
   backdrop-filter: blur(14px) saturate(1.2);
   -webkit-backdrop-filter: blur(14px) saturate(1.2);
   box-shadow: 0 1px 0 var(--rule);

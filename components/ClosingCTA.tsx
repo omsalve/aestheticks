@@ -1,47 +1,43 @@
-import Link from "next/link";
 import { SITE } from "@/lib/site";
 import { PROJECTS } from "@/lib/projects";
+import { FlowLinks, type FlowItem } from "./FlowLinks";
 
-/* Closing CTA pair (DESIGN_SPEC §L9), reused on /work. Whole card is the link; the circle
-   arrow morphs into a pill on hover/focus. */
-export function ClosingCTA({ eyebrow = "08 — Start" }: { eyebrow?: string }) {
+/* Closing CTA, reused on /work, /services and the case pages. No cards: a heading, then big link
+   rows that fill with a moving lime band on hover (components/FlowLinks.tsx). */
+export function ClosingCTA({
+  title,
+  sub = "Not just another campaign. Not just another identity. A brand people choose before they compare.",
+  items,
+}: {
+  title?: React.ReactNode;
+  sub?: string;
+  items?: FlowItem[];
+}) {
+  const rows: FlowItem[] = items ?? [
+    {
+      label: "Start a project",
+      note: "Tell us what you're building, where you're stuck, or where you want to go.",
+      href: "/connect",
+    },
+    { label: "See the work", note: `${PROJECTS.length} brands. Real launches, real numbers, no filler.`, href: "/work" },
+    { label: SITE.email, note: "Or write to us directly.", href: `mailto:${SITE.email}`, external: true },
+  ];
   return (
     <section id="start" className="section wrap closing" aria-labelledby="start-title">
-      <p className="mono eyebrow" data-reveal>
-        {eyebrow}
-      </p>
-      <h2 id="start-title" className="d2 closing__title" data-reveal>
-        Let&apos;s build your <span className="script">unfair</span> advantage.
-      </h2>
-      <p className="lede muted closing__sub" data-reveal>
-        Not just another campaign. Not just another identity. A brand people choose before they compare.
-      </p>
-      <div className="closing__cards">
-        <Link href="/connect" className="cta-card cta-card--green" data-theme="green" data-reveal>
-          <span className="mono cta-card__eyebrow">Start a project</span>
-          <span className="d3 cta-card__head">
-            Tell us what you&apos;re building, where you&apos;re stuck, or where you want to go.
-          </span>
-          <span className="cta-card__foot">
-            <span className="morph" aria-hidden="true">
-              <span className="morph__arrow">→</span>
-              <span className="morph__label">Let&apos;s talk</span>
-            </span>
-            <span className="lede cta-card__email">{SITE.email}</span>
-          </span>
-        </Link>
-        <Link href="/work" className="cta-card cta-card--paper" data-reveal style={{ "--d": "120ms" } as React.CSSProperties}>
-          <span className="mono eyebrow cta-card__eyebrow">The work</span>
-          <span className="d3 cta-card__head">
-            {PROJECTS.length} brands. Real launches, real numbers, no filler.
-          </span>
-          <span className="cta-card__foot">
-            <span className="morph" aria-hidden="true">
-              <span className="morph__arrow">→</span>
-              <span className="morph__label">See the work</span>
-            </span>
-          </span>
-        </Link>
+      <div className="closing__top">
+        <h2 id="start-title" className="d2 closing__title" data-reveal>
+          {title ?? (
+            <>
+              Let&apos;s build your <span className="script">unfair</span> advantage.
+            </>
+          )}
+        </h2>
+        <p className="lede muted closing__sub" data-reveal style={{ "--d": "120ms" } as React.CSSProperties}>
+          {sub}
+        </p>
+      </div>
+      <div data-reveal style={{ "--d": "200ms" } as React.CSSProperties}>
+        <FlowLinks items={rows} label="Next steps" />
       </div>
     </section>
   );

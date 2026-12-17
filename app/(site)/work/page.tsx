@@ -38,7 +38,10 @@ export default function WorkPage() {
         </p>
       </header>
       <WorkIndex />
-      <ClosingCTA eyebrow="Didn't see your industry? Good." />
+      <ClosingCTA
+        title="Didn't see your industry? Good."
+        sub="Most of our best work started in a category we'd never touched. Tell us what you're building."
+      />
     </>
   );
 }

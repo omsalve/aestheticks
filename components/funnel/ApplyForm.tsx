@@ -94,7 +94,7 @@ function Booking({ name, email }: { name: string; email: string }) {
   src.searchParams.set("embed_domain", window.location.host);
   src.searchParams.set("embed_type", "Inline");
   src.searchParams.set("hide_gdpr_banner", "1");
-  src.searchParams.set("background_color", "f4eedf");
+  src.searchParams.set("background_color", "ffffff");
   src.searchParams.set("text_color", "11574a");
   src.searchParams.set("primary_color", "e03890");
   if (name) src.searchParams.set("name", name);

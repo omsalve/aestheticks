@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getProject, img, PROJECTS, CLIENTS } from "@/lib/projects";
-import { WorkRows } from "@/components/WorkRows";
+import { ProjectGrid } from "@/components/ProjectGrid";
 import { HeroReel } from "@/components/home/HeroReel";
 import { Clock } from "@/components/Clock";
 import { ClosingCTA } from "@/components/ClosingCTA";
@@ -11,13 +11,21 @@ import { LogoMark } from "@/components/LogoMark";
    clients → principles → numbers → closing CTA. Copy comes from the brief and the homepage copy doc.
    Testimonials are left out until the client supplies real quotes. */
 
-// The hero already shows the Coco Marina armchair still, so its card here uses another frame from the shoot.
-const SELECTED = ["coco-marina", "atlantis-pool", "august-villas", "duke-and-dor", "energise"].map((s) => {
-  const p = getProject(s)!;
-  return s === "coco-marina"
-    ? { ...p, cover: img("/work/coco-marina/reading.jpg", "A woman in a blue dress reads on a picnic blanket on Kihim beach") }
-    : p;
-});
+// Eight projects across the four services, as small uniform tiles.
+const SELECTED = [
+  "coco-marina",
+  "atlantis-pool",
+  "vakratunda",
+  "august-villas",
+  "duke-and-dor",
+  "neelow",
+  "energise",
+  "pioneer-realty",
+].map((s) => getProject(s)!);
+// The hero already shows the Coco Marina armchair still, so its tile uses another frame from the shoot.
+const HOME_IMAGES = {
+  "coco-marina": { ...img("/work/coco-marina/reading.jpg", "A woman in a blue dress reads on a picnic blanket on Kihim beach"), pos: "28% 50%" },
+};
 
 // Services: the copy doc's nine, wording kept (one banned word replaced).
 const SERVICES_COPY = [
@@ -196,7 +204,7 @@ export default function Home() {
             </Link>
           </div>
         </div>
-        <WorkRows projects={SELECTED} />
+        <ProjectGrid projects={SELECTED} variant="home" override={HOME_IMAGES} />
       </section>
 
       {/* ── Services ──────────────────────────────────────── */}
@@ -213,6 +221,11 @@ export default function Home() {
               We don&apos;t sell packages. We solve problems. Every project starts with where your brand is today and where
               it needs to go. Then we build the right team around it.
             </p>
+            <div className="services__more" data-reveal>
+              <Link href="/services" className="btn btn--outline btn--sm">
+                All services <span className="arrow">→</span>
+              </Link>
+            </div>
           </div>
           <ol className="services__list">
             {SERVICES_COPY.map(([name, body], i) => (
@@ -290,7 +303,7 @@ export default function Home() {
             const inner = (
               <>
                 <span className="lattice__logo">
-                  <LogoMark logoKey={c.logo} name={c.name} base={150} className="lattice__name" />
+                  <LogoMark logoKey={c.logo} name={c.name} base={150} className="lattice__name" trueColor />
                 </span>
                 <span className="lattice__sector mono">
                   {c.sector}
